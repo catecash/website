@@ -15,13 +15,25 @@ The project is in development. There is no live Catecash network or token. The s
 
 | Parameter | Catecash target |
 | --- | --- |
-| Proof of work | Scrypt |
-| Target block interval | 60 seconds |
-| Block subsidy | 10,000 Catecash units per block, starting with publicly mineable blocks |
-| Issuance end date | None planned; continuing fixed block subsidy |
-| Premine / reserved allocation | None planned |
+| Maximum supply | Unlimited |
+| Block reward | 10,000 CASH per publicly mineable block |
+| Target block time | 1 minute |
+| Expected blocks per day | ~1,440 |
+| Expected new coins per day | ~14.4 million CASH |
+| Expected new coins per year | ~5.256 billion CASH (365 days) |
+| Halving | None |
+| Transaction fees | Paid to miners, separate from the block reward |
+| Premine | None at launch |
+| Founder allocation | 0% |
+| Team allocation | 0% |
+| Mining allocation | 100% of newly issued coins |
+| Consensus | Scrypt proof of work with merged mining (AuxPoW) |
+| Difficulty adjustment | DigiShield, every block; retargeting enabled |
+| Mainnet minimum difficulty | Disabled |
+| Coinbase maturity | 240 blocks (~4 hours at the target rate) |
+| Miner signaling | 10,080-block window; 95% threshold for configured versionbits deployments |
 
-These are target parameters for a new chain, not an assertion that Zebra currently implements them for Catecash. Difficulty adjustment, genesis configuration, address formats, network identifiers, merged-mining policy, activation schedule, and wallet support require a published protocol specification and tests before launch.
+The daily and yearly issuance figures assume blocks arrive exactly on the one-minute target; actual issuance varies with block production. These are target parameters for a new chain, not an assertion that Zebra currently implements them for Catecash. Genesis configuration, address formats, network identifiers, DigiShield and AuxPoW validation rules, activation schedule, and wallet support require a complete protocol specification and tests before launch. Incompatible upgrades require hard forks; miner signaling applies only to soft-fork deployments designed for it.
 
 ## What “privacy” means here
 
@@ -30,6 +42,7 @@ The ambition is to preserve Zcash capabilities, including shielded payments that
 ## Source references
 
 - [Dogecoin Core FAQ](https://github.com/dogecoin/dogecoin/blob/master/doc/FAQ.md): Scrypt proof of work, one-minute target, and the ongoing 10,000 DOGE subsidy used as the economic reference.
+- [Dogecoin Core chain parameters](https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp): mainnet DigiShield, AuxPoW, coinbase maturity, difficulty, and miner-signaling reference.
 - [Dogecoin supply explanation](https://dogecoin.com/dogepedia/faq/putting-a-cap-on-dogecoin/): continuing issuance without a terminal supply cap.
 - [Zebra](https://github.com/ZcashFoundation/zebra): maintained Rust Zcash node selected as the technical starting point.
 - [Zcash address and value-pool documentation](https://zcash.readthedocs.io/en/master/rtd_pages/addresses.html): shielded and transparent transaction model.
