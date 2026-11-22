@@ -1,0 +1,6 @@
+.git
+.env
+.openai
+*.tar.gz
+README.md
+compose.yaml
