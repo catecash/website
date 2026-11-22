@@ -1,0 +1,40 @@
+:root{--navy:#241744;--ink:#281d46;--muted:#685b7e;--orange:#ffbd5a;--paper:#fbf6ff;--line:#e9dff0}
+body{background:#fffdfc}
+em{color:#8952c9}
+.announcement{background:#392159}
+.pulse{background:#ffbe62;box-shadow:0 0 0 4px #ffbe6229}
+.brand-mark{border-radius:50%;background:#ffca73;color:#58306a;transform:rotate(-15deg)}
+.brand-z{color:#9662c7}
+.header-cta,.button.primary{background:#7345a9}
+.header-cta:hover,.button.primary:hover{background:#54317e}
+.site-header nav a:hover,.inline-link:hover{color:#8751b6}
+.eyebrow,.section-kicker,.stage{color:#8a50b9}
+.rule{background:#8a50b9}
+.hero{min-height:640px}
+.hero h1{max-width:700px}
+.hero-art{background:radial-gradient(circle at 52% 47%,#6d4694 0,#352256 54%,#241744 100%);box-shadow:0 26px 70px #4b257729}
+.art-grid{background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px)}
+.orbit{border-color:#ffdc9a66}
+.orbit-two{border-color:#ffdc9a40}
+.orbit-three{border-color:#ffdc9a2b}
+.orbit:before{background:#ffcf7a;box-shadow:0 0 14px #ffcf7a}
+.coin{position:absolute;width:min(59%,310px);top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 16px 25px #170c34aa);animation:bob 5s ease-in-out infinite}
+.coin svg{display:block;width:100%}
+.art-cross{color:#ffce73}
+.art-label b{color:#ffca74}
+.facts{background:#fcf8ff}
+.facts-inner strong{color:#38204f}
+.prose a:not(.inline-link){color:#8650b9}
+.principles article{border-color:#eee2f4;box-shadow:0 9px 30px #59317a0d}
+.principle-icon{color:#9759c2}
+.source-section{background:#2b1a4a}
+.section-kicker.light{color:#ffcd80}
+.source-section h2 em{color:#ffca76}
+.source-section p{color:#cbbfda}
+.source-links a{border-color:#67517b}
+.source-links a:first-child{border-color:#67517b}
+.source-links a:hover,.source-links a>span:last-child{color:#ffca76}
+.source-links small{color:#b6a8c6}
+footer{background:#21143a}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,-53%) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none}}
