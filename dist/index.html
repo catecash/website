@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101927">
+  <meta name="description" content="OpenZcash is an independent, open source Zcash-derived project in development. Follow the code, roadmap, and launch progress.">
+  <link rel="canonical" href="https://openzcash.com/">
+  <title>OpenZcash — Privacy, built in the open</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement"><span class="pulse" aria-hidden="true"></span> Project in development <span class="announcement-divider">/</span> No network or token is live</div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="OpenZcash home"><span class="brand-mark" aria-hidden="true">◈</span><span>open<span class="brand-z">zcash</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#approach">Approach</a><a href="#roadmap">Roadmap</a><a href="#source">Source</a>
+    </nav>
+    <a class="header-cta" href="#source">Explore the code <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="rule"></span> An open source project in progress</div>
+        <h1 id="hero-title">Privacy should be <em>open</em> to everyone.</h1>
+        <p class="hero-lede">OpenZcash is an independent effort to explore a Zcash-derived network, starting with a transparent fork of Zebra and a public development process.</p>
+        <div class="hero-actions"><a class="button primary" href="#roadmap">See the roadmap</a><a class="button text-button" href="#about">Learn about the project <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="note-line"></span> Built in public. Launched only when ready.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="core"><span>O</span><i></i></div><div class="art-label label-one">OPEN SOURCE <b>01</b></div><div class="art-label label-two">PRIVACY FIRST <b>02</b></div><div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div></div>
+    </section>
+
+    <section class="facts" aria-label="Project facts"><div class="wrap facts-inner"><div><span>Foundation</span><strong>Zebra / Rust</strong></div><div><span>Development</span><strong>Open source</strong></div><div><span>Current stage</span><strong>Source fork</strong></div><div><span>Network</span><strong>Not launched</strong></div></div></section>
+
+    <section class="section wrap about" id="about"><div class="section-kicker">01 / THE IDEA</div><div class="about-grid"><div><h2>A new path,<br><em>built in the open.</em></h2></div><div class="prose"><p>Zcash introduced powerful privacy technology for digital money. OpenZcash begins with the maintained <a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer">Zebra</a> implementation as a technical starting point.</p><p>A repository fork alone does not create a new blockchain. An independent network requires its own consensus parameters, genesis state, peer discovery, wallets, infrastructure, and extensive testing. We’ll make those milestones visible as work progresses.</p><a class="inline-link" href="#roadmap">View development stages <span aria-hidden="true">↗</span></a></div></div></section>
+
+    <section class="section approach" id="approach"><div class="wrap"><div class="section-kicker">02 / HOW WE BUILD</div><div class="section-heading"><h2>Clear principles.<br><em>Verifiable progress.</em></h2><p>Every milestone should be inspectable in code and supported by testing before we describe it as complete.</p></div><div class="principles"><article><div class="principle-icon">{ }</div><h3>Open by default</h3><p>Publish source and document the changes from upstream so the work can be reviewed and reproduced.</p></article><article><div class="principle-icon">◎</div><h3>Privacy with rigor</h3><p>Treat shielded transactions, cryptographic assumptions, and security review as core engineering work.</p></article><article><div class="principle-icon">◇</div><h3>Honest milestones</h3><p>Separate prototypes, test networks, and production readiness. No launch claim before a real launch.</p></article></div></div></section>
+
+    <section class="section wrap roadmap" id="roadmap"><div class="section-kicker">03 / DEVELOPMENT ROADMAP</div><div class="section-heading"><h2>From source<br><em>to independent network.</em></h2><p>The sequence below is a plan, not a claim that a network is already operational.</p></div><ol class="timeline"><li><div class="timeline-index">01</div><div><span class="stage">Current focus</span><h3>Establish the source</h3><p>Fork Zebra, preserve upstream attribution, and set up a reproducible development baseline.</p></div><span class="timeline-symbol" aria-hidden="true">↗</span></li><li><div class="timeline-index">02</div><div><span class="stage">Planned</span><h3>Define the network</h3><p>Specify independent chain identity, consensus rules, genesis state, and peer configuration.</p></div><span class="timeline-symbol" aria-hidden="true">↗</span></li><li><div class="timeline-index">03</div><div><span class="stage">Planned</span><h3>Build and test privately</h3><p>Run isolated nodes and verify synchronization, transactions, recovery, and chain behavior.</p></div><span class="timeline-symbol" aria-hidden="true">↗</span></li><li><div class="timeline-index">04</div><div><span class="stage">Future milestone</span><h3>Public testnet and review</h3><p>Publish testnet access, developer documentation, and independent security findings when ready.</p></div><span class="timeline-symbol" aria-hidden="true">↗</span></li></ol></section>
+
+    <section class="source-section" id="source"><div class="wrap source-grid"><div><div class="section-kicker light">04 / SOURCE & ATTRIBUTION</div><h2>See where<br><em>it starts.</em></h2><p>OpenZcash is an independent project and is not affiliated with or endorsed by the Zcash Foundation or Electric Coin Company. Zebra’s original authors and licenses remain credited in the upstream repository.</p></div><div class="source-links"><a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer"><span>Core node upstream<small>ZcashFoundation / zebra</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/zcash/zcash" target="_blank" rel="noopener noreferrer"><span>Historical reference<small>zcash / zcash (archived)</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/zcash/zips" target="_blank" rel="noopener noreferrer"><span>Protocol specifications<small>zcash / zips</small></span><span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">◈</span><span>open<span class="brand-z">zcash</span></span></a><p>Independent. Open source. In development.</p><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
