@@ -4,6 +4,7 @@ em{color:#8952c9}
 .announcement{background:#392159}
 .pulse{background:#ffbe62;box-shadow:0 0 0 4px #ffbe6229}
 .brand-mark{border-radius:50%;background:#ffca73;color:#58306a;transform:rotate(-15deg)}
+.brand img.brand-mark{display:block;background:none;transform:none;object-fit:contain;flex:none}
 .brand-z{color:#9662c7}
 .header-cta,.button.primary{background:#7345a9}
 .header-cta:hover,.button.primary:hover{background:#54317e}
@@ -20,6 +21,8 @@ em{color:#8952c9}
 .orbit:before{background:#ffcf7a;box-shadow:0 0 14px #ffcf7a}
 .coin{position:absolute;width:min(59%,310px);top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 16px 25px #170c34aa);animation:bob 5s ease-in-out infinite}
 .coin svg{display:block;width:100%}
+.coin:has(.hero-logo){width:min(95%,510px);filter:none}
+.hero-logo{display:block;width:100%;height:auto}
 .art-cross{color:#ffce73}
 .art-label b{color:#ffca74}
 .facts{background:#fcf8ff}
