@@ -3,80 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#241744">
-  <meta name="description" content="Catecash is a fair-launch cryptocurrency project combining Dogecoin-style Scrypt mining and ongoing rewards with Zcash privacy goals. No premine. In development.">
+  <meta name="theme-color" content="#123721">
+  <meta name="description" content="Catecash is a proposed fair-launch digital currency: Scrypt and merged mining, continuing rewards, and a goal of Zcash privacy features. No token or network is live.">
   <link rel="canonical" href="https://catecash.com/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta property="og:title" content="Catecash — Curious about privacy">
-  <meta property="og:description" content="Doge to Cate, with privacy: Scrypt mining, ongoing rewards, and a fair-launch plan. In development.">
+  <meta property="og:title" content="Catecash — Doge to Cate. Now add privacy.">
+  <meta property="og:description" content="A fair-launch digital cash concept. Scrypt mining, continuing rewards, and privacy as a goal. In development.">
   <meta property="og:image" content="https://catecash.com/assets/catecash-100.webp">
-  <title>Catecash — Curious about privacy</title>
-  <link rel="stylesheet" href="/styles.css">
+  <title>Catecash — Doge to Cate. Now add privacy.</title>
   <link rel="stylesheet" href="/catecash.css">
   <script src="/main.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announcement"><span class="pulse" aria-hidden="true"></span> The cat is still in the workshop <span class="announcement-divider">/</span> No token or network is live</div>
+  <div class="announcement"><span class="announcement-star" aria-hidden="true">✦</span> A CURRENCY IN THE MAKING <span aria-hidden="true">·</span> NO TOKEN OR NETWORK IS LIVE <span class="announcement-star" aria-hidden="true">✦</span></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Catecash home"><img class="brand-mark" src="/assets/catecash-cat-icon.webp" alt=""><span>cate<span class="brand-z">cash</span></span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
-    <nav id="site-nav" aria-label="Main navigation">
-      <a href="#about">The idea</a><a href="#approach">Why Catecash</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="#source">Open source</a>
-    </nav>
-    <a class="header-cta" href="#roadmap">Follow the journey <span aria-hidden="true">↗</span></a>
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Catecash home"><img src="/assets/catecash-cat-icon.webp" width="42" height="42" alt=""><span>CATECASH</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#about">The idea</a>
+        <a href="#approach">The principles</a>
+        <a href="#tokenomics">The economics</a>
+        <a href="#roadmap">The roadmap</a>
+        <a href="#source">Open source</a>
+      </nav>
+      <a class="header-cta" href="#roadmap">Explore the plan</a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="rule"></span> The natural next chapter</div>
-        <h1 id="hero-title">Doge to Cate.<br><em>Now add privacy.</em></h1>
-        <p class="hero-lede">Doge made crypto playful. Catecash imagines the next step: Dogecoin-style Scrypt mining, merged mining, and continuing rewards, with a goal of full Zcash feature parity. The planned network targets one-minute blocks and 10,000 CASH per block, with a fair launch and no premine.</p>
-        <div class="hero-actions"><a class="button primary" href="#roadmap">Peek at the roadmap</a><a class="button text-button" href="#about">What is Catecash? <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-note"><span class="note-line"></span> A concept today. The network and token are not live.</div>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-intro">
+        <div>
+          <p class="eyebrow"><span class="mini-diamond" aria-hidden="true">◆</span> DIGITAL CASH FOR THE CURIOUS</p>
+          <h1 id="hero-title">Doge to Cate.<br><em>Now add privacy.</em></h1>
+        </div>
+        <div class="hero-side">
+          <p>Doge made crypto playful. Catecash imagines the next chapter: open mining, continuing rewards, and a goal of full Zcash feature parity.</p>
+          <a href="#about" class="text-link">Read the idea <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-      <div class="hero-art"><img class="hero-banknote" src="/assets/catecash-100.webp" alt="Engraved Catecash concept banknote featuring a smiling cat and the number 100" width="1774" height="887" fetchpriority="high"><span class="hero-art-caption">CATECASH / CONCEPT ART</span></div>
+      <figure class="hero-note shell-wide">
+        <div class="note-topline"><span>THE CATECASH CONCEPT</span><span>SPECIMEN · 100</span></div>
+        <div class="hero-note-image"><img src="/assets/catecash-100.webp" width="1774" height="887" fetchpriority="high" alt="Full engraved Catecash 100 concept banknote with a smiling cat, ornate green border, and a paw seal"></div>
+        <figcaption><span>ARTWORK FOR A PROPOSED DIGITAL CURRENCY</span><span>NO PHYSICAL NOTES OR LIVE TOKEN</span></figcaption>
+      </figure>
     </section>
 
-    <section class="facts" aria-label="Proposed network design"><div class="wrap facts-inner"><div><span>Mining plan</span><strong>Scrypt + merged mining</strong></div><div><span>Block target</span><strong>One minute</strong></div><div><span>Planned reward</span><strong>10,000 CASH per block</strong></div><div><span>Launch plan</span><strong>No premine</strong></div></div></section>
-
-    <section class="section wrap about" id="about"><div class="section-kicker">01 / THE IDEA</div><div class="about-grid"><div><h2>It felt<br><em>inevitable.</em></h2></div><div class="prose"><p>First came Doge. Now comes Cate—with privacy. Catecash takes inspiration from Dogecoin’s ongoing, uncapped issuance and Scrypt mining, then aims to carry the full feature set people value in Zcash, including shielded and transparent transactions. It is a new project and network, not a Dogecoin chain fork.</p><p>The proposed launch is fair: no premine, no reserved founder or team supply, and circulation created through public mining. The goal is 100% community ownership. The maintained <a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer">Zebra</a> Rust node is the technical starting point; the independent network and privacy work are still to be built and tested.</p><a class="inline-link" href="#roadmap">See what comes next <span aria-hidden="true">↗</span></a></div></div><div class="banknote-pair" aria-label="Catecash one and two denomination concept art"><figure><img src="/assets/catecash-1.webp" alt="Engraved Catecash one denomination concept banknote" width="1774" height="887" loading="lazy"><figcaption>01 / THE FIRST PAWPRINT</figcaption></figure><figure><img src="/assets/catecash-2.webp" alt="Engraved Catecash two denomination concept banknote" width="1774" height="887" loading="lazy"><figcaption>02 / MADE TO SHARE</figcaption></figure></div></section>
-
-    <section class="section approach" id="approach"><div class="wrap"><div class="section-kicker">02 / THE COMMITMENTS</div><div class="section-heading"><h2>Fair from<br><em>the first block.</em></h2><p>These are design commitments for the proposed network, to be made verifiable in code and at launch.</p></div><div class="principles"><article><div class="principle-icon">◇</div><h3>No premine</h3><p>No founder or team allocation. The plan is for the public to mine the entire circulating supply from launch.</p></article><article><div class="principle-icon">{ }</div><h3>Community owned</h3><p>Open source development, open participation, and no reserved supply for insiders.</p></article><article><div class="principle-icon">◎</div><h3>Privacy included</h3><p>Target the full Zcash feature set, then test shielded transactions and wallet behavior before launch.</p></article></div><div class="banknote-pair" aria-label="Catecash five and ten denomination concept art"><figure><img src="/assets/catecash-5.webp" alt="Engraved Catecash five denomination concept banknote" width="1774" height="887" loading="lazy"><figcaption>05 / OPEN TO EVERYONE</figcaption></figure><figure><img src="/assets/catecash-10.webp" alt="Engraved Catecash ten denomination concept banknote" width="1774" height="887" loading="lazy"><figcaption>10 / BUILT IN PUBLIC</figcaption></figure></div></div></section>
-
-    <section class="section wrap tokenomics" id="tokenomics" aria-labelledby="tokenomics-title">
-      <div class="section-kicker">PROPOSED TOKENOMICS</div>
-      <div class="section-heading"><h2 id="tokenomics-title">Made to<br><em>keep mining.</em></h2><p>Dogecoin-inspired issuance is the target for Catecash. These rules still need to be implemented and tested on an independent network.</p></div>
-      <div class="tokenomics-table-wrap"><table class="tokenomics-table"><caption>Proposed Catecash monetary and mining parameters</caption><tbody>
-        <tr><th scope="row">Maximum supply</th><td>Unlimited</td></tr>
-        <tr><th scope="row">Block reward</th><td>10,000 CASH</td></tr>
-        <tr><th scope="row">Target block time</th><td>1 minute</td></tr>
-        <tr><th scope="row">Expected blocks per day</th><td>~1,440</td></tr>
-        <tr><th scope="row">Expected new coins per day</th><td>~14.4 million CASH</td></tr>
-        <tr><th scope="row">Expected new coins per year</th><td>~5.256 billion CASH</td></tr>
-        <tr><th scope="row">Halving</th><td>None</td></tr>
-        <tr><th scope="row">Transaction fees</th><td>Paid to miners, separate from block rewards</td></tr>
-        <tr><th scope="row">Premine</th><td>None at launch</td></tr>
-        <tr><th scope="row">Founder allocation</th><td>0%</td></tr>
-        <tr><th scope="row">Team allocation</th><td>0%</td></tr>
-        <tr><th scope="row">Mining allocation</th><td>100% of newly issued coins</td></tr>
-        <tr><th scope="row">Consensus</th><td>Scrypt proof of work with merged mining (AuxPoW)</td></tr>
-        <tr><th scope="row">Difficulty adjustment</th><td>DigiShield, every block</td></tr>
-        <tr><th scope="row">Retargeting</th><td>Enabled</td></tr>
-        <tr><th scope="row">Mainnet minimum difficulty</th><td>Disabled</td></tr>
-        <tr><th scope="row">Coinbase maturity</th><td>240 blocks (~4 hours at the target rate)</td></tr>
-        <tr><th scope="row">Miner signaling</th><td>10,080-block window; 95% for configured versionbits deployments</td></tr>
-      </tbody></table></div>
-      <p class="tokenomics-note">Daily and yearly figures assume blocks arrive on the one-minute target; actual issuance varies. These consensus rules are proposed and are not active in the Zebra fork. There is no live Catecash network or token.</p>
-      <div class="banknote-pair" aria-label="Catecash twenty and fifty denomination concept art"><figure><img src="/assets/catecash-20.webp" alt="Engraved Catecash twenty denomination concept banknote" width="1774" height="887" loading="lazy"><figcaption>20 / AN OPEN ECONOMY</figcaption></figure><figure><img src="/assets/catecash-50.webp" alt="Engraved Catecash fifty denomination concept banknote" width="1774" height="887" loading="lazy"><figcaption>50 / MINED BY THE COMMUNITY</figcaption></figure></div>
+    <section class="spec-strip" aria-label="Proposed network design">
+      <div class="shell spec-grid">
+        <div><span>01 / MINING</span><strong>Scrypt + merged mining</strong></div>
+        <div><span>02 / BLOCK TARGET</span><strong>25 seconds</strong></div>
+        <div><span>03 / BLOCK REWARD</span><strong>5,000 CASH</strong></div>
+        <div><span>04 / LAUNCH</span><strong>No premine</strong></div>
+      </div>
     </section>
 
-    <section class="section wrap roadmap" id="roadmap"><div class="section-kicker">03 / THE PAWPRINTS AHEAD</div><div class="section-heading"><h2>From idea<br><em>to fair launch.</em></h2><p>This roadmap describes work to do. No Catecash network, token, sale, or airdrop is live.</p></div><ol class="timeline"><li><div class="timeline-index">01</div><div><span class="stage">Current focus</span><h3>Fork and specify</h3><p>Start from Zebra, retain attribution, and publish Catecash’s independent consensus and launch specification.</p></div><span class="timeline-symbol" aria-hidden="true">✦</span></li><li><div class="timeline-index">02</div><div><span class="stage">Planned</span><h3>Implement the mining model</h3><p>Build and test Scrypt proof of work with merged mining, one-minute target blocks, 10,000 CASH rewards, and ongoing issuance.</p></div><span class="timeline-symbol" aria-hidden="true">✦</span></li><li><div class="timeline-index">03</div><div><span class="stage">Planned</span><h3>Preserve Zcash capabilities</h3><p>Validate shielded and transparent transactions, wallets, network upgrades, and the full intended feature set.</p></div><span class="timeline-symbol" aria-hidden="true">✦</span></li><li><div class="timeline-index">04</div><div><span class="stage">Future milestone</span><h3>Launch in public, fairly</h3><p>Run a public testnet, publish security review, then launch without premine or reserved allocation if ready.</p></div><span class="timeline-symbol" aria-hidden="true">✦</span></li></ol></section>
+    <section class="story section" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <div class="section-heading"><p class="section-kicker">THE IDEA <span>01</span></p><h2 id="about-title">A familiar spirit.<br><em>A new purpose.</em></h2></div>
+        <div class="story-grid">
+          <figure class="story-art"><img src="/assets/catecash-1.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash one denomination concept banknote"><figcaption>THE FIRST OF MANY POSSIBILITIES · CONCEPT ART</figcaption></figure>
+          <div class="story-copy">
+            <p class="lead">First came Doge. Now comes Cate—with privacy.</p>
+            <p>Catecash takes inspiration from Dogecoin’s ongoing, uncapped issuance and Scrypt mining. It aims to carry the full feature set people value in Zcash, including shielded and transparent transactions. It is a new project and network, not a Dogecoin chain fork.</p>
+            <p>The proposed launch is fair: no premine, no reserved founder or team supply, and circulation created through public mining. The goal is 100% community ownership. The maintained <a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer">Zebra</a> Rust node is the technical starting point; the independent network and privacy work still need to be built and tested.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="source-section" id="source"><div class="wrap source-grid"><div><div class="section-kicker light">04 / OPEN SOURCE ROOTS</div><h2>Inspired by two.<br><em>Owned by the community.</em></h2><p>Catecash is independent and is not affiliated with or endorsed by Dogecoin, the Zcash Foundation, or Electric Coin Company. Its economic and mining references come from Dogecoin; its planned privacy foundation comes from Zcash and Zebra. The project will preserve applicable licenses and attribution.</p></div><div class="source-links"><a href="https://github.com/dogecoin/dogecoin/blob/master/doc/FAQ.md" target="_blank" rel="noopener noreferrer"><span>Dogecoin mining model<small>Scrypt, block target, and rewards</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer"><span>Zebra node<small>Rust source foundation</small></span><span aria-hidden="true">↗</span></a><a href="https://zcash.readthedocs.io/en/master/rtd_pages/addresses.html" target="_blank" rel="noopener noreferrer"><span>Zcash privacy model<small>Shielded and transparent addresses</small></span><span aria-hidden="true">↗</span></a></div><figure class="closing-banknote wrap"><img src="/assets/catecash-banner.webp" alt="Wide engraved Catecash hundred denomination banner featuring a smiling cat" width="2172" height="724" loading="lazy"><figcaption>ILLUSTRATIVE ARTWORK · NO CATECASH NOTES OR TOKENS ARE LIVE</figcaption></figure></section>
+    <section class="principles section" id="approach" aria-labelledby="principles-title">
+      <div class="shell">
+        <div class="section-heading compact"><p class="section-kicker">THE PRINCIPLES <span>02</span></p><h2 id="principles-title">Fairness is the<br><em>whole point.</em></h2><p class="section-deck">These are design commitments for the proposed network. Each one must become verifiable in code and at launch.</p></div>
+        <div class="principle-grid">
+          <article class="principle"><img src="/assets/catecash-2.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash two denomination concept banknote"><div class="principle-copy"><span class="principle-index">I / OPEN LAUNCH</span><h3>No premine</h3><p>No founder or team allocation. The plan is for the public to mine the entire circulating supply from launch.</p></div></article>
+          <article class="principle"><img src="/assets/catecash-5.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash five denomination concept banknote"><div class="principle-copy"><span class="principle-index">II / OPEN OWNERSHIP</span><h3>Community owned</h3><p>Open source development, open participation, and no reserved supply for insiders.</p></div></article>
+          <article class="principle"><img src="/assets/catecash-10.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash ten denomination concept banknote"><div class="principle-copy"><span class="principle-index">III / OPEN CHOICE</span><h3>Privacy included</h3><p>Target the full Zcash feature set, then test shielded transactions and wallet behavior before launch.</p></div></article>
+        </div>
+        <p class="art-disclaimer">Illustrative denominations are part of the Catecash visual identity. They are not issued currency.</p>
+      </div>
+    </section>
+
+    <section class="economics section" id="tokenomics" aria-labelledby="tokenomics-title">
+      <div class="shell">
+        <div class="section-heading"><p class="section-kicker">THE ECONOMICS <span>03</span></p><h2 id="tokenomics-title">Made to keep<br><em>mining.</em></h2><p class="section-deck">Dogecoin-inspired ongoing issuance is the target. These rules still need to be implemented and tested on an independent network.</p></div>
+        <div class="economics-grid">
+          <figure class="economics-art"><img src="/assets/catecash-20.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash twenty denomination concept banknote"><figcaption>A VISUAL SYMBOL OF ONGOING ISSUANCE · CONCEPT ART</figcaption></figure>
+          <div class="economics-stats" aria-label="Key proposed tokenomics">
+            <div><span>Block reward</span><strong>5,000 <small>CASH</small></strong></div>
+            <div><span>Target block time</span><strong>25 <small>SECONDS</small></strong></div>
+            <div><span>Maximum supply</span><strong>Unlimited</strong></div>
+            <div><span>Mining allocation</span><strong>100<small>%</small></strong></div>
+          </div>
+        </div>
+        <details class="technical-details">
+          <summary><span>See the full proposed parameters</span><span class="summary-plus" aria-hidden="true">+</span></summary>
+          <div class="table-scroll"><table><caption>Proposed Catecash monetary and mining parameters</caption><tbody>
+            <tr><th scope="row">Maximum supply</th><td>Unlimited</td></tr>
+            <tr><th scope="row">Block reward</th><td>5,000 CASH</td></tr>
+            <tr><th scope="row">Target block time</th><td>25 seconds</td></tr>
+            <tr><th scope="row">Expected blocks per day</th><td>~3,456</td></tr>
+            <tr><th scope="row">Expected new coins per day</th><td>~17.28 million CASH</td></tr>
+            <tr><th scope="row">Expected new coins per year</th><td>~6.3072 billion CASH</td></tr>
+            <tr><th scope="row">Halving</th><td>None</td></tr>
+            <tr><th scope="row">Transaction fees</th><td>Paid to miners, separate from block rewards</td></tr>
+            <tr><th scope="row">Premine</th><td>None at launch</td></tr>
+            <tr><th scope="row">Founder allocation</th><td>0%</td></tr>
+            <tr><th scope="row">Team allocation</th><td>0%</td></tr>
+            <tr><th scope="row">Mining allocation</th><td>100% of newly issued coins</td></tr>
+            <tr><th scope="row">Consensus</th><td>Scrypt proof of work with merged mining (AuxPoW)</td></tr>
+            <tr><th scope="row">Difficulty adjustment</th><td>DigiShield, every block</td></tr>
+            <tr><th scope="row">Retargeting</th><td>Enabled</td></tr>
+            <tr><th scope="row">Mainnet minimum difficulty</th><td>Disabled</td></tr>
+            <tr><th scope="row">Coinbase maturity</th><td>240 blocks (~100 minutes at the target rate)</td></tr>
+            <tr><th scope="row">Miner signaling</th><td>10,080-block window; 95% for configured versionbits deployments</td></tr>
+          </tbody></table></div>
+        </details>
+        <p class="economics-note">Daily and yearly figures assume blocks arrive on the 25-second target; actual issuance varies. These rules are proposed and are not active in the Zebra fork. No Catecash network or token is live.</p>
+      </div>
+    </section>
+
+    <section class="roadmap section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="shell">
+        <div class="roadmap-intro"><div class="section-heading"><p class="section-kicker">THE ROADMAP <span>04</span></p><h2 id="roadmap-title">From concept<br><em>to public launch.</em></h2><p class="section-deck">A sequence of work, not a promise of a launch date. No sale or airdrop is live.</p></div><figure><img src="/assets/catecash-50.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash fifty denomination concept banknote"><figcaption>BUILT IN PUBLIC · CONCEPT ART</figcaption></figure></div>
+        <ol class="timeline">
+          <li><span class="timeline-num">01</span><div><span class="stage">CURRENT FOCUS</span><h3>Fork and specify</h3><p>Start from Zebra, retain attribution, and publish Catecash’s independent consensus and launch specification.</p></div></li>
+          <li><span class="timeline-num">02</span><div><span class="stage">PLANNED</span><h3>Implement the mining model</h3><p>Build and test Scrypt proof of work with merged mining, 25-second target blocks, 5,000 CASH rewards, and ongoing issuance.</p></div></li>
+          <li><span class="timeline-num">03</span><div><span class="stage">PLANNED</span><h3>Preserve Zcash capabilities</h3><p>Validate shielded and transparent transactions, wallets, network upgrades, and the full intended feature set.</p></div></li>
+          <li><span class="timeline-num">04</span><div><span class="stage">FUTURE MILESTONE</span><h3>Launch in public, fairly</h3><p>Run a public testnet, publish security review, then launch without premine or reserved allocation if ready.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="source section" id="source" aria-labelledby="source-title">
+      <div class="shell source-top"><div><p class="section-kicker">OPEN SOURCE ROOTS <span>05</span></p><h2 id="source-title">Inspired by two.<br><em>Owned by the community.</em></h2></div><div class="source-copy"><p>Catecash is independent and is not affiliated with or endorsed by Dogecoin, the Zcash Foundation, or Electric Coin Company. Its economic and mining references come from Dogecoin; its planned privacy foundation comes from Zcash and Zebra. The project will preserve applicable licenses and attribution.</p><div class="source-links"><a href="https://github.com/dogecoin/dogecoin/blob/master/doc/FAQ.md" target="_blank" rel="noopener noreferrer">Dogecoin mining model <span aria-hidden="true">↗</span></a><a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer">Zebra node <span aria-hidden="true">↗</span></a><a href="https://zcash.readthedocs.io/en/master/rtd_pages/addresses.html" target="_blank" rel="noopener noreferrer">Zcash privacy model <span aria-hidden="true">↗</span></a></div></div></div>
+      <figure class="source-banner shell-wide"><img src="/assets/catecash-banner.webp" width="2172" height="724" loading="lazy" alt="Wide engraved Catecash 100 concept banner with a smiling cat"><figcaption>ILLUSTRATIVE ARTWORK · NO CATECASH NOTES OR TOKENS ARE LIVE</figcaption></figure>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><img class="brand-mark" src="/assets/catecash-cat-icon.webp" alt=""><span>cate<span class="brand-z">cash</span></span></a><p>Stay curious. Build carefully. Meow later.</p><a href="#top">Back to top ↑</a></div></footer>
+
+  <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="#top" aria-label="Catecash home"><img src="/assets/catecash-cat-icon.webp" width="38" height="38" alt=""><span>CATECASH</span></a><p>Stay curious. Build carefully. Meow later.</p><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
