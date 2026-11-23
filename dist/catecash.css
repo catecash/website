@@ -1,53 +1,52 @@
-:root{--navy:#241744;--ink:#281d46;--muted:#685b7e;--orange:#ffbd5a;--paper:#fbf6ff;--line:#e9dff0}
-body{background:#fffdfc}
-em{color:#8952c9}
-.announcement{background:#392159}
-.pulse{background:#ffbe62;box-shadow:0 0 0 4px #ffbe6229}
-.brand-mark{border-radius:50%;background:#ffca73;color:#58306a;transform:rotate(-15deg)}
-.brand img.brand-mark{display:block;background:none;transform:none;object-fit:contain;flex:none}
-.brand-z{color:#9662c7}
-.header-cta,.button.primary{background:#7345a9}
-.header-cta:hover,.button.primary:hover{background:#54317e}
-.site-header nav a:hover,.inline-link:hover{color:#8751b6}
-.eyebrow,.section-kicker,.stage{color:#8a50b9}
-.rule{background:#8a50b9}
-.hero{min-height:640px}
+:root{--navy:#102d1e;--ink:#183b29;--muted:#586a5b;--orange:#d5aa55;--paper:#f7f5e8;--line:#dcdcc7}
+body{background:#fffdf5}
+em{color:#4e713c}
+.announcement{background:#12331f;color:#f4f0d8}
+.pulse{background:#d8c17e;box-shadow:0 0 0 4px #d8c17e29}
+.brand{letter-spacing:-.065em}
+.brand img.brand-mark{display:block;width:40px;height:40px;margin-right:11px;border:2px solid #2d5030;border-radius:50%;background:#f3edc8;object-fit:cover;flex:none}
+.brand-z{color:#517d3f}
+.header-cta,.button.primary{background:#234d2d}
+.header-cta:hover,.button.primary:hover{background:#35653b}
+.site-header nav a:hover,.inline-link:hover{color:#3e743b}
+.eyebrow,.section-kicker,.stage{color:#527645}
+.rule{background:#6c8a55}
+.hero{min-height:630px;gap:45px}
 .hero h1{max-width:700px}
-.hero-art{background:radial-gradient(circle at 52% 47%,#6d4694 0,#352256 54%,#241744 100%);box-shadow:0 26px 70px #4b257729}
-.art-grid{background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px)}
-.orbit{border-color:#ffdc9a66}
-.orbit-two{border-color:#ffdc9a40}
-.orbit-three{border-color:#ffdc9a2b}
-.orbit:before{background:#ffcf7a;box-shadow:0 0 14px #ffcf7a}
-.coin{position:absolute;width:min(59%,310px);top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 16px 25px #170c34aa);animation:bob 5s ease-in-out infinite}
-.coin svg{display:block;width:100%}
-.coin:has(.hero-logo){width:min(95%,510px);filter:none}
-.hero-logo{display:block;width:100%;height:auto}
-.art-cross{color:#ffce73}
-.art-label b{color:#ffca74}
-.facts{background:#fcf8ff}
-.facts-inner strong{color:#38204f}
-.prose a:not(.inline-link){color:#8650b9}
-.principles article{border-color:#eee2f4;box-shadow:0 9px 30px #59317a0d}
-.principle-icon{color:#9759c2}
-.source-section{background:#2b1a4a}
-.section-kicker.light{color:#ffcd80}
-.source-section h2 em{color:#ffca76}
-.source-section p{color:#cbbfda}
-.source-links a{border-color:#67517b}
-.source-links a:first-child{border-color:#67517b}
-.source-links a:hover,.source-links a>span:last-child{color:#ffca76}
-.source-links small{color:#b6a8c6}
+.hero-art{height:455px;display:grid;place-items:center;overflow:visible;background:radial-gradient(circle at center,#f2eabb,#d9d1a2 65%,#b7be8d);border:1px solid #aeb789;border-radius:6px;box-shadow:0 25px 55px #25432420}
+.hero-art:before{content:"";position:absolute;inset:12px;border:1px solid #40634070;border-radius:2px}
+.hero-banknote{display:block;position:relative;z-index:1;width:112%;max-width:none;height:auto;transform:rotate(-6deg);box-shadow:0 24px 32px #132b1d5c;border:1px solid #506344}
+.hero-art-caption{position:absolute;left:24px;bottom:19px;color:#27492f;font-size:.66rem;letter-spacing:.19em;font-weight:700}
+.facts{background:#f7f6e9}
+.facts-inner strong{color:#28462b}
+.prose a:not(.inline-link){color:#356c3a}
+.approach{background:#f4f2df}
+.principles article{border-color:#e1e1c8;box-shadow:0 9px 30px #2d4c2a0a}
+.principle-icon{color:#5d813e}
 .tokenomics{border-top:1px solid var(--line)}
-.tokenomics-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 35px #59317a0a}
+.tokenomics-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fffef8;box-shadow:0 10px 35px #2d4c2a0a}
 .tokenomics-table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
 .tokenomics-table caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .tokenomics-table tr+tr{border-top:1px solid var(--line)}
 .tokenomics-table th,.tokenomics-table td{padding:15px 24px;text-align:left;vertical-align:top}
-.tokenomics-table th{width:42%;font-weight:600;color:#55456b;background:#fcf8ff}
+.tokenomics-table th{width:42%;font-weight:600;color:#50624c;background:#f8f7e9}
 .tokenomics-table td{font-weight:600;color:var(--ink)}
 .tokenomics-note{margin:18px 0 0;color:var(--muted);line-height:1.65;font-size:.94rem}
-footer{background:#21143a}
-@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,-53%) rotate(-5deg)}}
-@media(prefers-reduced-motion:reduce){.coin{animation:none}}
-@media(max-width:700px){.tokenomics-table th,.tokenomics-table td{padding:13px 15px}.tokenomics-table th{width:48%}}
+.banknote-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:72px}
+.banknote-pair figure,.closing-banknote{margin:0;min-width:0}
+.banknote-pair img,.closing-banknote img{display:block;width:100%;height:auto;box-shadow:0 13px 25px #213d2633;border:1px solid #74815f}
+.banknote-pair figcaption,.closing-banknote figcaption{margin-top:15px;color:#607256;font-size:.69rem;font-weight:700;letter-spacing:.16em}
+.source-section{background:#173924}
+.section-kicker.light{color:#e1c87c}
+.source-section h2 em{color:#c7d3a0}
+.source-section p{color:#c5d1bd}
+.source-links a,.source-links a:first-child{border-color:#527258}
+.source-links a:hover,.source-links a>span:last-child{color:#e8d394}
+.source-links small{color:#acbfae}
+.closing-banknote{margin-top:80px}
+.closing-banknote img{border-color:#b6b788}
+.closing-banknote figcaption{color:#cbd7bd}
+footer{background:#10291b}
+.footer-inner .brand img.brand-mark{width:34px;height:34px}
+@media(max-width:900px){.hero{gap:25px}.hero-art{height:390px}.hero-banknote{width:118%}}
+@media(max-width:700px){.brand img.brand-mark{width:34px;height:34px}.hero{padding-top:55px;gap:50px}.hero-art{height:auto;aspect-ratio:1.3;margin:0 6% 10px}.hero-banknote{width:116%}.hero-art-caption{left:14px;bottom:12px;font-size:.56rem}.banknote-pair{grid-template-columns:1fr;gap:33px;margin-top:50px}.closing-banknote{margin-top:55px}.tokenomics-table th,.tokenomics-table td{padding:13px 15px}.tokenomics-table th{width:48%}}
