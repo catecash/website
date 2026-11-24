@@ -1,5 +1,7 @@
 # Catecash website
 
+The separate `faucet/` application is prepared for `faucet.catecash.com`. Its own README documents Turnstile, claim limits, a dedicated mainnet payout signer, and hosting. It starts closed until the signer is deployed, funded, and paired with private Turnstile credentials.
+
 ## Merch store
 
 The main site links to `/merch/`, which sells the existing Printify Catecash shirt through Stripe Checkout. The Node service in `merch-server.mjs` creates Checkout Sessions and accepts signed Stripe webhooks. Paid orders are submitted to Printify with the Stripe session ID as the external order ID; Printify rejects duplicate IDs. Order receipts are stored in the `merch-orders` Docker volume. The current store is US-only, with standard shipping at $6.95 and shirt prices of $35–$43 by size.
@@ -8,11 +10,9 @@ Set `PRINTIFY_API_KEY`, a dedicated `MERCH_STRIPE_API_KEY`, and `STRIPE_WEBHOOK_
 
 To test locally, run `node --test merch-server.test.mjs` and `docker compose config --quiet` with a temporary `merch.env` containing the three names. Avoid sending a live payment during a smoke test. The Stripe success redirect does not itself confirm payment; fulfillment is initiated by the signed webhook.
 
-## Early network operator applications
+## Former network operator applications
 
-`/validator/` collects operator details and sends the applicant to Stripe Checkout for a one-time processing fee. The standard Stripe product is $2,500; expedited processing is $2,800 and puts the application in the priority review queue. Verified operator status requires separate approval; neither option guarantees approval or a review deadline. Mainnet is running on private peers; public operator access requires approval. The signed Stripe webhook writes paid applications to the private `merch-orders` Docker volume under `/app/data/applications`; it never sends them to Printify. Review applications on the host with `docker compose -f /opt/catecash/compose.yaml --project-directory /opt/catecash exec merch ls /app/data/applications`. The application details are in individual JSON records. Limit operator access to these records because they contain personal information.
-
-Set `VALIDATOR_STANDARD_PRICE_ID` and `VALIDATOR_EXPEDITED_PRICE_ID` in the workspace root `.env` to the live Stripe Price IDs. The deploy script copies those two IDs into `merch.env` alongside the existing payment secrets. The existing signed webhook handles paid validator sessions. The Checkout redirect is informational only; the application enters review after the paid webhook is recorded.
+The paid operator application is closed. New Checkout Sessions cannot be created, and the public application page has been removed. The signed Stripe webhook still records payments for any Checkout Sessions created before closure in the private `merch-orders` Docker volume under `/app/data/applications`. Keep those records restricted because they contain personal information.
 
 Static site in `dist/`, served by Caddy. It is separate from the Catecash Zebra development checkout in `../source/catecash-zebra`.
 

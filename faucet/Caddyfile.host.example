@@ -1,0 +1,8 @@
+# Add this block to the host Caddyfile after DNS points to the server.
+# Keep the Docker port bound to 127.0.0.1 and do not proxy it directly.
+faucet.catecash.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8082 {
+        header_up X-Faucet-Client-IP {remote_host}
+    }
+}

@@ -7,7 +7,7 @@ site_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 env_source="$site_dir/../.env"
 ssh_args=(-o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -i "$ssh_key")
 
-for name in PRINTIFY_API_KEY MERCH_STRIPE_API_KEY STRIPE_WEBHOOK_SECRET VALIDATOR_STANDARD_PRICE_ID VALIDATOR_EXPEDITED_PRICE_ID; do
+for name in PRINTIFY_API_KEY MERCH_STRIPE_API_KEY STRIPE_WEBHOOK_SECRET; do
   if ! grep -q "^${name}=." "$env_source"; then
     echo "Missing $name in workspace .env; merch checkout cannot be deployed." >&2
     exit 1
@@ -19,12 +19,13 @@ done
 ssh "${ssh_args[@]}" "root@$server_ip" 'test -f /opt/catecash/compose.yaml && test -f /opt/catecash/Caddyfile'
 tar -C "$site_dir" -cf - Caddyfile Dockerfile Merch.Dockerfile merch-server.mjs compose.yaml dist \
   | ssh "${ssh_args[@]}" "root@$server_ip" 'tar -C /opt/catecash -xf -'
-awk '/^(PRINTIFY_API_KEY|MERCH_STRIPE_API_KEY|STRIPE_WEBHOOK_SECRET|VALIDATOR_STANDARD_PRICE_ID|VALIDATOR_EXPEDITED_PRICE_ID)=/ { print }' "$env_source" \
+awk '/^(PRINTIFY_API_KEY|MERCH_STRIPE_API_KEY|STRIPE_WEBHOOK_SECRET)=/ { print }' "$env_source" \
   | ssh "${ssh_args[@]}" "root@$server_ip" 'umask 077; cat > /opt/catecash/merch.env'
 
 ssh "${ssh_args[@]}" "root@$server_ip" 'bash -s' <<'REMOTE'
 set -euo pipefail
 rm -f /opt/catecash/Agent.Dockerfile /opt/catecash/agent-server.mjs /opt/catecash/dist/agent.json
+rm -rf /opt/catecash/dist/validator
 if ! docker compose version >/dev/null 2>&1; then
   apt-get update
   apt-get install -y ca-certificates curl

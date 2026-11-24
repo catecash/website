@@ -12,8 +12,8 @@ const productId = '6b04d28d5be9c21c540d5967';
 const orderDir = process.env.ORDER_DIR || '/data/orders';
 const applicationDir = process.env.APPLICATION_DIR || '/data/applications';
 const validatorTiers = Object.freeze({
-  standard: { amount: 250000, price: process.env.VALIDATOR_STANDARD_PRICE_ID },
-  expedited: { amount: 280000, price: process.env.VALIDATOR_EXPEDITED_PRICE_ID },
+  standard: { amount: 250000 },
+  expedited: { amount: 280000 },
 });
 const shippingCents = 695;
 const sizes = Object.freeze({
@@ -98,35 +98,6 @@ function applicationInput(input) {
     throw new Error('Complete the application details and select one review option.');
   }
   return { tier, operator, email, organization, nodePlan };
-}
-
-async function validatorSession(input) {
-  const application = applicationInput(input);
-  const price = validatorTiers[application.tier].price;
-  if (!price) throw new Error('Validator checkout is being prepared.');
-  const form = new URLSearchParams({
-    mode: 'payment',
-    'payment_method_types[0]': 'card',
-    success_url: `${origin}/validator/?status=success`,
-    cancel_url: `${origin}/validator/?status=cancelled`,
-    customer_email: application.email,
-    'line_items[0][price]': price,
-    'line_items[0][quantity]': '1',
-    'metadata[store]': 'catecash-validator-application',
-    'metadata[tier]': application.tier,
-    'metadata[operator]': application.operator,
-    'metadata[email]': application.email,
-    'metadata[organization]': application.organization,
-    'metadata[node_plan]': application.nodePlan,
-  });
-  const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${stripeKey}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: form,
-  });
-  const data = await response.json();
-  if (!response.ok || !data.url) throw new Error(`Stripe Checkout session failed (${response.status}): ${data.error?.code || data.error?.message || 'unknown error'}`);
-  return data.url;
 }
 
 async function recordApplication(session) {
@@ -225,15 +196,6 @@ const server = createServer(async (req, res) => {
       const quantity = Number(input.quantity);
       if (!Object.hasOwn(sizes, input.size) || !Number.isInteger(quantity) || quantity < 1 || quantity > 5) return json(res, 400, { error: 'Choose an available size and quantity.' });
       return json(res, 200, { url: await stripeSession(input.size, quantity) });
-    }
-    if (req.method === 'POST' && req.url === '/api/validator/checkout') {
-      if (!stripeKey || !webhookSecret || !validatorTiers.standard.price || !validatorTiers.expedited.price) return json(res, 503, { error: 'Validator checkout is being prepared.' });
-      const input = JSON.parse((await bodyBuffer(req)).toString('utf8'));
-      try { return json(res, 200, { url: await validatorSession(input) }); }
-      catch (error) {
-        if (error.message.startsWith('Complete the application')) return json(res, 400, { error: error.message });
-        throw error;
-      }
     }
     if (req.method === 'POST' && req.url === '/api/merch/webhook') {
       const body = await bodyBuffer(req);

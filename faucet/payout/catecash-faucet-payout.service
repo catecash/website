@@ -1,0 +1,28 @@
+[Unit]
+Description=Catecash mainnet faucet payout signer
+After=network-online.target catecash-mainnet-candidate.service
+Wants=network-online.target
+Requires=catecash-mainnet-candidate.service
+
+[Service]
+Type=simple
+User=catecash
+Group=catecash
+WorkingDirectory=/opt/catecash-faucet-payout
+Environment=FAUCET_WALLET_KEY_FILE=/etc/catecash/faucet.key
+Environment=PAYOUT_TOKEN_FILE=/etc/catecash/faucet-payout.token
+Environment=PAYOUT_LEDGER_FILE=/var/lib/catecash-faucet-payout/payouts.json
+Environment=CATE_RPC_URL=http://127.0.0.1:34332/
+Environment=CATE_RPC_COOKIE_FILE=/var/lib/catecash-mainnet-candidate/.cache/zebra/.cookie
+ExecStart=/opt/node-v24/bin/node /opt/catecash-faucet-payout/payout/service.mjs
+StateDirectory=catecash-faucet-payout
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

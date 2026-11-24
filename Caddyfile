@@ -1,10 +1,11 @@
 :80 {
     encode zstd gzip
     root * /srv
-    @checkout_api path /api/merch/* /api/validator/*
+    @checkout_api path /api/merch/*
     handle @checkout_api {
         reverse_proxy merch:3000
     }
+    respond /validator/* "Operator applications are closed." 410
     @paper_wallet path /paper-wallet/*
     header @paper_wallet {
         Cache-Control "public, max-age=300, no-transform"

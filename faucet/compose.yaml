@@ -1,0 +1,11 @@
+services:
+  faucet:
+    build: .
+    restart: unless-stopped
+    env_file: faucet.env
+    ports:
+      - "127.0.0.1:8082:3080"
+    volumes:
+      - faucet-data:/app/data
+volumes:
+  faucet-data:

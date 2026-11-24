@@ -12,6 +12,79 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   nav.classList.remove('open');
 }));
 
+// Type "fun" or tap the header wordmark three times to find the hidden cat.
+let funKeys = '';
+let funTaps = 0;
+let lastFunTap = 0;
+let funDialog;
+let previousFocus;
+
+function closeFun() {
+  if (!funDialog) return;
+  funDialog.remove();
+  funDialog = null;
+  previousFocus?.focus();
+}
+
+function openFun() {
+  if (funDialog) return;
+  previousFocus = document.activeElement;
+  funDialog = document.createElement('div');
+  funDialog.className = 'fun-overlay';
+  funDialog.innerHTML = `<div class="fun-sparkles" aria-hidden="true"></div>
+    <div class="fun-card" role="dialog" aria-modal="true" aria-labelledby="fun-title">
+      <button class="fun-close" type="button" aria-label="Close Easter egg">×</button>
+      <div class="fun-cat" aria-hidden="true">🐈</div>
+      <p class="fun-kicker">YOU FOUND THE EASTER EGG</p>
+      <h2 id="fun-title">The cat is out of the bag.</h2>
+      <p>Purrmission granted. Enjoy the secret cat parade.</p>
+    </div>`;
+  const sparkles = funDialog.querySelector('.fun-sparkles');
+  if (!reducedMotion.matches) {
+    for (let i = 0; i < 20; i++) {
+      const sparkle = document.createElement('span');
+      sparkle.textContent = i % 3 === 0 ? '✦' : '🐾';
+      sparkle.style.setProperty('--x', `${5 + Math.random() * 90}%`);
+      sparkle.style.setProperty('--delay', `${Math.random() * 1.5}s`);
+      sparkle.style.setProperty('--duration', `${2 + Math.random() * 2}s`);
+      sparkles.append(sparkle);
+    }
+  }
+  funDialog.querySelector('.fun-close').addEventListener('click', closeFun);
+  funDialog.addEventListener('click', event => { if (event.target === funDialog) closeFun(); });
+  document.body.append(funDialog);
+  funDialog.querySelector('.fun-close').focus();
+}
+
+document.addEventListener('keydown', event => {
+  if (funDialog) {
+    if (event.key === 'Escape') closeFun();
+    if (event.key === 'Tab') {
+      const buttons = [...funDialog.querySelectorAll('button')];
+      const next = event.shiftKey ? buttons[0] : buttons[buttons.length - 1];
+      if (document.activeElement === next) {
+        event.preventDefault();
+        (event.shiftKey ? buttons[buttons.length - 1] : buttons[0]).focus();
+      }
+    }
+    return;
+  }
+  if (event.metaKey || event.ctrlKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
+  funKeys = (funKeys + event.key.toLowerCase()).slice(-3);
+  if (funKeys === 'fun') { funKeys = ''; openFun(); }
+});
+
+document.querySelector('.site-header .brand')?.addEventListener('click', event => {
+  const now = Date.now();
+  funTaps = now - lastFunTap < 1600 ? funTaps + 1 : 1;
+  lastFunTap = now;
+  if (funTaps === 3) {
+    event.preventDefault();
+    funTaps = 0;
+    openFun();
+  }
+});
+
 // Decorative motion evolves a small population of wave-field genomes. Mutation
 // and crossover keep the path varied; velocity smoothing keeps each frame fluid.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
