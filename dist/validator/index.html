@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123721">
+  <meta name="description" content="Apply for early Catecash network operator verification. Standard and expedited application processing through Stripe.">
+  <link rel="canonical" href="https://catecash.com/validator/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="stylesheet" href="/merch/merch.css">
+  <link rel="stylesheet" href="/validator/validator.css">
+  <script src="/validator/validator.js" defer></script>
+  <title>Network operator application — Catecash</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement">CATECASH MAINNET IS LIVE · OPERATOR APPLICATIONS OPEN</div>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">&lt; catecash &gt;</a><nav aria-label="Main navigation"><a href="/">The project</a><a href="/merch/">Merch</a><a href="/validator/" aria-current="page">Operator application</a></nav></div></header>
+  <main id="main" class="shell validator-main">
+    <p class="crumb"><a href="/">Catecash</a> / Network operator application</p>
+    <div class="intro"><p class="kicker">EARLY OPERATOR PROGRAM · APPLICATIONS OPEN</p><h1>Apply for verified <em>network operator</em> status.</h1><p>Catecash mainnet is running. Present your operations plan for formal review and join the early applicant queue. The processing fee starts your application; verified status and operator access require separate approval.</p><div class="intro-facts"><span>01 · Submit your plan</span><span>02 · Complete payment</span><span>03 · Verification review</span></div></div>
+    <form id="application-form" class="application-grid">
+      <div class="form-panel"><p class="panel-kicker">SECTION 01 · OPERATOR PROFILE</p><h2>Your application</h2><p class="panel-note">Provide the details the review team needs to assess your proposed operation.</p>
+        <label for="operator">Operator name <span>*</span></label><input id="operator" name="operator" autocomplete="name" maxlength="120" required>
+        <label for="email">Contact email <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="organization">Organization <small>(optional)</small></label><input id="organization" name="organization" autocomplete="organization" maxlength="120">
+        <label for="node-plan">Node operation plan <span>*</span></label><textarea id="node-plan" name="nodePlan" minlength="20" maxlength="500" rows="5" placeholder="Describe your infrastructure, uptime and operations plan." required></textarea>
+      </div>
+      <div class="cart-panel"><p class="panel-kicker">SECTION 02 · PROCESSING</p><h2>Application summary</h2><p class="panel-note">Select standard or expedited processing for your verification review.</p>
+        <fieldset><legend>Processing option</legend>
+          <label class="tier"><input type="radio" name="tier" value="standard" checked><span><strong>Standard review</strong><small>Early operator application processing</small></span><b>$2,500</b></label>
+          <label class="tier"><input type="radio" name="tier" value="expedited"><span><strong>Expedited review</strong><small>Priority application processing</small></span><b>$2,800</b></label>
+        </fieldset>
+        <div class="cart-total"><span>Total due today</span><strong id="total">$2,500.00</strong></div>
+        <p class="fine-print">One-time application processing fee in USD. Expedited processing changes review priority, not approval criteria. Payment does not guarantee verified status, a review deadline, network access, tokens, or earnings. See the <a href="/terms/">terms</a> and <a href="/privacy/">privacy policy</a>.</p>
+        <label class="agreement"><input type="checkbox" id="acknowledge" required><span>I understand that verified operator status and access require separate approval.</span></label>
+        <button class="checkout" id="checkout-button" type="submit">Submit application and pay with Stripe</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <section class="next-steps"><p class="panel-kicker">WHAT HAPPENS NEXT</p><h2>Review begins after payment.</h2><p>Once Stripe confirms payment, your application enters the review queue. Keep your payment receipt and use your application email when contacting <a href="https://athena.live/">Athena Live LLC</a> about its status. Approval is communicated separately.</p></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>&lt; catecash &gt;</span><p>© 2026 Athena Live LLC</p><nav aria-label="Legal links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>
+</body>
+</html>

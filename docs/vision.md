@@ -16,11 +16,11 @@ The project is in development. There is no live Catecash network or token. The s
 | Parameter | Catecash target |
 | --- | --- |
 | Maximum supply | Unlimited |
-| Block reward | 5,000 CASH per publicly mineable block |
+| Block reward | 5,000 CATE per publicly mineable block |
 | Target block time | 25 seconds |
 | Expected blocks per day | ~3,456 |
-| Expected new coins per day | ~17.28 million CASH |
-| Expected new coins per year | ~6.3072 billion CASH (365 days) |
+| Expected new coins per day | ~17.28 million CATE |
+| Expected new coins per year | ~6.3072 billion CATE (365 days) |
 | Halving | None |
 | Transaction fees | Paid to miners, separate from the block reward |
 | Premine | None at launch |

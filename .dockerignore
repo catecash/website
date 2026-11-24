@@ -1,5 +1,7 @@
 .git
 .env
+merch.env
+.env
 .openai
 *.tar.gz
 README.md

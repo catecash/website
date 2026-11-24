@@ -5,3 +5,18 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8081:80"
+  merch:
+    build:
+      context: .
+      dockerfile: Merch.Dockerfile
+    image: catecash-merch:local
+    restart: unless-stopped
+    env_file: merch.env
+    environment:
+      SITE_ORIGIN: https://catecash.com
+      ORDER_DIR: /app/data/orders
+      APPLICATION_DIR: /app/data/applications
+    volumes:
+      - merch-orders:/app/data
+volumes:
+  merch-orders:

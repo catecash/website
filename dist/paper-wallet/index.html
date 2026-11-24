@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123721">
+  <meta name="description" content="Generate a Catecash transparent paper wallet address and private key for devnet, testnet, or the mainnet candidate.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://catecash.com/paper-wallet/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="stylesheet" href="/paper-wallet/wallet.css?v=14">
+  <script type="module" src="/paper-wallet/wallet.js?v=9"></script>
+  <title>Fold a fortune — Catecash paper wallet</title>
+</head>
+<body>
+  <a class="skip" href="#wallet-maker">Skip to wallet maker</a>
+  <div class="status-strip">CATECASH IS IN DEVELOPMENT <span>✦</span> CHECK THE NETWORK BEFORE SHARING AN ADDRESS</div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Catecash home"><span>&lt; catecash &gt;</span></a>
+      <nav aria-label="Paper wallet navigation"><a href="/">The project</a><a href="#how-it-folds">How it folds</a><a href="#wallet-maker">Make a paper wallet</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro shell">
+      <div class="intro-copy">
+        <p class="eyebrow">THE PAPER WALLET STUDY <span> / 001</span></p>
+        <h1>A little fortune.<br><em>Folded for later.</em></h1>
+        <p class="intro-deck">A printable transparent address and its private key, tucked beneath a folding seal. Choose the Catecash network before generating.</p>
+        <a class="primary-link" href="#wallet-maker">Make a paper wallet</a>
+      </div>
+      <div class="intro-art" aria-hidden="true"><img id="intro-bill-image" src="/assets/catecash-1.webp" alt=""></div>
+    </section>
+
+    <section class="truth-band" aria-label="Important wallet status"><div class="shell truth-inner"><strong>NETWORK STATUS</strong><p>Catecash mainnet is running on private peers with a public explorer and wallet gateway. This paper wallet uses current candidate address parameters; its keys have not been validated end to end against funded mainnet data. Do not deposit funds into a paper wallet until its recovery and spending path is verified. Never send funds to a network other than the one shown on the note.</p></div></section>
+
+    <section class="how shell" id="how-it-folds" aria-labelledby="how-title">
+      <div class="section-head"><p class="eyebrow">THE IDEA <span>/ 002</span></p><h2 id="how-title">A secret with<br><em>a paper door.</em></h2></div>
+      <div class="how-grid">
+        <article><span class="step">01</span><h3>Make</h3><p>Choose devnet, testnet, or mainnet candidate, then generate a fresh key and matching transparent address in this browser.</p></article>
+        <article><span class="step">02</span><h3>Fold</h3><p>Cut around the outside edge. Fold the private half right at the center line, then fold the bill artwork flap down over it.</p></article>
+        <article><span class="step">03</span><h3>Keep</h3><p>Keep the printed WIF private key offline and secure. Anyone with it can spend funds sent to this address.</p></article>
+      </div>
+    </section>
+
+    <section class="maker" id="wallet-maker" aria-labelledby="maker-title">
+      <div class="shell maker-head">
+        <div><p class="eyebrow">THE PRINT STUDIO <span>/ 003</span></p><h2 id="maker-title">Make a note.<br><em>Try the fold.</em></h2></div>
+        <div class="maker-copy"><p>Generate a fresh key in your browser. Nothing is sent to the site. This is a single transparent key, separate from a seed phrase wallet. Mainnet address parameters remain under review, so verify recovery before funding.</p><div class="denomination-picker"><label for="network">Choose a network</label><select id="network" name="network"><option value="devnet" selected>Devnet</option><option value="testnet">Testnet</option><option value="mainnet">Mainnet candidate</option></select><small id="network-notice">Development network · provisional address format</small></div><div class="denomination-picker"><label for="denomination">Choose a denomination</label><select id="denomination" name="denomination"><option value="1" selected>1 CATE</option><option value="2">2 CATE</option><option value="5">5 CATE</option><option value="10">10 CATE</option><option value="20">20 CATE</option><option value="50">50 CATE</option><option value="100">100 CATE</option></select><small>Choose the artwork before printing.</small></div><div class="controls"><button id="generate" class="button button-primary" type="button">Generate new address</button><button id="print" class="button" type="button" disabled>Print note</button><button id="clear" class="button button-quiet" type="button" disabled>Clear</button></div><div class="reveal-control"><button id="reveal" class="reveal-slider" type="button" disabled aria-pressed="false" aria-label="Slide right and hold to reveal the private key. With a keyboard, hold Space or Enter." aria-describedby="reveal-hint"><span class="reveal-slider-fill" aria-hidden="true"></span><span class="reveal-slider-label" aria-hidden="true">SLIDE &amp; HOLD TO REVEAL</span><span class="reveal-slider-thumb" aria-hidden="true">→</span></button><p id="reveal-hint" class="reveal-hint">Release to cover it again · Keyboard: hold Space or Enter</p></div><p id="maker-status" class="maker-status" role="status" aria-live="polite">Choose a network, then generate an address.</p></div>
+      </div>
+      <div class="sheet-scroller" aria-label="Scrollable paper wallet preview"><div class="sheet-stage">
+        <div class="wallet-sheet" id="wallet-sheet">
+          <div class="sheet-instructions"><div class="notes-topline"><span class="cut-label">CUT ALONG THE OUTER EDGE</span><span class="notes-scissors" aria-hidden="true">✂</span></div><div class="notes-paper"><span class="notes-title">NOTES</span><div class="notes-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><small>PRINT AT 100% SCALE · LANDSCAPE</small></div>
+          <div class="fold-flap"><span class="flap-caption">OUTER SEAL · FOLD DOWN SECOND</span><div class="flap-pattern"><img id="flap-bill-image" class="flap-bill-image" src="/assets/catecash-1.webp" width="1774" height="887" alt="Catecash 1 concept banknote artwork"></div><span class="fold-guide">FOLD SEAL DOWN ↓</span></div>
+          <div class="note-face">
+            <div class="ornament ornament-one" aria-hidden="true">❧</div><div class="ornament ornament-two" aria-hidden="true">❧</div>
+            <div class="note-top"><span>SPECIMEN · CATECASH</span><span><span id="note-network">DEVNET</span> · <span id="note-denomination">1 CATE</span></span></div>
+            <div class="private-panel"><p id="private-label" class="panel-label">DEVNET PRIVATE KEY · COMPRESSED WIF</p><div id="secret-content" class="secret-content"><div id="private-qr" class="qr-box" aria-label="Private key WIF QR code"></div><div class="data-copy"><span>FOLD THIS SIDE INWARD</span><code id="private-value"></code></div></div><div id="secret-cover" class="secret-cover"><span>✦</span><strong>THE SECRET SIDE</strong><small>Generate, then reveal briefly or print before folding.</small></div><span class="note-bottom">FOLD THIS HALF RIGHT AT THE CENTER →</span></div>
+            <div class="public-panel"><div class="note-brand"><img src="/assets/catecash-cat-icon.webp" width="78" height="78" alt=""><div><span>doge &lt; catecash &gt; coin</span><strong>CATECASH</strong><span id="selected-denomination" class="selected-denomination">1 CATE</span></div></div><p id="public-label" class="panel-label">DEVNET TRANSPARENT P2PKH ADDRESS</p><div class="public-data"><div id="public-qr" class="qr-box" aria-label="Public address QR code"><span class="qr-placeholder">QR</span></div><div class="data-copy"><span>VISIBLE BEFORE FOLDING</span><code id="public-value">Generate an address</code></div></div><span class="note-bottom">VERIFY NETWORK BEFORE DEPOSIT</span></div>
+            <div class="note-footer"><span>SINGLE TRANSPARENT KEY · KEEP PRIVATE SIDE SECRET</span><span>✦ &nbsp; CATECASH.COM &nbsp; ✦</span></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="shell below-note"><p>Fold the private half right along the center line, then fold the banknote artwork seal down over it. The folds hide the printed private key from casual view. A fold is a physical cover, not encryption. Never photograph, upload, or share the WIF key. Verify recovery in a compatible wallet before funding.</p><a href="/">Back to Catecash</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>CATECASH · PAPER STUDY</span><span>NETWORK FORMATS SUBJECT TO CHANGE</span><a href="https://github.com/catecash" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="shell footer-legal"><p>© 2026 <a href="https://athena.live/" target="_blank" rel="noopener noreferrer">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer>
+</body>
+</html>
