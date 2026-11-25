@@ -31,9 +31,9 @@
 
     <section id="status"><h2>What should an agent know first?</h2>
       <p><strong>What is Catecash?</strong> An independent Equihash digital currency. Its ongoing reward design draws on Dogecoin; the node starts from Zebra and targets Zcash feature parity, including shielded payments. It is not affiliated with Dogecoin, the Zcash Foundation, or Electric Coin Company.</p>
-      <p><strong>What is implemented?</strong> The Catecash Zebra fork operates a privately peered mainnet with a public explorer and wallet gateway. Devnet and private testnet support separate rehearsals. Check the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/mainnet-checklist.md">mainnet checklist</a> for open release gates before describing broader access as ready.</p>
+      <p><strong>What is implemented?</strong> The Catecash Zebra fork operates a live mainnet with open network ports, a public explorer, and a wallet gateway. Devnet and private testnet support separate rehearsals. Check the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/mainnet-checklist.md">mainnet checklist</a> for current implementation and review status.</p>
       <p><strong>What are the proposed economics?</strong> Equihash proof of work, a 25-second target, a continuing 5,000 CATE subsidy per publicly mineable block, no halving, no spendable premine, and no founder or team allocation. These are targets requiring final rules, tests, and review. See the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/protocol-plan.md">protocol plan</a>.</p>
-      <p><strong>Can a user mine on mainnet?</strong> Mainnet mining is active on private peers. Public mining access is not open. Do not present the local devnet guide as a route to mainnet rewards.</p>
+      <p><strong>Can a user mine on mainnet?</strong> Mainnet mining has started and network ports are open. Do not present the local devnet guide as a route to mainnet rewards.</p>
     </section>
 
     <section id="repositories"><h2>Which repository does what?</h2><p>These links point to source repositories. Read each README and its status notes before claiming a feature is released.</p>
@@ -64,7 +64,7 @@
 # In a second terminal:
 target/debug/zebrad -c configs/catecash-devnet-miner.toml start</code></pre>
       <p><strong>What about external miners?</strong> The development node documents <code>getblocktemplate</code> and <code>submitblock</code> for an Equihash miner. Follow its authenticated RPC and network guidance; there is no public mining endpoint advertised here.</p>
-      <p><strong>What about testnet or mainnet?</strong> The testnet is a private rehearsal. Mainnet is running on private peers with a public explorer and wallet gateway; public P2P and mining remain closed. Do not reuse devnet keys, genesis data, or sample addresses on mainnet.</p>
+      <p><strong>What about testnet or mainnet?</strong> The testnet is a private rehearsal. Mainnet mining has started and network ports are open, with a public explorer and wallet gateway. Do not reuse devnet keys, genesis data, or sample addresses on mainnet.</p>
     </section>
 
     <section id="sources"><h2>How should agents use and cite this information?</h2>
