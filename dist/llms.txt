@@ -1,6 +1,6 @@
 # Catecash
 
-> Catecash mainnet is running on privately peered nodes. Its public explorer shows live blocks, and its wallet gateway serves compatible clients. Public node peering and mining are not open; devnet and testnet are separate test networks.
+> Catecash mainnet mining has started and network ports are open. Its public explorer shows live blocks, and its wallet gateway serves compatible clients. Devnet and testnet are separate test networks.
 
 ## Start here
 - [Project overview and FAQ](https://catecash.com/): concept, proposed economics, network directory, and concise questions and answers.
