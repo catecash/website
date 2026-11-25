@@ -1,8 +1,8 @@
 # Catecash website
 
-## Chrome wallet download
+## Browser wallet downloads
 
-`dist/wallet/` explains how to install the alpha Chrome extension, and the home page links to it. `dist/downloads/catecash-wallet-chrome-0.1.0.zip` is a ZIP of the tracked `dist/` output from `../source/catecash-chrome-wallet`, with `manifest.json` at the ZIP root. When updating the extension, rebuild and test it, replace the ZIP, update the version and SHA-256 displayed on the wallet page, and verify the extracted package before deploying. Mainnet sending is currently disabled; keep that status accurate on both pages.
+`dist/wallet/` lists separate alpha packages and installation steps for Chrome, Brave, Firefox, and Safari. The Safari ZIP is a temporary macOS developer preview, not a signed app release. Each `dist/downloads/catecash-wallet-<browser>-0.1.0.zip` packages the corresponding tracked `../source/catecash-<browser>-wallet/dist/` with `manifest.json` at its root. Rebuild and test each extension, replace its ZIP, update its version and SHA-256 on the wallet page, and verify the extracted package before deployment. Mainnet sending is disabled on all four packages.
 
 The separate `faucet/` application is prepared for `faucet.catecash.com`. Its own README documents Turnstile, claim limits, a dedicated mainnet payout signer, and hosting. It starts closed until the signer is deployed, funded, and paired with private Turnstile credentials.
 
