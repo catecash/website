@@ -6,6 +6,7 @@
 - [Project overview and FAQ](https://catecash.com/): concept, proposed economics, network directory, and concise questions and answers.
 - [Agents guide](https://catecash.com/agents/): repository map, source of truth, and local development mining instructions.
 - [Paper wallet concept](https://catecash.com/paper-wallet/): development design study, not a production wallet.
+- [Chrome wallet alpha](https://catecash.com/wallet/): download and manual installation; transparent devnet and testnet sends, mainnet sending disabled.
 - [Support](https://catecash.com/support/): user help and network status.
 
 ## Source of truth
