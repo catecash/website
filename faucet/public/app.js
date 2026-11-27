@@ -17,7 +17,7 @@ function renderWidget() {
 
 async function init() {
   try {
-    const response = await fetch('/api/config', { cache: 'no-store' });
+    const response = await fetch('api/config', { cache: 'no-store' });
     if (!response.ok) throw new Error();
     config = await response.json();
     const names = { devnet: 'devnet', testnet: 'testnet', mainnet: 'mainnet' };
@@ -25,6 +25,7 @@ async function init() {
     if (!networkName) throw new Error('Unknown network');
     document.title = `Catecash ${config.networkLabel} Faucet`;
     document.querySelectorAll('.network-name').forEach(node => { node.textContent = networkName; });
+    document.getElementById('explorer-link').href = config.network === 'mainnet' ? 'https://scan.catecash.com' : `https://scan-${config.network}.catecash.com`;
     document.getElementById('claim-amount').textContent = `${config.amount} CATE`;
     document.getElementById('cooldown').textContent = `${config.addressCooldownHours} hours`;
     if (!config.enabled) {
@@ -52,7 +53,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   show('Checking your claim…');
   try {
-    const response = await fetch('/api/claim', {
+    const response = await fetch('api/claim', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ address: document.getElementById('address').value.trim(), turnstileToken })
     });

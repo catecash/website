@@ -7,16 +7,20 @@ faucet.catecash.com {
     }
 }
 
-faucet-devnet.catecash.com {
-    encode zstd gzip
-    reverse_proxy 127.0.0.1:8083 {
-        header_up X-Faucet-Client-IP {remote_host}
-    }
-}
-
-faucet-testnet.catecash.com {
-    encode zstd gzip
-    reverse_proxy 127.0.0.1:8084 {
-        header_up X-Faucet-Client-IP {remote_host}
-    }
-}
+# Add these routes before the existing catch-all reverse_proxy in the
+# catecash.com Caddy site block. handle_path strips the public prefix.
+# route {
+#     redir /faucet/devnet /faucet/devnet/ 308
+#     redir /faucet/testnet /faucet/testnet/ 308
+#     handle_path /faucet/devnet/* {
+#         reverse_proxy 127.0.0.1:8083 {
+#             header_up X-Faucet-Client-IP {remote_host}
+#         }
+#     }
+#     handle_path /faucet/testnet/* {
+#         reverse_proxy 127.0.0.1:8084 {
+#             header_up X-Faucet-Client-IP {remote_host}
+#         }
+#     }
+#     reverse_proxy 127.0.0.1:8081
+# }
