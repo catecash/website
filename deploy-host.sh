@@ -19,8 +19,12 @@ done
 ssh "${ssh_args[@]}" "root@$server_ip" 'test -f /opt/catecash/compose.yaml && test -f /opt/catecash/Caddyfile'
 tar -C "$site_dir" -cf - Caddyfile Dockerfile Merch.Dockerfile merch-server.mjs compose.yaml dist \
   | ssh "${ssh_args[@]}" "root@$server_ip" 'tar -C /opt/catecash -xf -'
-awk '/^(PRINTIFY_API_KEY|MERCH_STRIPE_API_KEY|STRIPE_WEBHOOK_SECRET)=/ { print }' "$env_source" \
-  | ssh "${ssh_args[@]}" "root@$server_ip" 'umask 077; cat > /opt/catecash/merch.env'
+ssh "${ssh_args[@]}" "root@$server_ip" 'install -d -m 0700 /opt/catecash/secrets'
+for name in PRINTIFY_API_KEY MERCH_STRIPE_API_KEY STRIPE_WEBHOOK_SECRET; do
+  secret_name="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')"
+  awk -v name="$name" 'index($0, name "=") == 1 { print substr($0, length(name) + 2); exit }' "$env_source" \
+    | ssh "${ssh_args[@]}" "root@$server_ip" "umask 077; cat > /opt/catecash/secrets/$secret_name"
+done
 
 ssh "${ssh_args[@]}" "root@$server_ip" 'bash -s' <<'REMOTE'
 set -euo pipefail
@@ -46,6 +50,7 @@ SOURCES
 fi
 docker compose -f /opt/catecash/compose.yaml --project-directory /opt/catecash up -d --build --remove-orphans
 docker compose -f /opt/catecash/compose.yaml --project-directory /opt/catecash ps
+rm -f /opt/catecash/merch.env
 
 if ! grep -q '^catecash.com, www.catecash.com {' /etc/caddy/Caddyfile; then
   cp /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.before-catecash.$(date +%Y%m%d%H%M%S)"

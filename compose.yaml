@@ -11,12 +11,25 @@ services:
       dockerfile: Merch.Dockerfile
     image: catecash-merch:local
     restart: unless-stopped
-    env_file: merch.env
     environment:
       SITE_ORIGIN: https://catecash.com
       ORDER_DIR: /app/data/orders
       APPLICATION_DIR: /app/data/applications
+      PRINTIFY_API_KEY_FILE: /run/secrets/printify_api_key
+      MERCH_STRIPE_API_KEY_FILE: /run/secrets/merch_stripe_api_key
+      STRIPE_WEBHOOK_SECRET_FILE: /run/secrets/stripe_webhook_secret
+    secrets:
+      - printify_api_key
+      - merch_stripe_api_key
+      - stripe_webhook_secret
     volumes:
       - merch-orders:/app/data
 volumes:
   merch-orders:
+secrets:
+  printify_api_key:
+    file: ./secrets/printify_api_key
+  merch_stripe_api_key:
+    file: ./secrets/merch_stripe_api_key
+  stripe_webhook_secret:
+    file: ./secrets/stripe_webhook_secret

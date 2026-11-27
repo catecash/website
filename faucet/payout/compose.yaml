@@ -1,0 +1,19 @@
+services:
+  payout:
+    build:
+      context: ..
+      dockerfile: payout/Dockerfile
+    network_mode: host
+    user: "${CATECASH_UID:?Set the host catecash UID}:${CATECASH_GID:?Set the host catecash GID}"
+    restart: unless-stopped
+    environment:
+      FAUCET_WALLET_KEY_FILE: /run/secrets/faucet.key
+      PAYOUT_TOKEN_FILE: /run/secrets/faucet-payout.token
+      PAYOUT_LEDGER_FILE: /var/lib/catecash-faucet-payout/payouts.json
+      CATE_RPC_URL: http://127.0.0.1:34332/
+      CATE_RPC_COOKIE_FILE: /var/lib/catecash-mainnet-candidate/.cache/zebra/.cookie
+    volumes:
+      - /etc/catecash/faucet.key:/run/secrets/faucet.key:ro
+      - /etc/catecash/faucet-payout.token:/run/secrets/faucet-payout.token:ro
+      - /var/lib/catecash-mainnet-candidate/.cache/zebra:/var/lib/catecash-mainnet-candidate/.cache/zebra:ro
+      - /var/lib/catecash-faucet-payout:/var/lib/catecash-faucet-payout

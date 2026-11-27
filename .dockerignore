@@ -1,6 +1,7 @@
 .git
 .env
 merch.env
+secrets
 .env
 .openai
 *.tar.gz

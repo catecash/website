@@ -1,0 +1,9 @@
+.git/
+private/
+data/
+secrets/
+faucet.env
+*.env
+*.key
+*.token
+*.test.mjs

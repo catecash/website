@@ -25,6 +25,7 @@ const introBillImage = $('#intro-bill-image');
 const noteDenomination = $('#note-denomination');
 const selectedDenomination = $('#selected-denomination');
 const denominations = new Set(['1', '2', '5', '10', '20', '50', '100']);
+const pageTitle = document.title;
 let secretBytes = null;
 let secretWif = '';
 let activePointer = null;
@@ -132,6 +133,7 @@ function clearWallet() {
   if (secretBytes) secretBytes.fill(0);
   secretBytes = null;
   secretWif = '';
+  document.title = pageTitle;
   publicValue.textContent = 'Generate an address';
   publicQr.replaceChildren(Object.assign(document.createElement('span'), { className: 'qr-placeholder', textContent: 'QR' }));
   revealButton.disabled = true;
@@ -154,6 +156,7 @@ async function generateWallet() {
     secretBytes = newSecret();
     const { address, wif } = await addressAndWif(secretBytes, networkSelect.value);
     secretWif = wif;
+    document.title = address;
     publicValue.textContent = address;
     renderQr(publicQr, address, 'Public address QR code');
     revealButton.disabled = false;

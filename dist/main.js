@@ -235,13 +235,30 @@ if (finePointer.matches && !reducedMotion.matches) {
   overlay.setAttribute('aria-hidden', 'true');
   overlay.innerHTML = `<svg class="laser-beam" aria-hidden="true"><path class="laser-beam-glow"/><path class="laser-beam-core"/></svg>
     <span class="laser-dot"></span>
-    <span class="laser-cat-shadow"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M28 67c-3-12-2-29 3-46l14 11c9-4 20-4 29 0l14-11c5 17 6 34 3 46-2 10-10 18-20 22l4 8H38l4-8C34 85 30 78 28 67Z"/><path d="M31 68c-17 2-20 18-11 24 7 5 16 2 19-4" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></span>`;
+    <span class="laser-cat-shadow"><svg viewBox="-78 -66 156 132" aria-hidden="true">
+      <ellipse class="cat-ground" cx="-4" cy="48" rx="50" ry="7"/>
+      <g class="cat-facing">
+        <g class="cat-tail"><path d="M-49 -13 Q-68 -30 -67 -45 Q-66 -57 -56 -59"/></g>
+        <g class="cat-hind-far"><path d="M-39 8 Q-44 22 -51 37 Q-55 43 -46 44 L-28 44 Q-25 40 -34 37 L-28 20Z"/></g>
+        <g class="cat-front-far"><path d="M17 8 Q17 23 12 37 Q9 43 18 44 L35 44 Q39 40 29 37 L28 13Z"/></g>
+        <g class="cat-body"><path d="M-56 -12 Q-51 -31 -31 -32 Q-14 -35 5 -24 Q20 -28 33 -17 Q42 -8 38 8 Q29 19 10 19 Q-9 23 -26 17 Q-49 18 -56 3 Q-60 -4 -56 -12Z"/>
+          <g class="cat-head"><path d="M28 -19 L31 -43 Q32 -47 37 -42 L49 -30 L61 -43 Q65 -46 66 -41 L66 -18 Q72 -11 69 0 Q65 11 54 13 Q43 14 34 8 Q24 -1 27 -12Z"/><path d="M58 3 Q69 2 73 -2 Q69 -8 62 -8 Q56 -5 58 3Z"/></g>
+        </g>
+        <g class="cat-hind-near"><path d="M-43 9 Q-38 23 -47 37 Q-52 42 -44 44 L-25 44 Q-21 41 -30 37 Q-25 23 -22 14Z"/></g>
+        <g class="cat-front-near"><path d="M19 10 Q24 24 17 38 Q14 43 23 44 L40 44 Q43 40 33 37 L35 11Z"/></g>
+      </g>
+    </svg></span>`;
   document.body.append(overlay);
   const dot = overlay.querySelector('.laser-dot');
   const shadow = overlay.querySelector('.laser-cat-shadow');
+  const facing = shadow.querySelector('.cat-facing');
+  const body = shadow.querySelector('.cat-body');
+  const head = shadow.querySelector('.cat-head');
+  const tail = shadow.querySelector('.cat-tail');
+  const legs = [shadow.querySelector('.cat-hind-far'), shadow.querySelector('.cat-front-far'), shadow.querySelector('.cat-hind-near'), shadow.querySelector('.cat-front-near')];
   const beamPaths = overlay.querySelectorAll('.laser-beam path');
   const pointer = { x: 0, y: 0, visible: false };
-  const cat = { x: 0, y: 0, vx: 0, vy: 0, offsetX: 0, offsetY: 0, previousX: 0, previousY: 0, nextJump: 0, jumpAt: 0 };
+  const cat = { x: 0, y: 0, vx: 0, vy: 0, offsetX: 0, offsetY: 0, previousX: 0, previousY: 0, nextJump: 0, jumpAt: 0, gait: 0, lastFrame: 0, facing: 1 };
   const random = (min, max) => min + Math.random() * (max - min);
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const makeGene = () => ({ angle: random(0, Math.PI * 2), radius: random(30, 105), pace: random(650, 1350), spring: random(.035, .095) });
@@ -285,17 +302,36 @@ if (finePointer.matches && !reducedMotion.matches) {
     if (now >= cat.nextJump) chooseJump(now);
     const targetX = clamp(pointer.x + cat.offsetX, 36, innerWidth - 36);
     const targetY = clamp(pointer.y + cat.offsetY, 36, innerHeight - 36);
+    const dt = Math.min(48, now - (cat.lastFrame || now));
+    cat.lastFrame = now;
     cat.vx = (cat.vx + (targetX - cat.x) * selected.spring) * .76;
     cat.vy = (cat.vy + (targetY - cat.y) * selected.spring) * .76;
     cat.x += cat.vx;
     cat.y += cat.vy;
     const hop = Math.max(0, Math.sin(Math.min(1, (now - cat.jumpAt) / 420) * Math.PI));
-    shadow.style.transform = `translate3d(${cat.x}px, ${cat.y - hop * 13}px, 0) translate(-50%, -50%) scale(${1 + hop * .12}) rotate(${clamp(cat.vx * .18, -11, 11)}deg)`;
+    const speed = Math.hypot(cat.vx, cat.vy);
+    const energy = clamp(speed / 5, 0, 1);
+    cat.gait += dt * (.004 + energy * .024);
+    const stride = Math.sin(cat.gait);
+    const breathe = Math.sin(now * .0025);
+    const lookX = pointer.x - cat.x;
+    if (Math.abs(lookX) > 12) cat.facing = lookX < 0 ? -1 : 1;
+    const lean = clamp(cat.vy * .45, -9, 9);
+    facing.setAttribute('transform', `translate(0 ${(-hop * 9).toFixed(2)}) scale(${cat.facing} 1) rotate(${lean})`);
+    body.setAttribute('transform', `translate(0 ${(-hop * 3 + stride * energy * 2 + breathe * 1.2).toFixed(2)}) scale(${(1 + hop * .08 + energy * .04).toFixed(3)} ${(1 - hop * .05 - energy * .025 + breathe * .012).toFixed(3)})`);
+    head.setAttribute('transform', `rotate(${(clamp((pointer.y - cat.y) * .13, -11, 11) + Math.sin(now * .005) * 2).toFixed(2)} 47 -12)`);
+    tail.setAttribute('transform', `rotate(${(Math.sin(now * .006 + cat.gait * .35) * 17 - energy * 11).toFixed(2)} -49 -13)`);
+    legs.forEach((leg, index) => {
+      const angle = Math.sin(cat.gait + (index === 0 || index === 3 ? 0 : Math.PI)) * (7 + energy * 23);
+      leg.setAttribute('transform', `rotate(${angle.toFixed(2)} ${index % 2 === 0 ? -34 : 25} 11)`);
+    });
+    shadow.style.transform = `translate3d(${cat.x}px, ${cat.y}px, 0) translate(-50%, -50%)`;
     frame = requestAnimationFrame(animate);
   }
 
   function hideLaser() {
     pointer.visible = false;
+    cat.lastFrame = 0;
     overlay.classList.remove('is-visible');
     document.body.classList.remove('laser-active');
     if (frame) cancelAnimationFrame(frame);

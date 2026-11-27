@@ -1,4 +1,5 @@
 private/
+secrets/
 data/
 faucet.env
 *.env
