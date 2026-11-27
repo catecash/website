@@ -18,10 +18,14 @@ services:
       PRINTIFY_API_KEY_FILE: /run/secrets/printify_api_key
       MERCH_STRIPE_API_KEY_FILE: /run/secrets/merch_stripe_api_key
       STRIPE_WEBHOOK_SECRET_FILE: /run/secrets/stripe_webhook_secret
+      VALIDATOR_STANDARD_PRICE_ID_FILE: /run/secrets/validator_standard_price_id
+      VALIDATOR_EXPEDITED_PRICE_ID_FILE: /run/secrets/validator_expedited_price_id
     secrets:
       - printify_api_key
       - merch_stripe_api_key
       - stripe_webhook_secret
+      - validator_standard_price_id
+      - validator_expedited_price_id
     volumes:
       - merch-orders:/app/data
 volumes:
@@ -33,3 +37,7 @@ secrets:
     file: ./secrets/merch_stripe_api_key
   stripe_webhook_secret:
     file: ./secrets/stripe_webhook_secret
+  validator_standard_price_id:
+    file: ./secrets/validator_standard_price_id
+  validator_expedited_price_id:
+    file: ./secrets/validator_expedited_price_id

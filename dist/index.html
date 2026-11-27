@@ -227,6 +227,16 @@ html,body{overflow-x:clip}
 .footer-legal nav{display:flex;gap:18px;flex-wrap:wrap}
 .footer-legal a{text-underline-offset:3px}
 .merch-feature{background:#f0f0df;border-top:1px solid #bdcba9;border-bottom:1px solid #bdcba9}
+.operator-feature{background:#163b29;color:#f5f2df;border-top:1px solid #557153;border-bottom:1px solid #557153}
+.operator-feature-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center}
+.operator-feature h2{margin:12px 0;font-size:clamp(2.5rem,4vw,4.5rem)}
+.operator-feature h2 em{color:#e4d69a}
+.operator-feature .section-kicker{color:#e4d69a}
+.operator-feature p{max-width:690px;color:#d6e0cd;line-height:1.65}
+.operator-feature .paper-feature-link{background:#e9dca9;color:#173a27;border-color:#e9dca9;text-align:center}
+.operator-feature .paper-feature-link:hover{background:#fff0be}
+.operator-feature-price{font-size:.82rem;margin-top:14px}
+@media(max-width:760px){.operator-feature-grid{grid-template-columns:1fr;gap:20px}}
 .merch-feature-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:center}
 .merch-feature .section-deck{margin:25px 0;color:#425b47}
 .merch-feature-image{display:block;max-width:480px;justify-self:center;border:1px solid #81906a;box-shadow:0 22px 45px #173b2420}
@@ -465,6 +475,10 @@ body.laser-active,body.laser-active *{cursor:none!important}
       <div class="shell paper-feature-grid"><div><p class="section-kicker">THE PAPER STUDY <span>05</span></p><h2 id="paper-feature-title" class="motion-title"><span class="title-line"><span>Fold the future.</span></span><span class="title-line"><em>For now, just for fun.</em></span></h2><p class="section-deck">Make a banknote-inspired print with QR codes and a secret panel hidden by a folding seal. The design uses real key formats, but recovery and spending have not been validated for funded mainnet use.</p><a class="paper-feature-link" href="/paper-wallet/">Explore the paper wallet concept</a></div><div class="paper-feature-art reveal"><img src="/assets/catecash-cat-icon.webp" width="600" height="600" alt="Catecash cat emblem"><span>PRINT · FOLD · KEEP</span></div></div>
     </section>
 
+    <section class="operator-feature section" aria-labelledby="operator-feature-title">
+      <div class="shell operator-feature-grid"><div><p class="section-kicker">NETWORK OPERATOR APPLICATIONS</p><h2 id="operator-feature-title">Apply for verified <em>operator status.</em></h2><p>Submit your infrastructure plan for review. The application fee covers processing; verified status and operator access require separate approval. Payment does not guarantee access, tokens, or earnings.</p></div><div><a class="paper-feature-link" href="/validator/">Start your application ↗</a><p class="operator-feature-price">Standard $2,500 · Expedited $2,800</p></div></div>
+    </section>
+
     <section class="merch-feature section" aria-labelledby="merch-feature-title">
       <div class="shell merch-feature-grid"><div><p class="section-kicker">CATECASH CULTURE</p><h2 id="merch-feature-title">Wear the <em>idea.</em></h2><p class="section-deck">The limited edition Catecash shirt is here. Show up for the culture and support the work while the project takes shape.</p><a class="paper-feature-link" href="/merch/">Shop the shirt</a><p class="merch-feature-note">Merch only. Shirt purchases do not grant CATE or network access.</p></div><a class="merch-feature-image" href="/merch/" aria-label="View the Catecash shirt"><img src="/assets/catecash-shirt-front.jpg" width="900" height="900" loading="lazy" alt="White Catecash limited edition shirt"></a></div>
     </section>
@@ -505,7 +519,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
       <nav class="footer-links" aria-label="Site directory">
         <div><h2>Explore</h2><a href="#about">The idea</a><a href="#approach">The principles</a><a href="#tokenomics">The economics</a><a href="#roadmap">The roadmap</a><a href="#faq">FAQ</a></div>
         <div><h2>Build</h2><a href="#network-links">Network links</a><a href="/wallet/">Browser wallets</a><a href="#source">Open source</a><a href="/agents/">For agents</a><a href="/paper-wallet/">Paper wallet</a></div>
-        <div><h2>Connect</h2><a href="https://faucet.catecash.com/">Faucet</a><a href="/merch/">Merch</a><a href="#contact">Contact</a><a href="https://x.com/catecash" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://github.com/catecash" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div><h2>Connect</h2><a href="https://faucet.catecash.com/">Faucet</a><a href="/merch/">Merch</a><a href="/validator/">Operator application</a><a href="#contact">Contact</a><a href="https://x.com/catecash" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://github.com/catecash" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </nav>
     </div>
     <div class="shell footer-legal"><p>© 2026 <a href="https://athena.live/" target="_blank" rel="noopener noreferrer">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="#top">Back to top ↑</a></nav></div>

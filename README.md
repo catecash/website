@@ -14,9 +14,9 @@ Set `PRINTIFY_API_KEY`, a dedicated `MERCH_STRIPE_API_KEY`, and `STRIPE_WEBHOOK_
 
 To test locally, run `node --test merch-server.test.mjs` and `docker compose config --quiet` with placeholder files in the ignored `secrets/` directory. Avoid sending a live payment during a smoke test. The Stripe success redirect does not itself confirm payment; fulfillment is initiated by the signed webhook.
 
-## Former network operator applications
+## Network operator applications
 
-The paid operator application is closed. New Checkout Sessions cannot be created, and the public application page has been removed. The signed Stripe webhook still records payments for any Checkout Sessions created before closure in the private `merch-orders` Docker volume under `/app/data/applications`. Keep those records restricted because they contain personal information.
+The `/validator/` page accepts standard ($2,500) and expedited ($2,800) applications. Set `VALIDATOR_STANDARD_PRICE_ID` and `VALIDATOR_EXPEDITED_PRICE_ID` in the ignored workspace root `.env` to the matching active Stripe Price IDs. `deploy-host.sh` transfers them to restricted host files, and Compose mounts them read-only into the merch service. The same signed Stripe webhook records paid applications in the private `merch-orders` Docker volume under `/app/data/applications`; payment starts review but does not grant verified status. Keep those records restricted because they contain personal information.
 
 Static site in `dist/`, served by Caddy. It is separate from the Catecash Zebra development checkout in `../source/catecash-zebra`.
 

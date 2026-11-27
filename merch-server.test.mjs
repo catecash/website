@@ -11,7 +11,7 @@ process.env.ORDER_DIR = await mkdtemp(join(tmpdir(), 'catecash-merch-test-'));
 process.env.APPLICATION_DIR = await mkdtemp(join(tmpdir(), 'catecash-app-test-'));
 process.env.VALIDATOR_STANDARD_PRICE_ID = 'price_test_standard';
 process.env.VALIDATOR_EXPEDITED_PRICE_ID = 'price_test_expedited';
-const { validSignature, orderFromSession, fulfill, applicationInput, recordApplication, validatorTiers } = await import('./merch-server.mjs');
+const { validSignature, orderFromSession, fulfill, applicationInput, validatorSession, recordApplication, validatorTiers } = await import('./merch-server.mjs');
 
 function paidSession(overrides = {}) {
   return {
@@ -71,6 +71,26 @@ test('validates the application tier and details', () => {
   assert.equal(validatorTiers.expedited.amount, 280000);
   assert.throws(() => applicationInput({ ...good, tier: 'unknown' }));
   assert.throws(() => applicationInput({ ...good, nodePlan: 'short' }));
+});
+
+test('creates operator checkout with the selected Stripe price and application metadata', async () => {
+  const originalFetch = globalThis.fetch;
+  const application = { tier: 'standard', operator: 'Jane Operator', email: 'jane@example.com', nodePlan: 'Dedicated node with monitoring and backups.' };
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url, options });
+    return { ok: true, json: async () => ({ url: 'https://checkout.stripe.com/test-session' }) };
+  };
+  try {
+    assert.equal(await validatorSession(application), 'https://checkout.stripe.com/test-session');
+    assert.equal(calls.length, 1);
+    const body = new URLSearchParams(calls[0].options.body);
+    assert.equal(body.get('line_items[0][price]'), 'price_test_standard');
+    assert.equal(body.get('metadata[store]'), 'catecash-validator-application');
+    assert.equal(body.get('metadata[node_plan]'), application.nodePlan);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('records a paid validator application once and rejects incorrect payment amounts', async () => {
