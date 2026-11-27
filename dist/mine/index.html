@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Copyable Codex prompts for Catecash devnet mining on Mac and Windows, your own node and RPC, and pool development.">
+  <link rel="canonical" href="https://catecash.com/mine/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="stylesheet" href="/legal.css">
+  <title>Mine Catecash with Codex | Catecash</title>
+  <style>
+    .mining-main{max-width:980px}.mining-main h3{font:400 1.35rem Georgia,serif;color:#153a26;margin:20px 0 8px}.mining-main code{background:#edf0de;padding:.12em .32em;overflow-wrap:anywhere}.mining-main pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d2d1e;color:#f4f0d6;padding:18px 21px;border-radius:5px;font-size:.91rem;line-height:1.55;margin:12px 0 22px}.mining-main pre code{background:none;padding:0;color:inherit}.mining-main .status{background:#e8edd8;border-left:4px solid #57744a;padding:18px 22px;margin:22px 0 30px}.mining-main .quick-links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 30px}.mining-main .quick-links a{border:1px solid #57744a;padding:9px 13px;text-decoration:none;font-weight:700}.mining-main .prompt-label{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:0}.mining-main .note{font-size:.92rem;color:#435544}.mining-main .repo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;list-style:none;padding:0}.mining-main .repo-list li{border:1px solid #c9cbb0;padding:13px;margin:0}.mining-main .repo-list a{font-weight:700}@media(max-width:670px){.mining-main .repo-list{grid-template-columns:1fr}.mining-main pre{font-size:.83rem;padding:15px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">&lt; catecash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/mine/" aria-current="page">Mine</a><a href="/pool/">Pool status</a><a href="/wallet/">Wallet</a><a href="/agents/">Developers</a></nav></div></header>
+  <main class="shell legal-main mining-main" id="main">
+    <p class="eyebrow">CATECASH · GETTING STARTED</p>
+    <h1>Mine with Codex, step by step.</h1>
+    <p class="intro">Use these prompts in <a href="https://openai.com/codex/">Codex</a> to download the open-source projects, build a miner, run your own Catecash Zebra node, and test its RPC connection. Start on <strong>devnet</strong> so you can verify every step.</p>
+    <p class="status"><strong>Current status:</strong> Mainnet mining is active on privately peered nodes; public mining access and the public pool are not open. These steps use local development mining; devnet coins are test assets. Check <a href="/pool/">pool status</a> for updates.</p>
+    <nav class="quick-links" aria-label="On this page"><a href="#prepare">Prepare</a><a href="#mac">Mac</a><a href="#windows">Windows</a><a href="#host">Your own host and RPC</a><a href="#pool">Pools</a><a href="#wallet">Wallet test</a></nav>
+
+    <section id="prepare"><h2>1. Prepare source and a payout address</h2>
+      <p>Install Git, Docker Desktop, and Codex. On Apple Silicon macOS, install Xcode Command Line Tools and Python 3.9+. On Windows, install Python 3.12, MSYS2 UCRT64, and a current NVIDIA or AMD OpenCL driver. You need a transparent P2PKH address for your selected network. Back up its key locally: the miner and node need only the public address. A unified <code>cate1…</code> address is not a direct coinbase payout address.</p>
+      <pre><code>git clone https://github.com/catecash/zebra.git catecash-zebra
+git clone https://github.com/catecash/catecash-gpu-miner.git
+git clone https://github.com/catecash/catecash-pc-gpu-miner.git</code></pre>
+      <p class="note">Clone only the miner for your operating system. The Zebra checkout contains the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/devnet-mining.md">devnet key-generation guide</a>; check its current build requirements.</p>
+      <p class="prompt-label">Prompt 1 · inspect and prepare</p>
+      <pre><code>I'm on [Apple Silicon macOS / Windows 10 or 11]. Help me mine Catecash on catecash-devnet. Clone the official catecash/zebra and matching GPU miner repositories into a new workspace. Read their README, CODEX.md, getting-started guide, and any AGENTS.md first. Check branches, hardware, build tools, and network status. Show the exact next commands and verify each result before proceeding. Do not use example payout addresses for a real run.</code></pre>
+      <p class="prompt-label">Prompt 2 · create a local devnet payout key</p>
+      <pre><code>In my catecash-zebra checkout, follow docs/catecash/devnet-mining.md to generate a new devnet transparent P2PKH payout address. Save the key only in a private file outside every repository, restrict its permissions, and tell me how to back it up. Show only the public address. Never print or copy the private key into chat, logs, Git, an image, or a server.</code></pre>
+    </section>
+
+    <section id="mac"><h2>2A. Build and mine on Apple Silicon Mac</h2>
+      <p>Follow the <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/GETTING_STARTED.md">Mac getting-started guide</a>. The optional local node Compose setup needs a compatible Linux ARM64 <code>zebrad</code> binary in an ignored path; cloning source alone does not provide it.</p>
+      <h3>Build and check the GPU</h3>
+      <pre><code>cd catecash-gpu-miner
+make
+make devices
+python3 tests/smoke_solo.py --node-payout
+mac-app/build.sh</code></pre>
+      <p>The smoke test uses mock RPC and does not mine a live block. Set <code>mining.miner_address</code> in ignored <code>local-node/zebrad.toml</code> to your public devnet address, then start your compatible node:</p>
+      <pre><code>docker compose -f local-node/compose.yaml up --build -d
+docker compose -f local-node/compose.yaml logs -f node
+python3 preflight.py --rpc-url http://127.0.0.1:34342 \
+  --cookie-file local-node/rpc/.cookie --network catecash-devnet</code></pre>
+      <p>Wait for sync and a passing preflight. In the app choose <strong>Test RPC</strong>, then <strong>Start Mining</strong>, or try one bounded command:</p>
+      <pre><code>python3 solo.py --rpc-url http://127.0.0.1:34342 \
+  --cookie-file local-node/rpc/.cookie --network catecash-devnet \
+  --max-blocks 1</code></pre>
+      <p class="prompt-label">Prompt 3 · Mac node and solo miner</p>
+      <pre><code>Use catecash-gpu-miner/GETTING_STARTED.md and its local devnet node README section. Build the Mac miner and confirm my Apple GPU is listed. Build or source a compatible Linux ARM64 Catecash zebrad binary from the inspected catecash/zebra revision, verify its hash and network identity, and place it only in the ignored local-node image path. Create an ignored node config with my PUBLIC devnet P2PKH payout address. Start the Docker node with loopback-only cookie-authenticated RPC, wait for sync, run preflight, then attempt one bounded solo block. Report the node tip, RPC check, GPU result, and any accepted block hash. Stop on network mismatch or missing prerequisites.</code></pre>
+    </section>
+
+    <section id="windows"><h2>2B. Build and mine on Windows</h2>
+      <p>The <a href="https://github.com/catecash/catecash-pc-gpu-miner#readme">Windows miner README</a> uses MSYS2 UCRT64 to build the solver and PowerShell to package the app. Use a compatible, synced Zebra node with RPC on loopback or HTTPS. Physical NVIDIA and AMD mining still needs user hardware testing.</p>
+      <p class="prompt-label">Prompt 3 · Windows miner</p>
+      <pre><code>I'm on Windows [version] with an [NVIDIA/AMD model] GPU. Follow catecash-pc-gpu-miner/README.md to install the MSYS2 UCRT64 dependencies, build the OpenCL solver, and package CatecashMiner.exe. Check device and build results. Help me run or connect to my own synced catecash-devnet Zebra node. Set mining.miner_address to my PUBLIC P2PKH payout address; use the RPC cookie FILE PATH, never its contents. Walk me through network selection, Test RPC, GPU selection, Start Mining, and how to identify an accepted block or proposal error. Report what you actually verified.</code></pre>
+      <p class="note">After <code>.\build-app.ps1</code>, keep the entire <code>dist\CatecashMiner\</code> directory together. The miner alone does not create a node or wallet key.</p>
+    </section>
+
+    <section id="host"><h2>3. Run your own host, node, and RPC</h2>
+      <p>A hosted node is optional. Choose a host you control and check its current API and pricing before creating an instance. Create a narrowly scoped provider API credential in its dashboard; store it in a restricted local file or host secret store. Give Codex the <strong>path and variable name</strong>, never the value. Keep SSH keys on your device. Run the node in a container with persistent chain data. Keep RPC private via loopback, SSH tunnel, or an authenticated private network; remote miner RPC requires HTTPS.</p>
+      <p class="prompt-label">Prompt 4 · provision a private devnet node</p>
+      <pre><code>I want my own Catecash devnet node on [provider] in [region], with a budget of [amount/month]. The provider credential is in [LOCAL PRIVATE FILE PATH], named [VARIABLE NAME]; do not display it. Read the current provider API docs and catecash/zebra deployment docs. Show the proposed instance size, estimated cost, firewall ports, persistent storage, backup plan, and exact resources to create. Then provision the chosen scope, deploy Catecash Zebra as a container, set mining.miner_address to my PUBLIC devnet P2PKH address, and keep cookie-authenticated RPC private. Use read-only mounted secret files outside the Docker build context. Verify chain identity, sync, miner RPC access, restart persistence, and firewall rules. Report resource IDs and how to stop billing.</code></pre>
+      <p class="note">The <a href="https://scan-devnet.catecash.com">devnet explorer</a> helps compare chain progress, but is not your node's RPC endpoint. Never paste RPC cookies, API keys, SSH keys, wallet keys, or recovery phrases into a prompt.</p>
+    </section>
+
+    <section id="pool"><h2>4. Explore pool development</h2>
+      <p>The Mac miner has experimental Pool mode. The <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/POOL_PLAN.md">pool plan</a>, loopback development coordinator, verifier, and accounting tests are available in source. The coordinator does <strong>not</strong> pay miners, and no public pool URL has been published. Do not deploy the development coordinator as a paying public pool.</p>
+      <p class="prompt-label">Prompt 5 · local pool rehearsal</p>
+      <pre><code>Read catecash-gpu-miner/POOL_PLAN.md, README.md, pool_server.py, and the pool test instructions. On local devnet only, run the documented pool mock and verifier/accounting tests. Explain what job delivery, share validation, and accounting prove, and identify the missing payout and public launch work. Keep the coordinator on loopback, use no real wallet key or mainnet funds, and do not present mock shares as paid mining. Show how to stop and clean up the test.</code></pre>
+      <p>When a verified public pool opens, its connection instructions will appear on the <a href="/pool/">pool status page</a>. A pool should need your public payout address and worker name, never your private key.</p>
+    </section>
+
+    <section id="wallet"><h2>5. Try the wallet and join the community</h2>
+      <p>The <a href="/wallet/">browser wallet alpha test page</a> has downloads and installation steps for Chrome, Brave, Firefox, and a temporary Safari developer preview. It supports transparent devnet and testnet use; mainnet sending is disabled. Back up and test recovery before relying on it. A separate Catecash mobile wallet test-program enrollment link has not been published here yet.</p>
+      <p>Read the <a href="/agents/">repository map</a>, compare progress in the <a href="https://scan-devnet.catecash.com">devnet explorer</a>, and share reproducible issues or mining results in the relevant GitHub repository. The Mac and Windows guides remain the source of truth for commands.</p>
+      <ul class="repo-list"><li><a href="https://github.com/catecash/zebra">Catecash Zebra node</a><br>Consensus and devnet mining docs</li><li><a href="https://github.com/catecash/catecash-gpu-miner">Mac GPU miner</a><br>Solo miner and pool prototype</li><li><a href="https://github.com/catecash/catecash-pc-gpu-miner">Windows GPU miner</a><br>NVIDIA and AMD OpenCL miner</li><li><a href="/wallet/">Browser wallet alpha</a><br>Current wallet testing downloads</li></ul>
+      <p class="note">CATE is experimental. Treat it as having zero monetary value and do not mine expecting a financial return.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 <a href="https://athena.live/">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Site links"><a href="/">Home</a><a href="/pool/">Pool status</a><a href="/agents/">Agents guide</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>
+</body>
+</html>
