@@ -1,5 +1,9 @@
 # Catecash website
 
+## Browser wallet downloads
+
+`dist/wallet/` lists separate alpha packages and installation steps for Chrome, Brave, Firefox, and Safari. The Safari ZIP is a temporary macOS developer preview, not a signed app release. Each `dist/downloads/catecash-wallet-<browser>-0.1.0.zip` packages the corresponding tracked `../source/catecash-<browser>-wallet/dist/` with `manifest.json` at its root. Rebuild and test each extension, replace its ZIP, update its version and SHA-256 on the wallet page, and verify the extracted package before deployment. Mainnet sending is disabled on all four packages.
+
 The separate `faucet/` application is prepared for `faucet.catecash.com`. Its own README documents Turnstile, claim limits, a dedicated mainnet payout signer, and hosting. It starts closed until the signer is deployed, funded, and paired with private Turnstile credentials.
 
 ## Merch store
@@ -34,7 +38,7 @@ The page includes an evolutionary decorative motion field. It uses a small popul
 
 `dist/paper-wallet/` prints a single transparent Catecash P2PKH address and its compressed WIF private key. The visitor explicitly selects devnet, testnet, or the mainnet candidate; the node checkout's network contracts supply the address and WIF prefixes. Browser WebCrypto supplies random bytes and SHA-256, while the locally bundled `@noble/curves` and `@noble/hashes` code derives the compressed secp256k1 public key and HASH160. Base58Check encoding is local. The page does not send generated key material to the server, and it does not generate a key on page load. Changing networks clears the current key. The denomination changes only artwork and labels; it does not fund the address. The private half folds inward, then the artwork flap folds down. The WIF is shown only while the slider is held or during printing. The printout is a bearer secret and must be backed up and tested in a compatible wallet before funding. Devnet encodings are provisional, testnet is in private rehearsal, and the mainnet identity remains a candidate; this page does not imply public launch. The strict CSP and `Cache-Control: no-transform` on this route prevent third-party scripts and Cloudflare injection; keep those headers. The bundled `qrcode.mjs` is Kazuhiko Arase's MIT-licensed `qrcode-generator` 2.0.4. The bundled noble code is MIT-licensed; see `dist/paper-wallet/noble-LICENSE.txt`.
 
-Catecash mainnet mining is live, network ports are open, and the explorer and wallet gateway are public. Network ports are open and mainnet mining has started. The current design and unresolved protocol decisions are documented in [vision.md](docs/vision.md) and [protocol-plan.md](docs/protocol-plan.md).
+Catecash mainnet mining is live, network ports are open, and the explorer and wallet gateway are public. The current design and unresolved protocol decisions are documented in [vision.md](docs/vision.md) and [protocol-plan.md](docs/protocol-plan.md).
 
 ## Production deployment: catecash.com
 
