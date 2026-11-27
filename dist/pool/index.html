@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catecash mining pool development status and the checks required before miners can join.">
+  <link rel="canonical" href="https://catecash.com/pool/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <title>Mining pool status | Catecash</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#1b3527;background:#faf8ed}
+    *{box-sizing:border-box}body{margin:0}a{color:#215a38}a:focus-visible{outline:3px solid #b79758;outline-offset:3px}
+    .shell{width:min(880px,calc(100% - 36px));margin:auto}header{background:#0d2d1e;color:#f4f0d6;padding:20px 0}
+    header a{color:inherit;text-decoration:none;font-family:Georgia,serif;font-size:1.25rem}
+    main{padding:65px 0 90px}.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.17em;color:#607a51;text-transform:uppercase}
+    h1,h2{font-family:Georgia,serif;font-weight:400;color:#153a26}h1{font-size:clamp(2.7rem,7vw,4.8rem);line-height:1.05;margin:18px 0 22px}
+    h2{font-size:1.75rem;margin:0 0 12px}p,li{line-height:1.65}p{margin:0 0 16px}.lead{font-size:1.1rem;max-width:700px}
+    .status{display:inline-block;background:#f2e9c9;border:1px solid #b79758;border-radius:4px;padding:10px 14px;font-weight:700;margin:8px 0 35px}
+    section{border-top:1px solid #c9cbb0;padding:28px 0}ul{margin:12px 0 0;padding-left:22px}
+    .note{background:#e9edda;border-left:4px solid #57744a;padding:18px;margin:20px 0 0}
+    footer{background:#0d2d1e;color:#f4f0d6;padding:24px 0}footer a{color:inherit}
+  </style>
+</head>
+<body>
+  <header><div class="shell"><a href="/">&lt; catecash &gt;</a></div></header>
+  <main class="shell">
+    <p class="eyebrow">Mining · pool development</p>
+    <h1>Catecash mining pool</h1>
+    <p class="lead">A Mac GPU client is being tested for shared mining. The public pool is not accepting miners yet.</p>
+    <p class="status" role="status">Status: closed to public mining</p>
+    <section>
+      <h2>What is ready</h2>
+      <ul>
+        <li>The native Apple Silicon miner has Solo and Pool modes.</li>
+        <li>A local pool protocol test exercises job delivery and GPU share submission.</li>
+        <li>A development coordinator checks the node network, share hash, duplicate submissions, and Equihash solution.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Before miners can join</h2>
+      <ul>
+        <li>Finish and test reward accounting, payout terms, and actual payouts.</li>
+        <li>Rehearse multiple workers, stale jobs, node outages, and chain reorganizations.</li>
+        <li>Publish a verified HTTPS pool URL and signed Mac app.</li>
+      </ul>
+      <p class="note">Do not enter an unannounced pool URL or expect rewards from the development service. A valid Catecash transparent address is needed for future payouts; never give a pool your wallet private key.</p>
+    </section>
+    <section>
+      <h2>Follow the work</h2>
+      <p>Read the <a href="https://github.com/catecash/catecash-gpu-miner">Mac miner source</a> and check this page for the public launch status.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="/">Catecash home</a></div></footer>
+</body>
+</html>
