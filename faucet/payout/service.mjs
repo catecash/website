@@ -3,11 +3,11 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { closeSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validMainnetAddress } from '../address.mjs';
+import { validAddress } from '../address.mjs';
+import { networkConfig } from '../networks.mjs';
 import { readWallet } from './wallet.mjs';
 import { loadSigner } from './signer.mjs';
 
-const MAINNET_GENESIS = '050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323';
 const AMOUNT_ATOMS = '10000000';
 const TXID = /^[0-9a-fA-F]{64}$/;
 const HEX = /^[0-9a-fA-F]+$/;
@@ -45,10 +45,10 @@ export class PayoutLedger {
 export function createRpc({ url, cookieFile, fetchImpl = fetch }) {
   if (!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url)) throw new Error('RPC must be local Zebra');
   return async (method, params = []) => {
-    const cookie = readFileSync(cookieFile, 'utf8').trim();
-    if (!/^[^:\s]+:.+$/.test(cookie)) throw new Error('Invalid Zebra RPC cookie');
+    const cookie = cookieFile ? readFileSync(cookieFile, 'utf8').trim() : null;
+    if (cookieFile && !/^[^:\s]+:.+$/.test(cookie)) throw new Error('Invalid Zebra RPC cookie');
     const response = await fetchImpl(url, {
-      method: 'POST', headers: { 'content-type': 'application/json', authorization: `Basic ${Buffer.from(cookie).toString('base64')}` },
+      method: 'POST', headers: { 'content-type': 'application/json', ...(cookie ? { authorization: `Basic ${Buffer.from(cookie).toString('base64')}` } : {}) },
       body: JSON.stringify({ jsonrpc: '2.0', id: 'catecash-faucet', method, params }),
       signal: AbortSignal.timeout(10_000)
     });
@@ -60,9 +60,10 @@ export function createRpc({ url, cookieFile, fetchImpl = fetch }) {
   };
 }
 
-async function verifiedUtxos(rpc, address) {
+async function verifiedUtxos(rpc, address, network) {
+  const expected = networkConfig(network);
   const [info, genesis] = await Promise.all([rpc('getblockchaininfo'), rpc('getblockhash', [0])]);
-  if (info?.chain !== 'catecash-mainnet' || String(genesis).toLowerCase() !== MAINNET_GENESIS || !Number.isSafeInteger(info.blocks) || info.blocks < 1) throw new Error('Wrong or inactive Catecash mainnet');
+  if (info?.chain !== expected.chain || String(genesis).toLowerCase() !== expected.genesis || !Number.isSafeInteger(info.blocks) || info.blocks < 1) throw new Error('Wrong or inactive Catecash network');
   const tip = info.blocks;
   const rows = await rpc('getaddressutxos', [{ addresses: [address] }]);
   if (!Array.isArray(rows) || rows.length > 100) throw new Error('Invalid UTXO response');
@@ -97,8 +98,10 @@ async function readBody(request) {
   return JSON.parse(body);
 }
 
-export function createPayoutService({ token, wallet, ledger, rpc, signer, maxDailyAtoms = 1_000_000_000n, maxTotalAtoms = 10_000_000_000n }) {
+export function createPayoutService({ token, wallet, ledger, rpc, signer, network = 'mainnet', maxDailyAtoms = 100_000_000n, maxTotalAtoms = 1_000_000_000n }) {
+  const expected = networkConfig(network);
   if (!token || !wallet?.address || !wallet?.secret || !ledger || !rpc || !signer) throw new Error('Incomplete payout configuration');
+  if (!validAddress(wallet.address, network) || maxDailyAtoms > 100_000_000n || maxTotalAtoms > 1_000_000_000n) throw new Error('Unsafe payout configuration');
   return createServer(async (request, response) => {
     const send = (status, value) => {
       response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
@@ -110,8 +113,8 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, maxDai
     if (request.headers['content-type']?.split(';')[0] !== 'application/json') return send(415, { error: 'JSON required' });
     try {
       const body = await readBody(request);
-      if (!UUID.test(body?.id) || request.headers['idempotency-key'] !== body.id || body.network !== 'catecash-mainnet' ||
-          body.amountAtoms !== AMOUNT_ATOMS || !validMainnetAddress(body.address) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
+      if (!UUID.test(body?.id) || request.headers['idempotency-key'] !== body.id || body.network !== expected.chain ||
+          body.amountAtoms !== AMOUNT_ATOMS || !validAddress(body.address, network) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
       const prior = ledger.records.find(item => item.id === body.id);
       if (prior) {
         if (prior.address !== body.address || prior.amountAtoms !== body.amountAtoms) return send(409, { error: 'Idempotency conflict' });
@@ -126,10 +129,11 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, maxDai
       if (daily + BigInt(AMOUNT_ATOMS) > maxDailyAtoms || total + BigInt(AMOUNT_ATOMS) > maxTotalAtoms) return send(503, { error: 'Payout budget exhausted' });
       ledger.reserve({ id: body.id, address: body.address, amountAtoms: AMOUNT_ATOMS, createdAt: Date.now() });
       try {
-        const { tip, utxos } = await verifiedUtxos(rpc, wallet.address);
-        const signed = signer({ network: 'mainnet', secret_hex: wallet.secret.toString('hex'), destination: body.address, amount: AMOUNT_ATOMS, tip_height: tip, utxos });
-        if (signed.network !== 'mainnet' || signed.source_address !== wallet.address || signed.destination !== body.address || signed.amount !== AMOUNT_ATOMS ||
-            !HEX.test(signed.raw_hex) || signed.raw_hex.length % 2 || signed.raw_hex.length > 200_000) throw new Error('Signer output mismatch');
+        const { tip, utxos } = await verifiedUtxos(rpc, wallet.address, network);
+        const signed = signer({ network, secret_hex: wallet.secret.toString('hex'), destination: body.address, amount: AMOUNT_ATOMS, tip_height: tip, utxos });
+        if (signed.network !== network || signed.source_address !== wallet.address || signed.destination !== body.address || signed.amount !== AMOUNT_ATOMS ||
+            !HEX.test(signed.raw_hex) || signed.raw_hex.length % 2 || signed.raw_hex.length > 200_000 ||
+            !/^[0-9]+$/.test(String(signed.fee)) || BigInt(signed.fee) > 1_000_000n) throw new Error('Signer output mismatch');
         ledger.update(body.id, { state: 'signed', rawHex: signed.raw_hex, feeAtoms: signed.fee });
         const txid = await rpc('sendrawtransaction', [signed.raw_hex]);
         if (!TXID.test(String(txid))) throw new Error('Invalid broadcast result');
@@ -144,11 +148,13 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, maxDai
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const wallet = readWallet(process.env.FAUCET_WALLET_KEY_FILE || '/etc/catecash/faucet.key');
+  const network = process.env.CATE_NETWORK || 'mainnet';
+  networkConfig(network);
+  const wallet = readWallet(process.env.FAUCET_WALLET_KEY_FILE || '/etc/catecash/faucet.key', network);
   const token = readFileSync(process.env.PAYOUT_TOKEN_FILE || '/etc/catecash/faucet-payout.token', 'utf8').trim();
   const ledger = new PayoutLedger(process.env.PAYOUT_LEDGER_FILE || '/var/lib/catecash-faucet-payout/payouts.json');
-  const rpc = createRpc({ url: process.env.CATE_RPC_URL || 'http://127.0.0.1:34332/', cookieFile: process.env.CATE_RPC_COOKIE_FILE || '/var/lib/catecash-mainnet-candidate/.cache/zebra/.cookie' });
+  const rpc = createRpc({ url: process.env.CATE_RPC_URL || 'http://127.0.0.1:34332/', cookieFile: process.env.CATE_RPC_COOKIE_FILE || undefined });
   const signer = await loadSigner(process.env.CATE_SIGNER_WASM || fileURLToPath(new URL('./catecash_signer.wasm', import.meta.url)));
   const port = Number(process.env.PAYOUT_PORT || 3081);
-  createPayoutService({ token, wallet, ledger, rpc, signer }).listen(port, '127.0.0.1', () => console.log(`Catecash payout signer on 127.0.0.1:${port}, wallet ${wallet.address}`));
+  createPayoutService({ token, wallet, ledger, rpc, signer, network }).listen(port, '127.0.0.1', () => console.log(`Catecash ${network} payout signer on 127.0.0.1:${port}, wallet ${wallet.address}`));
 }

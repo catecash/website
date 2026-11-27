@@ -1,5 +1,6 @@
 import { createECDH, createHash, randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { networkConfig } from '../networks.mjs';
 
 const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const sha256 = bytes => createHash('sha256').update(bytes).digest();
@@ -13,27 +14,27 @@ function base58check(payload) {
   return result;
 }
 
-export function addressFromSecret(secret) {
+export function addressFromSecret(secret, network = 'mainnet') {
   if (!Buffer.isBuffer(secret) || secret.length !== 32) throw new Error('Expected 32-byte wallet key');
   const ecdh = createECDH('secp256k1');
   ecdh.setPrivateKey(secret);
   const publicKey = ecdh.getPublicKey(undefined, 'compressed');
   const hash = createHash('ripemd160').update(sha256(publicKey)).digest();
-  return base58check(Buffer.concat([Buffer.from([0x06, 0x84]), hash]));
+  return base58check(Buffer.concat([Buffer.from(networkConfig(network).prefix), hash]));
 }
 
-export function readWallet(path) {
+export function readWallet(path, network = 'mainnet') {
   const hex = readFileSync(path, 'utf8').trim();
   if (!/^[0-9a-fA-F]{64}$/.test(hex)) throw new Error('Invalid faucet wallet key file');
   const secret = Buffer.from(hex, 'hex');
-  return { secret, address: addressFromSecret(secret) };
+  return { secret, address: addressFromSecret(secret, network) };
 }
 
-export function provisionWallet(path) {
+export function provisionWallet(path, network = 'mainnet') {
   let secret, address;
   do {
     secret = randomBytes(32);
-    try { address = addressFromSecret(secret); }
+    try { address = addressFromSecret(secret, network); }
     catch { secret.fill(0); }
   } while (!address);
   try { writeFileSync(path, `${secret.toString('hex')}\n`, { flag: 'wx', mode: 0o600 }); }

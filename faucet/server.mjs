@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { createHmac, randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { validMainnetAddress } from './address.mjs';
+import { validAddress } from './address.mjs';
+import { networkConfig } from './networks.mjs';
 import { Ledger } from './ledger.mjs';
 
 const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
@@ -26,6 +27,8 @@ const positiveHours = value => {
 };
 
 export function configFromEnv(env = process.env) {
+  const network = env.CATE_NETWORK || 'mainnet';
+  networkConfig(network);
   const secret = name => env[`${name}_FILE`] ? readFileSync(env[`${name}_FILE`], 'utf8').trim() : env[name];
   const origin = new URL(env.PUBLIC_ORIGIN || 'https://faucet.catecash.com');
   if (origin.protocol !== 'https:' || origin.pathname !== '/') throw new Error('PUBLIC_ORIGIN must be HTTPS origin');
@@ -33,15 +36,16 @@ export function configFromEnv(env = process.env) {
     host: env.HOST || '127.0.0.1', port: Number(env.PORT || 3080), origin: origin.origin,
     siteKey: env.TURNSTILE_SITE_KEY || '', secretKey: secret('TURNSTILE_SECRET_KEY') || '',
     payoutUrl: env.PAYOUT_URL || '', payoutToken: secret('PAYOUT_TOKEN') || '',
-    enabled: env.FAUCET_ENABLED === 'true', dataDir: resolve(env.DATA_DIR || './data'),
+    network, enabled: env.FAUCET_ENABLED === 'true', dataDir: resolve(env.DATA_DIR || './data'),
     amountAtoms: atoms(env.CLAIM_CATE || '0.1'),
     addressCooldownMs: positiveHours(env.ADDRESS_COOLDOWN_HOURS || '24'),
     ipCooldownMs: positiveHours(env.IP_COOLDOWN_HOURS || '24'),
-    dailyCapAtoms: atoms(env.MAX_CATE_PER_DAY || '10'),
-    totalCapAtoms: atoms(env.MAX_CATE_TOTAL || '100')
+    dailyCapAtoms: atoms(env.MAX_CATE_PER_DAY || '1'),
+    totalCapAtoms: atoms(env.MAX_CATE_TOTAL || '10')
   };
   if (!Number.isSafeInteger(config.port) || config.port < 1 || config.port > 65535) throw new Error('Invalid port');
-  if (config.amountAtoms <= 0n || config.amountAtoms > config.dailyCapAtoms || config.dailyCapAtoms > config.totalCapAtoms) throw new Error('Invalid payout limits');
+  if (config.amountAtoms !== 10_000_000n || config.dailyCapAtoms > 100_000_000n || config.totalCapAtoms > 1_000_000_000n ||
+      config.amountAtoms > config.dailyCapAtoms || config.dailyCapAtoms > config.totalCapAtoms) throw new Error('Invalid payout limits');
   if (config.enabled) {
     if (!config.siteKey || !config.secretKey || !config.payoutUrl || !config.payoutToken) throw new Error('Enabled faucet needs Turnstile and payout credentials');
     const payout = new URL(config.payoutUrl);
@@ -81,7 +85,7 @@ export function createFaucet(config, { fetchImpl = fetch, ledger = new Ledger(co
       return;
     }
     if (request.method === 'GET' && url.pathname === '/api/config') {
-      send(response, 200, { enabled: config.enabled, siteKey: config.siteKey, amount: Number(config.amountAtoms) / 100_000_000, addressCooldownHours: config.addressCooldownMs / 3_600_000, maxPerDay: Number(config.dailyCapAtoms) / 100_000_000 });
+      send(response, 200, { enabled: config.enabled, network: config.network, networkLabel: networkConfig(config.network).label, siteKey: config.siteKey, amount: Number(config.amountAtoms) / 100_000_000, addressCooldownHours: config.addressCooldownMs / 3_600_000, maxPerDay: Number(config.dailyCapAtoms) / 100_000_000 });
       return;
     }
     if (request.method !== 'POST' || url.pathname !== '/api/claim') { send(response, 404, { error: 'Not found' }); return; }
@@ -93,7 +97,7 @@ export function createFaucet(config, { fetchImpl = fetch, ledger = new Ledger(co
       const input = await bodyJson(request);
       const address = input?.address?.trim();
       const token = input?.turnstileToken;
-      if (!validMainnetAddress(address)) { send(response, 400, { error: 'Enter a valid Catecash mainnet transparent address' }); return; }
+      if (!validAddress(address, config.network)) { send(response, 400, { error: `Enter a valid Catecash ${config.network} transparent address` }); return; }
       if (typeof token !== 'string' || token.length < 1 || token.length > 2048) { send(response, 400, { error: 'Complete the verification' }); return; }
       const ipHash = createHmac('sha256', config.payoutToken).update(clientIp).digest('hex');
       const limits = { address, ipHash, now: now(), amountAtoms: config.amountAtoms, addressCooldownMs: config.addressCooldownMs, ipCooldownMs: config.ipCooldownMs, dailyCapAtoms: config.dailyCapAtoms, totalCapAtoms: config.totalCapAtoms };
@@ -114,7 +118,7 @@ export function createFaucet(config, { fetchImpl = fetch, ledger = new Ledger(co
       try {
         const payout = await fetchImpl(config.payoutUrl, {
           method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${config.payoutToken}`, 'idempotency-key': claim.id },
-          body: JSON.stringify({ id: claim.id, network: 'catecash-mainnet', address, amountAtoms: claim.amountAtoms }),
+          body: JSON.stringify({ id: claim.id, network: networkConfig(config.network).chain, address, amountAtoms: claim.amountAtoms }),
           signal: AbortSignal.timeout(30_000)
         });
         const receipt = await payout.json();

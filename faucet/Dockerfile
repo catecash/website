@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-COPY package.json address.mjs ledger.mjs server.mjs ./
+COPY package.json address.mjs networks.mjs ledger.mjs server.mjs ./
 COPY public/ ./public/
 RUN mkdir -p /app/data && chown -R node:node /app
 USER node

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { validMainnetAddress } from './address.mjs';
+import { validAddress, validMainnetAddress } from './address.mjs';
 import { Ledger } from './ledger.mjs';
 import { configFromEnv, createFaucet } from './server.mjs';
 
@@ -14,11 +14,11 @@ const txid = 'a'.repeat(64);
 const origin = 'https://faucet.catecash.com';
 const env = { PUBLIC_ORIGIN: origin, TURNSTILE_SITE_KEY: 'public', TURNSTILE_SECRET_KEY: 'private', PAYOUT_URL: 'https://payout.internal/claim', PAYOUT_TOKEN: 'payout-secret', FAUCET_ENABLED: 'true' };
 
-async function invoke(server, { method = 'POST', address: destination = address, ip = '192.0.2.1' } = {}) {
+async function invoke(server, { method = 'POST', address: destination = address, ip = '192.0.2.1', requestOrigin = origin } = {}) {
   const request = Readable.from([JSON.stringify({ address: destination, turnstileToken: 'token' })]);
   request.method = method;
   request.url = '/api/claim';
-  request.headers = { origin, 'content-type': 'application/json', 'x-faucet-client-ip': ip };
+  request.headers = { origin: requestOrigin, 'content-type': 'application/json', 'x-faucet-client-ip': ip };
   return new Promise(resolve => {
     const response = {
       headers: {},
@@ -34,6 +34,32 @@ test('validates the Catecash mainnet prefix and checksum', () => {
   assert.equal(validMainnetAddress(address), true);
   assert.equal(validMainnetAddress(other), false);
   assert.equal(validMainnetAddress('t1YF9mWQ'), false);
+});
+
+test('separates address formats and payout networks', async () => {
+  const examples = {
+    devnet: 'yPeC241BhV8S3oRB58xPobSFzJXkhYxwhKK',
+    testnet: 'EMHKsQKxJbucJ4NBdJ9xZ9ZdDayLWutX19e',
+    mainnet: address
+  };
+  for (const [network, destination] of Object.entries(examples)) {
+    assert.equal(validAddress(destination, network), true);
+    for (const other of Object.keys(examples).filter(name => name !== network)) assert.equal(validAddress(destination, other), false);
+    const directory = mkdtempSync(join(tmpdir(), `cate-${network}-`));
+    const requestOrigin = `https://faucet${network === 'mainnet' ? '' : `-${network}`}.catecash.com`;
+    const calls = [];
+    const fetchImpl = async (url, options) => {
+      if (url.includes('siteverify')) return { ok: true, json: async () => ({ success: true, hostname: new URL(requestOrigin).hostname, action: 'claim' }) };
+      calls.push(JSON.parse(options.body));
+      return { ok: true, json: async () => ({ txid }) };
+    };
+    const server = createFaucet(configFromEnv({ ...env, CATE_NETWORK: network, PUBLIC_ORIGIN: requestOrigin, DATA_DIR: directory }), { fetchImpl });
+    try {
+      assert.equal((await invoke(server, { address: examples[network === 'devnet' ? 'testnet' : 'devnet'], requestOrigin })).status, 400);
+      assert.equal((await invoke(server, { address: destination, requestOrigin })).status, 200);
+      assert.equal(calls[0].network, `catecash-${network}`);
+    } finally { rmSync(directory, { recursive: true, force: true }); }
+  }
 });
 
 test('requires complete configuration before opening', () => {

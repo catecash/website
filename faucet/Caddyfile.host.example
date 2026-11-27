@@ -6,3 +6,17 @@ faucet.catecash.com {
         header_up X-Faucet-Client-IP {remote_host}
     }
 }
+
+faucet-devnet.catecash.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8083 {
+        header_up X-Faucet-Client-IP {remote_host}
+    }
+}
+
+faucet-testnet.catecash.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8084 {
+        header_up X-Faucet-Client-IP {remote_host}
+    }
+}

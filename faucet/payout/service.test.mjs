@@ -5,7 +5,7 @@ import { createECDH, createHash, randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { validMainnetAddress } from '../address.mjs';
+import { validAddress, validMainnetAddress } from '../address.mjs';
 import { PayoutLedger, createPayoutService } from './service.mjs';
 import { addressFromSecret } from './wallet.mjs';
 import { loadSigner } from './signer.mjs';
@@ -85,22 +85,50 @@ test('uncertain broadcast keeps signed transaction for reconciliation and blocks
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
-test('bundled WASM signs a mainnet transaction with the dedicated wallet key', async () => {
+test('testnet signer rejects wrong-chain requests and RPC genesis before signing', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'cate-testnet-payout-'));
+  try {
+    const wallet = { secret: Buffer.alloc(32, 1), address: addressFromSecret(Buffer.alloc(32, 1), 'testnet') };
+    const ledger = new PayoutLedger(join(directory, 'payouts.json'));
+    const rpc = async method => {
+      if (method === 'getblockchaininfo') return { chain: 'catecash-testnet', blocks: 300 };
+      if (method === 'getblockhash') return '050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323';
+      throw new Error('RPC should not reach payout');
+    };
+    const signer = () => { throw new Error('Wrong-chain signer must never run'); };
+    const server = createPayoutService({ token: 'secret', wallet, ledger, rpc, signer, network: 'testnet' });
+    const body = { id: randomUUID(), network: 'catecash-testnet', address: 'EMHKsQKxJbucJ4NBdJ9xZ9ZdDayLWutX19e', amountAtoms: '10000000' };
+    assert.equal((await invoke(server, { ...body, network: 'catecash-mainnet' })).status, 400);
+    assert.equal(ledger.records.length, 0);
+    assert.equal((await invoke(server, body)).status, 503);
+    assert.equal(ledger.records[0].state, 'reserved');
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('bundled WASM signs a transaction on each isolated network', async () => {
   const secret = Buffer.alloc(32);
   secret[31] = 1;
-  const source = addressFromSecret(secret);
   const ecdh = createECDH('secp256k1');
   ecdh.setPrivateKey(secret);
   const sha = createHash('sha256').update(ecdh.getPublicKey(undefined, 'compressed')).digest();
   const hash = createHash('ripemd160').update(sha).digest('hex');
   const signer = await loadSigner(new URL('./catecash_signer.wasm', import.meta.url));
-  const result = signer({ network: 'mainnet', secret_hex: secret.toString('hex'), destination: destination,
-    amount: '10000000', tip_height: 300,
-    utxos: [{ txid: 'b'.repeat(64), index: 0, script_hex: `76a914${hash}88ac`, value: '20000000', height: 1, coinbase: true }] });
-  assert.equal(result.network, 'mainnet');
-  assert.equal(result.source_address, source);
-  assert.equal(result.destination, destination);
-  assert.equal(result.amount, '10000000');
-  assert.match(result.raw_hex, /^[0-9a-f]+$/);
+  const destinations = {
+    devnet: 'yPeC241BhV8S3oRB58xPobSFzJXkhYxwhKK',
+    testnet: 'EMHKsQKxJbucJ4NBdJ9xZ9ZdDayLWutX19e',
+    mainnet: destination
+  };
+  for (const [network, target] of Object.entries(destinations)) {
+    const source = addressFromSecret(secret, network);
+    assert.equal(validAddress(source, network), true);
+    const result = signer({ network, secret_hex: secret.toString('hex'), destination: target,
+      amount: '10000000', tip_height: 300,
+      utxos: [{ txid: 'b'.repeat(64), index: 0, script_hex: `76a914${hash}88ac`, value: '20000000', height: 1, coinbase: true }] });
+    assert.equal(result.network, network);
+    assert.equal(result.source_address, source);
+    assert.equal(result.destination, target);
+    assert.equal(result.amount, '10000000');
+    assert.match(result.raw_hex, /^[0-9a-f]+$/);
+  }
   secret.fill(0);
 });

@@ -6,14 +6,18 @@ services:
     network_mode: host
     user: "${CATECASH_UID:?Set the host catecash UID}:${CATECASH_GID:?Set the host catecash GID}"
     restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
     environment:
+      CATE_NETWORK: ${CATE_NETWORK:-mainnet}
       FAUCET_WALLET_KEY_FILE: /run/secrets/faucet.key
       PAYOUT_TOKEN_FILE: /run/secrets/faucet-payout.token
       PAYOUT_LEDGER_FILE: /var/lib/catecash-faucet-payout/payouts.json
-      CATE_RPC_URL: http://127.0.0.1:34332/
-      CATE_RPC_COOKIE_FILE: /var/lib/catecash-mainnet-candidate/.cache/zebra/.cookie
+      PAYOUT_PORT: ${PAYOUT_PORT:-3081}
+      CATE_RPC_URL: ${CATE_RPC_URL:-http://127.0.0.1:34332/}
     volumes:
-      - /etc/catecash/faucet.key:/run/secrets/faucet.key:ro
-      - /etc/catecash/faucet-payout.token:/run/secrets/faucet-payout.token:ro
-      - /var/lib/catecash-mainnet-candidate/.cache/zebra:/var/lib/catecash-mainnet-candidate/.cache/zebra:ro
-      - /var/lib/catecash-faucet-payout:/var/lib/catecash-faucet-payout
+      - ${FAUCET_KEY_HOST_FILE:-/etc/catecash/faucet.key}:/run/secrets/faucet.key:ro
+      - ${PAYOUT_TOKEN_HOST_FILE:-/etc/catecash/faucet-payout.token}:/run/secrets/faucet-payout.token:ro
+      - ${PAYOUT_LEDGER_HOST_DIR:-/var/lib/catecash-faucet-payout}:/var/lib/catecash-faucet-payout

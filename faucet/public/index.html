@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a18">
-  <meta name="description" content="Claim a small amount of CATE on the Catecash network.">
+  <meta name="description" content="Claim a small amount of CATE on the selected Catecash network.">
   <title>Catecash Faucet</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -19,17 +19,17 @@
     <section class="intro">
       <div class="eyebrow"><span class="sparkle">✦</span> A LITTLE CATE TO GET STARTED</div>
       <h1>Your first CATE<br><em>is on us.</em></h1>
-      <p>Enter your Catecash mainnet address, pass a quick human check, and claim a small starter amount.</p>
+      <p>Enter your Catecash <span class="network-name">network</span> address, pass a quick human check, and claim a small starter amount.</p>
       <div class="facts"><div><strong id="claim-amount">0.1 CATE</strong><span>per claim</span></div><div><strong id="cooldown">24 hours</strong><span>between claims</span></div></div>
     </section>
     <section class="claim-card" aria-labelledby="claim-heading">
       <div class="card-head"><span>01 / CLAIM</span><span id="availability" class="availability">Checking availability</span></div>
       <h2 id="claim-heading">Get your CATE</h2>
-      <p>Use a transparent Catecash mainnet wallet address. Verify the network before submitting.</p>
+      <p>Use a transparent Catecash <span class="network-name">network</span> wallet address. Verify the network before submitting.</p>
       <form id="claim-form">
         <label for="address">Your Catecash address</label>
-        <input id="address" name="address" type="text" placeholder="Ca…" autocomplete="off" spellcheck="false" maxlength="60" required aria-describedby="address-help">
-        <span id="address-help" class="hint">Claims can be sent only to Catecash mainnet transparent addresses.</span>
+        <input id="address" name="address" type="text" placeholder="Catecash address" autocomplete="off" spellcheck="false" maxlength="60" required aria-describedby="address-help">
+        <span id="address-help" class="hint">Claims can be sent only to Catecash <span class="network-name">network</span> transparent addresses.</span>
         <div id="turnstile" class="turnstile"></div>
         <button id="claim-button" type="submit" disabled>Claim CATE</button>
       </form>

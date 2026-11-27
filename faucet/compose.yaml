@@ -2,29 +2,34 @@ services:
   faucet:
     build: .
     restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
     environment:
+      CATE_NETWORK: ${CATE_NETWORK:-mainnet}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://faucet.catecash.com}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       TURNSTILE_SECRET_KEY_FILE: /run/secrets/turnstile_secret_key
-      PAYOUT_URL: ${PAYOUT_URL:-https://wallet.catecash.com/api/faucet/payout}
+      PAYOUT_URL: ${PAYOUT_URL:-}
       PAYOUT_TOKEN_FILE: /run/secrets/payout_token
       FAUCET_ENABLED: ${FAUCET_ENABLED:-false}
       CLAIM_CATE: ${CLAIM_CATE:-0.1}
       ADDRESS_COOLDOWN_HOURS: ${ADDRESS_COOLDOWN_HOURS:-24}
       IP_COOLDOWN_HOURS: ${IP_COOLDOWN_HOURS:-24}
-      MAX_CATE_PER_DAY: ${MAX_CATE_PER_DAY:-10}
-      MAX_CATE_TOTAL: ${MAX_CATE_TOTAL:-100}
+      MAX_CATE_PER_DAY: ${MAX_CATE_PER_DAY:-1}
+      MAX_CATE_TOTAL: ${MAX_CATE_TOTAL:-10}
     secrets:
       - turnstile_secret_key
       - payout_token
     ports:
-      - "127.0.0.1:8082:3080"
+      - "127.0.0.1:${FAUCET_HOST_PORT:-8082}:3080"
     volumes:
       - faucet-data:/app/data
 volumes:
   faucet-data:
 secrets:
   turnstile_secret_key:
-    file: ./secrets/turnstile_secret_key
+    file: ${TURNSTILE_SECRET_FILE:-./secrets/turnstile_secret_key}
   payout_token:
-    file: ./secrets/payout_token
+    file: ${PAYOUT_TOKEN_HOST_FILE:-./secrets/payout_token}
