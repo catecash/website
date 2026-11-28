@@ -296,6 +296,10 @@ body.laser-active,body.laser-active *{cursor:none!important}
 @media(max-width:760px){.faq-grid{grid-template-columns:1fr}html:not(.js) .site-header nav{display:flex;position:static;box-shadow:none;padding:0 0 18px;width:100%}html:not(.js) .header-inner{flex-wrap:wrap}html:not(.js) .menu-toggle{display:none}}
 .footer-directory{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.4fr);gap:48px;padding:24px 0 34px}
 .footer-intro p{font-size:.82rem;line-height:1.55;margin-top:16px}
+.footer-egg{margin-top:12px;font-size:.78rem}
+.footer-egg summary{display:inline-block;cursor:pointer;color:#f1eace}
+.footer-egg summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.footer-egg code{display:block;max-width:100%;margin-top:10px;overflow-wrap:anywhere;user-select:all}
 .footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .footer-links>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .footer-links h2{font-family:Arial,Helvetica,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#e8dcb3;margin-bottom:5px}
@@ -515,7 +519,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
 
   <footer class="site-footer">
     <div class="shell footer-directory">
-      <div class="footer-intro"><a class="brand" href="#top" aria-label="Catecash home"><span>&lt; catecash &gt;</span></a><p>Stay curious. Build carefully. Meow later.</p></div>
+      <div class="footer-intro"><a class="brand" href="#top" aria-label="Catecash home"><span>&lt; catecash &gt;</span></a><p>Stay curious. Build carefully. Meow later.</p><details class="footer-egg"><summary>Curious cat?</summary><code>4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump</code></details></div>
       <nav class="footer-links" aria-label="Site directory">
         <div><h2>Explore</h2><a href="#about">The idea</a><a href="#approach">The principles</a><a href="#tokenomics">The economics</a><a href="#roadmap">The roadmap</a><a href="#faq">FAQ</a></div>
         <div><h2>Build</h2><a href="#network-links">Network links</a><a href="/wallet/">Browser wallets</a><a href="#source">Open source</a><a href="/agents/">For agents</a><a href="/paper-wallet/">Paper wallet</a></div>
