@@ -6,3 +6,10 @@
 !dist/
 !dist/**
 **/._*
+**/.env*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/secrets/**
+**/private/**
