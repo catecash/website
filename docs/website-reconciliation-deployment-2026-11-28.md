@@ -34,3 +34,10 @@ SHA-256 of the tested files:
 - Verified all 54 host-file hashes and all 53 running-container `/srv` hashes against the tested manifest. The running image ID was `sha256:824b57b335a98495b6e2e73f228c5ff8a9aea0561fcfacd2b95a060c42565eff`. The container has no secret-like file names in `/srv` and no credential environment variables.
 - Public `https://catecash.com/` and `https://www.catecash.com/` returned HTTP 200. The public homepage and paper wallet matched the tested hashes, and a mobile browser check passed for the notice, private-peer status, easter egg, and paper-wallet default hidden-key state.
 - Cloudflare still served the prior stylesheet at the unreferenced `/catecash.css` URL (`Cache-Control: max-age=14400`, cache HIT). The homepage embeds the tested new CSS, and `/catecash.css?v=reconcile-20261128` returned the tested new stylesheet (cache MISS). The unversioned asset should refresh when that cache entry expires.
+
+## Docker ignore follow-up
+
+- Added explicit exclusions for `.env` files, private-key file extensions, and `secrets/` or `private/` directories even inside `dist/`. The final `.dockerignore` SHA-256 is `733cb76b6c3c6faa57a7b46b832d42591ee4327eb8676e2d5ab634e8925ca087`.
+- Synthetic build attempts confirmed `dist/.env`, `dist/secret.key`, and `dist/private/testnet.key` are excluded. Rebuilt both the web and merch images from the real checkout; the web image still contained exactly 53 public files, with unchanged homepage and stylesheet hashes and no secret-like filenames.
+- Deployed only `.dockerignore` to the host after checking its prior hash. The former rule is backed up at `/opt/catecash/backups/dockerignore-hardened-20261128-204200/`. The web service remained healthy with the unchanged tested homepage hash.
+- Audited the running web and merch containers: neither has direct credential environment variables; the merch container has five read-only secret mounts. The host secret files are mode `0400` and are excluded from the Docker build context.
