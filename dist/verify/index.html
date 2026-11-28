@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123721">
+  <meta name="description" content="Compare exact Catecash genesis hashes and the separate Solana Catecoin mint before trusting a token or chain listing.">
+  <link rel="canonical" href="https://catecash.com/verify/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/verify/verify.js" defer></script>
+  <title>Verify chain and token identities — Catecash</title>
+  <style>
+    .identity{background:#fffdf2;border:1px solid #c9cbb0;padding:22px;margin:20px 0}
+    .identity h3{font:400 1.4rem Georgia,'Times New Roman',serif;color:#153a26;margin:0 0 12px}
+    .identity dl{margin:0}
+    .identity dl>div{border-top:1px solid #d8dcc7;padding:13px 0}
+    .identity dt{font-size:.8rem;font-weight:700;color:#49684d;margin-bottom:6px}
+    .identity dd{margin:0;line-height:1.55}
+    .identity code{display:block;font:500 .9rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+    .identity small{display:block;margin-top:7px;color:#59685a;line-height:1.5}
+    .identity-links{font-size:.9rem}
+    .live-check{border-top:1px solid #d8dcc7;padding-top:14px;margin-top:3px}
+    .live-check p{margin:0 0 8px;font-size:.9rem}
+    .live-check[data-state="match"]{color:#245d36}
+    .live-check[data-state="warning"]{color:#8a5b12}
+    .live-check[data-state="mismatch"]{color:#a33226}
+    .live-check code{color:#1b3527}
+    .checklist{background:#e8ebd6;padding:20px 24px}
+    .checklist ol{margin:0;padding-left:20px}
+    .checklist li{margin:7px 0}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/" aria-label="Catecash home">&lt; catecash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#network-links">Networks</a><a href="/support/">Support</a></nav></div></header>
+  <main class="shell legal-main" id="main">
+    <p class="eyebrow">CATECASH · IDENTITY CHECK</p>
+    <h1>Verify the chain before you act.</h1>
+    <p class="intro">Names, symbols, and logos can be copied. Check the actual blockchain, its genesis hash, a mined-block checkpoint, and recent blocks before trusting a listing. A <strong>mint address</strong> identifies a token on Solana; it does not identify the Catecash chain. These pinned values were checked against the project source and live network endpoints on November 28, 2026.</p>
+
+    <section id="catecash-mainnet" aria-labelledby="catecash-mainnet-title">
+      <h2 id="catecash-mainnet-title">Native Catecash CATE</h2>
+      <p>Native CATE belongs to the Catecash blockchain. Its running mainnet uses private peers, and its network specification remains a candidate under review. Native CATE is not a Solana token and has no Solana mint address.</p>
+      <div class="identity">
+        <h3>Catecash mainnet candidate</h3>
+        <dl>
+          <div><dt>Blockchain</dt><dd>Catecash native mainnet</dd></div>
+          <div><dt>Chain name</dt><dd><code data-role="chain">catecash-mainnet</code></dd></div>
+          <div><dt>Genesis block hash</dt><dd><code data-role="genesis">050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323</code></dd></div>
+          <div><dt>Last pinned mined-block checkpoint</dt><dd>Height <code data-role="checkpoint-height">13200</code><code data-role="checkpoint-hash">0009310c3bd18a77ed5fa345978d3572f8f02e192367b52a266143a218810d76</code></dd></div>
+        </dl>
+        <div class="live-check" data-network="mainnet" data-state="loading" role="status" aria-live="polite"><p data-role="result">Checking live checkpoint and recent blocks…</p><p data-role="tip" hidden></p><code data-role="tip-hash" hidden></code></div>
+        <p class="identity-links"><a href="https://scan.catecash.com/api/status" target="_blank" rel="noopener noreferrer">Check live explorer status</a> · <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/mainnet-network-candidate.json" target="_blank" rel="noopener noreferrer">Read the source network contract</a> · <a href="/verify/catecash-mainnet-checkpoints.txt">All pinned checkpoints</a></p>
+      </div>
+    </section>
+
+    <section id="solana-catecoin" aria-labelledby="solana-catecoin-title">
+      <h2 id="solana-catecoin-title">Solana Catecoin</h2>
+      <p>The Chrome wallet integration under development pins this Catecoin mint on Solana. It is a separate token: its mint address does not identify native CATE. There is no public production bridge or redemption from this token into native CATE.</p>
+      <div class="identity">
+        <h3>Solana Mainnet Beta</h3>
+        <dl>
+          <div><dt>Blockchain</dt><dd>Solana Mainnet Beta (separate from native Catecash)</dd></div>
+          <div><dt>Solana genesis hash</dt><dd><code>5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d</code></dd></div>
+          <div><dt>Catecoin mint address</dt><dd><code>4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump</code></dd></div>
+          <div><dt>Token program</dt><dd><code>TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb</code><small>Token-2022 · 6 decimals, as reported by Solana RPC.</small></dd></div>
+        </dl>
+        <p class="identity-links"><a href="https://explorer.solana.com/address/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">Inspect the mint on Solana Explorer</a></p>
+      </div>
+    </section>
+
+    <section id="test-networks" aria-labelledby="test-networks-title">
+      <h2 id="test-networks-title">Test networks are separate</h2>
+      <p>Testnet and devnet balances are test assets. Their hashes must not be mistaken for the Catecash mainnet hash.</p>
+      <div class="identity">
+        <h3>Catecash testnet</h3>
+        <dl>
+          <div><dt>Blockchain</dt><dd>Catecash private testnet (test assets only)</dd></div>
+          <div><dt>Chain name</dt><dd><code data-role="chain">catecash-testnet</code></dd></div>
+          <div><dt>Genesis block hash</dt><dd><code data-role="genesis">15999c77e978a180c2f3fe2ec8478f8123e5c923f20bedaaf1b156fc38c4dda2</code></dd></div>
+          <div><dt>Last pinned mined-block checkpoint</dt><dd>Height <code data-role="checkpoint-height">14800</code><code data-role="checkpoint-hash">0020d7f5c01ec38801750081f553012354f5396b1a3970649e711be51377bce2</code></dd></div>
+        </dl>
+        <div class="live-check" data-network="testnet" data-state="loading" role="status" aria-live="polite"><p data-role="result">Checking live checkpoint and recent blocks…</p><p data-role="tip" hidden></p><code data-role="tip-hash" hidden></code></div>
+        <p class="identity-links"><a href="https://scan-testnet.catecash.com/api/status" target="_blank" rel="noopener noreferrer">Check live testnet status</a> · <a href="/verify/catecash-testnet-checkpoints.txt">All pinned checkpoints</a></p>
+      </div>
+      <div class="identity">
+        <h3>Catecash devnet</h3>
+        <dl>
+          <div><dt>Blockchain</dt><dd>Catecash devnet (test assets only)</dd></div>
+          <div><dt>Chain name</dt><dd><code data-role="chain">catecash-devnet</code></dd></div>
+          <div><dt>Genesis block hash</dt><dd><code data-role="genesis">6b9c4d783359202111571c123309b2c0511d1bf9036f74dee4921f04e1f0a9cf</code></dd></div>
+          <div><dt>Last pinned mined-block checkpoint</dt><dd>Height <code data-role="checkpoint-height">15600</code><code data-role="checkpoint-hash">00a7584697d13c05856073560fb63a6f8747ab7b4c3ee45f79bee7b8808efce3</code></dd></div>
+        </dl>
+        <div class="live-check" data-network="devnet" data-state="loading" role="status" aria-live="polite"><p data-role="result">Checking live checkpoint and recent blocks…</p><p data-role="tip" hidden></p><code data-role="tip-hash" hidden></code></div>
+        <p class="identity-links"><a href="https://scan-devnet.catecash.com/api/status" target="_blank" rel="noopener noreferrer">Check live devnet status</a> · <a href="/verify/catecash-devnet-checkpoints.txt">All pinned checkpoints</a></p>
+      </div>
+    </section>
+
+    <section id="how-to-check" aria-labelledby="how-to-check-title">
+      <h2 id="how-to-check-title">Before trusting a listing</h2>
+      <div class="checklist"><ol>
+        <li>Identify the blockchain first: Catecash native mainnet, Solana Mainnet Beta, or a test network.</li>
+        <li>Compare the full genesis hash and pinned mined-block checkpoint for Catecash, or the Solana genesis and mint address for Catecoin. A ticker or logo is not enough.</li>
+        <li>Check the live result and recent block height and hash. Stop if the chain, checkpoint, mint, token program, or decimals differ, or if verification is unavailable.</li>
+      </ol></div>
+      <p>This page lists identities for comparison. It does not provide a purchase link or imply that CATE has monetary value. Never enter a recovery phrase or private key to perform an identity check.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 <a href="https://athena.live/" rel="noopener noreferrer">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Site links"><a href="/">Home</a><a href="/verify/" aria-current="page">Verify identities</a><a href="/support/">Support</a></nav></div></footer>
+</body>
+</html>

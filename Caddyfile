@@ -5,6 +5,48 @@
     handle @checkout_api {
         reverse_proxy merch:3000
     }
+    @verify_mainnet {
+        path /verify/api/mainnet/status /verify/api/mainnet/blocks /verify/api/mainnet/block/13200
+        method GET
+    }
+    handle @verify_mainnet {
+        route {
+            uri strip_prefix /verify/api/mainnet
+            rewrite * /api{path}
+            reverse_proxy https://scan.catecash.com {
+                header_up Host scan.catecash.com
+                header_down Cache-Control "no-store"
+            }
+        }
+    }
+    @verify_testnet {
+        path /verify/api/testnet/status /verify/api/testnet/blocks /verify/api/testnet/block/14800
+        method GET
+    }
+    handle @verify_testnet {
+        route {
+            uri strip_prefix /verify/api/testnet
+            rewrite * /api{path}
+            reverse_proxy https://scan-testnet.catecash.com {
+                header_up Host scan-testnet.catecash.com
+                header_down Cache-Control "no-store"
+            }
+        }
+    }
+    @verify_devnet {
+        path /verify/api/devnet/status /verify/api/devnet/blocks /verify/api/devnet/block/15600
+        method GET
+    }
+    handle @verify_devnet {
+        route {
+            uri strip_prefix /verify/api/devnet
+            rewrite * /api{path}
+            reverse_proxy https://scan-devnet.catecash.com {
+                header_up Host scan-devnet.catecash.com
+                header_down Cache-Control "no-store"
+            }
+        }
+    }
     @paper_wallet path /paper-wallet/*
     header @paper_wallet {
         Cache-Control "public, max-age=300, no-transform"

@@ -5,6 +5,7 @@
 ## Start here
 - [Project overview and FAQ](https://catecash.com/): concept, proposed economics, network directory, and concise questions and answers.
 - [Agents guide](https://catecash.com/agents/): repository map, source of truth, and local development mining instructions.
+- [Verify chain and token identities](https://catecash.com/verify/): native Catecash genesis hashes and the separate Solana Catecoin mint and cluster identity.
 - [Start mining](https://catecash.com/mine/): Mac and Windows miner repositories and a local devnet getting-started path.
 - [Paper wallet concept](https://catecash.com/paper-wallet/): development design study, not a production wallet.
 - [Chrome wallet alpha](https://catecash.com/wallet/): download and manual installation; transparent devnet and testnet sends, mainnet sending disabled.

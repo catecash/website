@@ -28,6 +28,8 @@ Static site in `dist/`, served by Caddy. It is separate from the Catecash Zebra 
 
 The home page lists these addresses and their status. Explorers are browser links; wallet gateways speak Zaino gRPC over TLS, and node addresses are P2P endpoints.
 
+`dist/verify/` publishes the native Catecash genesis hashes and the separate Solana Catecoin mint and cluster identity pinned in the local Chrome wallet source. Keep those exact values in sync with the Zebra network contracts, wallet code, and live chain status. A matching name or ticker does not prove an asset is on the intended chain.
+
 | Network | Explorer | Wallet gateway | Node | Status |
 | --- | --- | --- | --- | --- |
 | Devnet | `https://scan-devnet.catecash.com` | `https://wallet-devnet.catecash.com:443` | `devnet.catecash.com:34343` | Development services |
