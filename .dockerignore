@@ -1,9 +1,8 @@
-.git
-.env
-merch.env
-secrets
-.env
-.openai
-*.tar.gz
-README.md
-compose.yaml
+**
+!Dockerfile
+!Merch.Dockerfile
+!Caddyfile
+!merch-server.mjs
+!dist/
+!dist/**
+**/._*

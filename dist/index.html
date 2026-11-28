@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Catecash concept banknote with a cat portrait">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Catecash — live mainnet and network explorer">
-  <meta name="twitter:description" content="Catecash mainnet is running with a public block explorer and wallet gateway. Network ports are open and mainnet mining has started.">
+  <meta name="twitter:description" content="Catecash mainnet is running with a public block explorer and wallet gateway. Public node peering and mining are not yet open.">
   <meta name="twitter:image" content="https://catecash.com/assets/catecash-100-wordmark.webp">
   <meta property="og:title" content="doge &lt; catecash &gt; coin">
   <meta property="og:description" content="Catecash mainnet is running. Explore the live chain, network endpoints, and the project’s public launch work.">
@@ -37,6 +37,12 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
 .skip{position:absolute;top:8px;left:-9999px;z-index:100;background:#fff;padding:12px}
 .skip:focus{left:8px}
 .announcement{min-height:34px;background:var(--deep);color:#f0e7c2;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 15px;font-size:.75rem;line-height:1.4;letter-spacing:.04em}
+.value-notice{background:#e8ebd6;border-bottom:2px solid #9cae83;color:var(--deep);padding:25px 0 27px}
+.value-notice-inner{display:grid;grid-template-columns:175px 1fr;align-items:center;gap:30px}
+.value-notice-label{display:block;border:1px solid #77906e;padding:13px 15px;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.16em;line-height:1.5}
+.value-notice h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.13;letter-spacing:-.025em;margin-bottom:8px}
+.value-notice p{max-width:830px;font-size:.98rem;line-height:1.6;color:#344b37}
+@media(max-width:760px){.value-notice{padding:22px 0}.value-notice-inner{grid-template-columns:1fr;gap:15px}.value-notice-label{justify-self:start;padding:8px 12px}.value-notice p{font-size:.92rem}}
 .site-header{position:relative;border-bottom:1px solid var(--line);background:var(--cream)}
 .header-inner{min-height:81px;display:flex;align-items:center;gap:32px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-weight:700;letter-spacing:.035em;white-space:nowrap}
@@ -267,11 +273,8 @@ html,body{overflow-x:clip}
 .laser-beam-glow{stroke:#f34a32;stroke-width:7;opacity:.1;filter:blur(5px)}
 .laser-beam-core{stroke:#e83625;stroke-width:1.2;opacity:.43}
 .laser-dot{position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;background:#ff3323;border:1px solid #ffb0a0;box-shadow:0 0 0 4px #f92d2d30,0 0 11px 5px #f62d27a8,0 0 24px 10px #ef3b2e47;will-change:transform}
-.laser-cat-shadow{position:absolute;top:0;left:0;width:142px;height:120px;color:#14291b;opacity:.38;filter:blur(.7px) drop-shadow(3px 7px 4px #0b1b0c75);will-change:transform}
-.laser-cat-shadow svg{display:block;width:100%;height:100%;fill:currentColor;overflow:visible}
-.laser-cat-shadow .cat-ground{opacity:.25}
-.laser-cat-shadow .cat-tail path{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-.laser-cat-shadow .cat-hind-far,.laser-cat-shadow .cat-front-far{opacity:.65}
+.laser-cat-shadow{position:absolute;top:0;left:0;width:76px;height:70px;color:#132a1b;opacity:.28;filter:blur(1.5px) drop-shadow(5px 9px 6px #091a0a8c);will-change:transform}
+.laser-cat-shadow svg{display:block;width:100%;height:100%;fill:currentColor}
 body.laser-active,body.laser-active *{cursor:none!important}
 @media(prefers-reduced-motion:reduce){.laser-play{display:none}}
 .fun-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:#0d2d1ee8;overflow:hidden}
@@ -307,9 +310,10 @@ body.laser-active,body.laser-active *{cursor:none!important}
 .footer-links a:hover,.footer-links a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.footer-directory{grid-template-columns:1fr;gap:32px}.footer-links{gap:18px}}
 @media(max-width:480px){.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
-  .paper-wallet-feature .browser-mark-row{display:flex;align-items:center;gap:15px;margin-top:20px}.paper-wallet-feature .browser-mark-row img{display:block;object-fit:contain;filter:grayscale(1);opacity:.48}
+
+.paper-wallet-feature .browser-mark-row{display:flex;align-items:center;gap:15px;margin-top:20px}.paper-wallet-feature .browser-mark-row img{display:block;object-fit:contain;filter:grayscale(1);opacity:.48}
 </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Catecash","url":"https://catecash.com/","description":"Catecash mainnet mining is live, with a public explorer and wallet gateway."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Catecash?","acceptedAnswer":{"@type":"Answer","text":"Catecash is an independent Equihash digital currency inspired by Dogecoin’s continuing rewards and Zebra’s Zcash technology. Mainnet mining is live, network ports are open, and a public explorer is available."}},{"@type":"Question","name":"Can I mine Catecash now?","acceptedAnswer":{"@type":"Answer","text":"Catecash mainnet mining has officially started, and network ports are open. A local devnet supports development mining rehearsals."}},{"@type":"Question","name":"What are the proposed mining rules?","acceptedAnswer":{"@type":"Answer","text":"Equihash proof of work, a 25-second block target, and a continuing 5,000 CATE reward per mineable block are the current candidate rules under review."}},{"@type":"Question","name":"Does Catecash have shielded transactions?","acceptedAnswer":{"@type":"Answer","text":"Full Zcash feature parity, including shielded and transparent payments, is a goal, not a claim of public-network compatibility or security."}},{"@type":"Question","name":"Which network endpoints are available?","acceptedAnswer":{"@type":"Answer","text":"The mainnet explorer and wallet gateway are public. Mainnet network ports are open; devnet and testnet have separate endpoints."}},{"@type":"Question","name":"Where are the source repositories and agent instructions?","acceptedAnswer":{"@type":"Answer","text":"The agents guide at https://catecash.com/agents/ maps the repositories and their current status."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Catecash","url":"https://catecash.com/","description":"Catecash mainnet is running on private peers, with a public explorer and wallet gateway."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Catecash?","acceptedAnswer":{"@type":"Answer","text":"Catecash is an independent Equihash digital currency inspired by Dogecoin’s continuing rewards and Zebra’s Zcash technology. Mainnet is running with private peer access and a public explorer."}},{"@type":"Question","name":"Can I mine Catecash now?","acceptedAnswer":{"@type":"Answer","text":"Mainnet mining is active on privately peered nodes; public mining access is not yet open. Visit https://catecash.com/mine/ for Mac and Windows GPU miner GitHub guides and a local devnet mining path."}},{"@type":"Question","name":"What are the proposed mining rules?","acceptedAnswer":{"@type":"Answer","text":"Equihash proof of work, a 25-second block target, and a continuing 5,000 CATE reward per mineable block are the current candidate rules under review."}},{"@type":"Question","name":"Does Catecash have shielded transactions?","acceptedAnswer":{"@type":"Answer","text":"Full Zcash feature parity, including shielded and transparent payments, is a goal, not a claim of public-network compatibility or security."}},{"@type":"Question","name":"Which network endpoints are available?","acceptedAnswer":{"@type":"Answer","text":"The mainnet explorer and wallet gateway are public. Mainnet P2P access remains private; devnet and testnet have separate endpoints."}},{"@type":"Question","name":"Where are the source repositories and agent instructions?","acceptedAnswer":{"@type":"Answer","text":"The agents guide at https://catecash.com/agents/ maps the repositories and their current status."}}]}]}</script>
   <script>document.documentElement.classList.add("js")</script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKVPL9H7"></script>
   <script>
@@ -317,7 +321,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <script src="/main.js?v=cat-chase-20261124" defer></script>
+  <script src="/main.js?v=cat-20261124" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -332,11 +336,22 @@ body.laser-active,body.laser-active *{cursor:none!important}
         <a href="#tokenomics">The economics</a>
         <a href="#roadmap">The roadmap</a>
         <a href="#network-links">Network links</a>
+        <a href="/mine/">Start mining</a>
         <a href="/wallet/">Browser wallets</a>
         <a href="https://faucet.catecash.com/">Faucet</a>
       </nav>
     </div>
   </header>
+
+  <aside class="value-notice" aria-labelledby="value-notice-title">
+    <div class="shell value-notice-inner">
+      <span class="value-notice-label">IMPORTANT NOTICE</span>
+      <div>
+        <h2 id="value-notice-title">Treat CATE as having zero monetary value.</h2>
+        <p>CATE is an experimental project token. We do not assign it a monetary value and do not expect it ever to have one. Do not mine, acquire, or hold CATE expecting profit, appreciation, resale value, or a financial return. Participate only for the project itself, with no expectation that CATE will become worth money.</p>
+      </div>
+    </div>
+  </aside>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -348,6 +363,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
         <div class="hero-side">
           <p>Doge made crypto playful. Catecash imagines the next chapter: open mining, continuing rewards, and a goal of full Zcash feature parity.</p>
           <a href="#about" class="text-link">Read the idea <span aria-hidden="true">↓</span></a>
+          <a href="/mine/" class="text-link">Start mining with the GitHub guides</a>
         </div>
       </div>
       <figure class="hero-note shell-wide tilt-art">
@@ -376,7 +392,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
           <div class="story-copy slide-right reveal">
             <p class="lead">First came dogecoin. Now comes catecash</p>
             <p>Catecash takes inspiration from Dogecoin’s ongoing, uncapped issuance. It aims to carry the full feature set people value in Zcash, including shielded and transparent transactions. It is a new project and network, not a Dogecoin chain fork.</p>
-            <p>Catecash mainnet mining has started and network ports are open. The project aims for broad public participation and continued mining rewards as access opens. The independent node is based on the maintained <a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer">Zebra</a> Rust codebase; consensus, wallet, and privacy capabilities remain under review.</p>
+            <p>Catecash mainnet is running on privately peered nodes. The project aims for broad public participation and continued mining rewards as access opens. The independent node is based on the maintained <a href="https://github.com/ZcashFoundation/zebra" target="_blank" rel="noopener noreferrer">Zebra</a> Rust codebase; consensus, wallet, and privacy capabilities remain under review.</p>
           </div>
         </div>
       </div>
@@ -388,7 +404,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
         <div class="principle-grid">
           <article class="principle reveal"><img src="/assets/catecash-2.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash two denomination concept banknote"><div class="principle-copy"><span class="principle-index">I / OPEN LAUNCH</span><h3>No premine</h3><p>No founder or team allocation. The plan is for the public to mine the entire circulating supply from launch.</p></div></article>
           <article class="principle reveal"><img src="/assets/catecash-5.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash five denomination concept banknote"><div class="principle-copy"><span class="principle-index">II / OPEN OWNERSHIP</span><h3>Community owned</h3><p>Open source development, open participation, and no reserved supply for insiders.</p></div></article>
-          <article class="principle reveal"><img src="/assets/catecash-10.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash ten denomination concept banknote"><div class="principle-copy"><span class="principle-index">III / OPEN CHOICE</span><h3>Privacy included</h3><p>Continue testing shielded transactions and wallet behavior as the live network grows.</p></div></article>
+          <article class="principle reveal"><img src="/assets/catecash-10.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash ten denomination concept banknote"><div class="principle-copy"><span class="principle-index">III / OPEN CHOICE</span><h3>Privacy included</h3><p>Target the full Zcash feature set, then test shielded transactions and wallet behavior before launch.</p></div></article>
         </div>
         <p class="art-disclaimer">Illustrative denominations are part of the Catecash visual identity. They are not issued currency.</p>
       </div>
@@ -396,7 +412,7 @@ body.laser-active,body.laser-active *{cursor:none!important}
 
     <section class="economics section" id="tokenomics" aria-labelledby="tokenomics-title">
       <div class="shell">
-        <div class="section-heading"><p class="section-kicker">THE ECONOMICS <span>03</span></p><h2 id="tokenomics-title" class="motion-title"><span class="title-line"><span>Made to keep</span></span><span class="title-line"><em>mining.</em></span></h2><p class="section-deck">Mainnet mining has officially started. Dogecoin-inspired ongoing issuance is the design target; the reward schedule and broader release still need independent validation.</p></div>
+        <div class="section-heading"><p class="section-kicker">THE ECONOMICS <span>03</span></p><h2 id="tokenomics-title" class="motion-title"><span class="title-line"><span>Made to keep</span></span><span class="title-line"><em>mining.</em></span></h2><p class="section-deck">Mainnet is producing blocks on private peers. Dogecoin-inspired ongoing issuance is the design target; the reward schedule and broader release still need independent validation.</p></div>
         <div class="economics-grid">
           <figure class="economics-art tilt-art reveal"><img src="/assets/catecash-20.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash twenty denomination concept banknote"><figcaption>A VISUAL SYMBOL OF ONGOING ISSUANCE · CONCEPT ART</figcaption></figure>
           <div class="economics-stats slide-right reveal" aria-label="Key proposed tokenomics">
@@ -429,13 +445,13 @@ body.laser-active,body.laser-active *{cursor:none!important}
             <tr><th scope="row">Miner signaling</th><td>10,080-block window; 95% for configured versionbits deployments</td></tr>
           </tbody></table></div>
         </details>
-        <p class="economics-note">Daily and yearly figures assume blocks arrive on the 25-second target; actual issuance varies. Catecash mainnet mining has started and network ports are open. Public mining and node peering remain closed while release review continues.</p>
+        <p class="economics-note">Daily and yearly figures assume blocks arrive on the 25-second target; actual issuance varies. Catecash mainnet is running on privately peered nodes. Public mining and node peering remain closed while release review continues.</p>
       </div>
     </section>
 
     <section class="roadmap section" id="roadmap" aria-labelledby="roadmap-title">
       <div class="shell">
-        <div class="roadmap-intro"><div class="section-heading"><p class="section-kicker">THE ROADMAP <span>04</span></p><h2 id="roadmap-title" class="motion-title"><span class="title-line"><span>Live mainnet</span></span><span class="title-line"><em>and next steps.</em></span></h2><p class="section-deck">Mainnet mining has started and network ports are open. Development and review continue.</p></div><figure class="tilt-art reveal"><img src="/assets/catecash-50.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash fifty denomination concept banknote"><figcaption>BUILT IN PUBLIC · CONCEPT ART</figcaption></figure></div>
+        <div class="roadmap-intro"><div class="section-heading"><p class="section-kicker">THE ROADMAP <span>04</span></p><h2 id="roadmap-title" class="motion-title"><span class="title-line"><span>From live mainnet</span></span><span class="title-line"><em>to open access.</em></span></h2><p class="section-deck">The chain is running with private peers. Public access follows additional testing and review; no opening date is promised.</p></div><figure class="tilt-art reveal"><img src="/assets/catecash-50.webp" width="1774" height="887" loading="lazy" alt="Engraved Catecash fifty denomination concept banknote"><figcaption>BUILT IN PUBLIC · CONCEPT ART</figcaption></figure></div>
         <ol class="timeline">
           <li class="reveal"><span class="timeline-num">01</span><div><span class="stage">RUNNING</span><h3>Private mainnet</h3><p>Catecash mainnet is producing blocks on privately peered nodes, with a public explorer and wallet gateway.</p></div></li>
           <li class="reveal"><span class="timeline-num">02</span><div><span class="stage">CURRENT FOCUS</span><h3>Verify the chain</h3><p>Complete consensus, supply, wallet, and release checks against the running network and maintained source.</p></div></li>
@@ -461,11 +477,11 @@ body.laser-active,body.laser-active *{cursor:none!important}
             <div><dt>Wallet gateway</dt><dd><code>https://wallet-testnet.catecash.com:443</code><small>Zaino / gRPC for compatible wallets</small></dd></div>
             <div><dt>Node</dt><dd><code>testnet.catecash.com:34353</code><small>DNS assigned; public peer access closed</small></dd></div>
           </dl></article>
-          <article class="network-card"><p class="network-label">LIVE MAINNET · MINING STARTED</p><h3>Mainnet</h3><p>Mainnet mining has started and network ports are open. The explorer and wallet gateway are public.</p><dl>
+          <article class="network-card"><p class="network-label">LIVE MAINNET · PRIVATE PEERS</p><h3>Mainnet</h3><p>The chain is producing blocks. Its explorer and wallet gateway are public; node peering and mining remain private.</p><dl>
             <div><dt>Explorer</dt><dd><a href="https://scan.catecash.com" target="_blank" rel="noopener noreferrer">scan.catecash.com</a><small>Explorer available</small></dd></div>
             <div><dt>Faucet</dt><dd><a href="https://faucet.catecash.com/" target="_blank" rel="noopener noreferrer">faucet.catecash.com</a><small>Mainnet coins; opens after funding and verification</small></dd></div>
             <div><dt>Wallet gateway</dt><dd><code>wallet.catecash.com:443</code><small>Live HTTPS gRPC gateway for compatible wallets</small></dd></div>
-            <div><dt>Node</dt><dd><code>Network ports open</code><small>Network ports open</small></dd></div>
+            <div><dt>Node</dt><dd><code>Private P2P</code><small>Public node peering is not open</small></dd></div>
           </dl></article>
         </div>
       </div>
@@ -495,11 +511,11 @@ body.laser-active,body.laser-active *{cursor:none!important}
       <div class="shell">
         <div class="section-heading"><p class="section-kicker">QUESTIONS &amp; ANSWERS</p><h2 id="faq-title">Catecash, <em>plainly.</em></h2><p class="section-deck">Short answers for people, search engines, and agents. The linked development guide gives the technical details.</p></div>
         <div class="faq-grid">
-          <article><h3>What is Catecash?</h3><p>Catecash is an independent Equihash digital currency inspired by Dogecoin's continuing rewards and Zebra's Zcash technology. Mainnet mining is live, network ports are open, and a public explorer is available.</p></article>
-          <article><h3>Can I mine Catecash now?</h3><p>Catecash mainnet mining has officially started, and network ports are open. You can rehearse mining on a local Catecash devnet using the <a href="/agents/#mining">development mining guide</a>. Devnet and private testnet coins are test assets.</p></article>
+          <article><h3>What is Catecash?</h3><p>Catecash is an independent Equihash digital currency inspired by Dogecoin's continuing rewards and Zebra's Zcash technology. Mainnet is running with private peer access and a public explorer.</p></article>
+          <article><h3>Can I mine Catecash now?</h3><p>Mainnet mining is active on privately peered nodes; public mining access is not yet open. You can mine on a local devnet using the <a href="/mine/">Mac or Windows GPU mining guide</a> and its GitHub repositories. Devnet and private testnet coins are test assets.</p></article>
           <article><h3>What are the proposed mining rules?</h3><p>The target is Equihash proof of work, a 25-second block interval, a continuing 5,000 CATE reward per mineable block, and no premine. These are proposed public-network rules, subject to implementation and review.</p></article>
           <article><h3>Does Catecash have shielded transactions?</h3><p>Full Zcash feature parity, including shielded and transparent payments, is a goal. Do not assume public-network compatibility or security until implementation, tests, and review are complete.</p></article>
-          <article><h3>Which network endpoints are available?</h3><p>The <a href="#network-links">network directory</a> lists live devnet, testnet, and mainnet services. The mainnet explorer and wallet gateway are public, and network ports are open.</p></article>
+          <article><h3>Which network endpoints are available?</h3><p>The <a href="#network-links">network directory</a> lists live devnet, testnet, and mainnet services. The mainnet explorer and wallet gateway are public; P2P access remains private.</p></article>
           <article><h3>Where are the source repositories and agent instructions?</h3><p>The <a href="/agents/">agents guide</a> maps the node, explorer, wallet, indexer, and bridge repositories, with links to their documentation and current status.</p></article>
         </div>
       </div>

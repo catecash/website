@@ -6,6 +6,9 @@ const generateButton = $('#generate');
 const revealButton = $('#reveal');
 const revealLabel = $('.reveal-slider-label');
 const printButton = $('#print');
+const printLayout = $('#print-layout');
+const printLayoutHint = $('#print-layout-hint');
+const printGrid = $('#print-grid');
 const clearButton = $('#clear');
 const status = $('#maker-status');
 const secretCover = $('#secret-cover');
@@ -32,6 +35,7 @@ let activePointer = null;
 let keyboardHeld = false;
 let printing = false;
 let printCleanupTimer = null;
+let printRequest = null;
 
 function updateNetwork() {
   const network = networks[networkSelect.value] || networks.devnet;
@@ -130,6 +134,8 @@ function endReveal() {
 
 function clearWallet() {
   endReveal();
+  printGrid.replaceChildren();
+  printGrid.className = 'print-grid';
   if (secretBytes) secretBytes.fill(0);
   secretBytes = null;
   secretWif = '';
@@ -140,6 +146,70 @@ function clearWallet() {
   printButton.disabled = true;
   clearButton.disabled = true;
   status.textContent = 'Key cleared from this page.';
+}
+
+function updatePrintLayout() {
+  const count = Number(printLayout.value);
+  printLayoutHint.textContent = count === 1
+    ? 'One folding wallet on a landscape page.'
+    : `${count} separate wallets on one landscape page. Cut apart and keep each private key covered.`;
+  printGrid.replaceChildren();
+  printGrid.className = 'print-grid';
+}
+
+function makePrintCard(address, wif, index) {
+  const card = document.createElement('article');
+  card.className = 'print-card';
+  const heading = document.createElement('header');
+  heading.className = 'print-card-heading';
+  const name = document.createElement('strong');
+  name.textContent = `CATECASH · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
+  const number = document.createElement('span');
+  number.textContent = `WALLET ${index}`;
+  heading.append(name, number);
+  card.append(heading);
+  const artwork = document.createElement('img');
+  artwork.className = 'print-card-art';
+  artwork.src = flapBillImage.getAttribute('src');
+  artwork.alt = flapBillImage.alt;
+  card.append(artwork);
+  for (const [kind, value] of [['PUBLIC ADDRESS', address], ['PRIVATE KEY · WIF', wif]]) {
+    const row = document.createElement('section');
+    row.className = `print-card-row ${kind.startsWith('PRIVATE') ? 'print-card-private' : ''}`;
+    const qr = document.createElement('div');
+    qr.className = 'print-card-qr';
+    renderQr(qr, value, kind);
+    const copy = document.createElement('div');
+    const label = document.createElement('b');
+    label.textContent = kind;
+    const code = document.createElement('code');
+    code.textContent = value;
+    copy.append(label, code);
+    row.append(qr, copy);
+    card.append(row);
+  }
+  const footer = document.createElement('footer');
+  footer.textContent = 'FOLD PRIVATE SIDE INWARD · VERIFY NETWORK';
+  card.append(footer);
+  return card;
+}
+
+async function buildPrintGrid() {
+  const count = Number(printLayout.value);
+  if (count === 1) return;
+  const network = networkSelect.value;
+  const cards = [makePrintCard(publicValue.textContent, secretWif, 1)];
+  for (let index = 2; index <= count; index++) {
+    const secret = newSecret();
+    try {
+      const { address, wif } = await addressAndWif(secret, network);
+      cards.push(makePrintCard(address, wif, index));
+    } finally {
+      secret.fill(0);
+    }
+  }
+  printGrid.replaceChildren(...cards);
+  printGrid.className = `print-grid print-grid-${count}`;
 }
 
 async function generateWallet() {
@@ -174,6 +244,7 @@ async function generateWallet() {
 
 generateButton.addEventListener('click', generateWallet);
 denominationSelect.addEventListener('change', updateDenomination);
+printLayout.addEventListener('change', updatePrintLayout);
 networkSelect.addEventListener('change', () => { clearWallet(); updateNetwork(); });
 revealButton.addEventListener('pointerdown', event => {
   if (revealButton.disabled || activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
@@ -227,10 +298,36 @@ function preparePrint() {
   }, 60000);
 }
 
-printButton.addEventListener('click', () => {
-  if (!secretWif) return;
-  preparePrint();
-  window.print();
+printButton.addEventListener('click', async () => {
+  if (!secretWif || printRequest) return;
+  printButton.disabled = true;
+  generateButton.disabled = true;
+  clearButton.disabled = true;
+  networkSelect.disabled = true;
+  denominationSelect.disabled = true;
+  printLayout.disabled = true;
+  status.textContent = 'Preparing paper wallets for print…';
+  printRequest = (async () => {
+    try {
+      await buildPrintGrid();
+      preparePrint();
+      window.print();
+    } catch {
+      endReveal();
+      printGrid.replaceChildren();
+      printGrid.className = 'print-grid';
+      status.textContent = 'Could not prepare the print sheet. Please try again.';
+    } finally {
+      printRequest = null;
+      printButton.disabled = !secretWif;
+      generateButton.disabled = false;
+      clearButton.disabled = !secretWif;
+      networkSelect.disabled = false;
+      denominationSelect.disabled = false;
+      printLayout.disabled = false;
+    }
+  })();
+  await printRequest;
 });
 clearButton.addEventListener('click', clearWallet);
 addEventListener('beforeprint', () => {
@@ -241,6 +338,8 @@ addEventListener('beforeprint', () => {
 addEventListener('afterprint', () => {
   if (printing) {
     endReveal();
+    printGrid.replaceChildren();
+    printGrid.className = 'print-grid';
     status.textContent = 'Print preview closed. Private key covered on screen.';
   }
 });
