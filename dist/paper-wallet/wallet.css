@@ -45,13 +45,31 @@
 .notes-scissors{font-size:2.2rem;line-height:1;color:#849d78}
 .notes-paper{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;margin:17px 0 15px}
 .notes-title{font:700 .7rem Arial,Helvetica,sans-serif;letter-spacing:.17em;color:#456147}
-.notes-lines{display:grid;grid-template-rows:repeat(4,1fr);gap:7px;flex:1;min-height:0}
-.notes-lines span{display:block;border-bottom:1px solid #7f9674}
-@media print{.sheet-instructions{padding:6mm 8mm 5mm}.notes-scissors{font-size:7mm}.notes-paper{margin:3mm 0}.notes-title{font-size:2.1mm}.notes-lines{gap:1mm}.notes-lines span{border-bottom:.3mm solid #667e62}.sheet-instructions small{font-size:1.8mm}}
+.notes-text{position:relative;flex:1;min-height:0;width:100%;margin-top:7px;padding:0 2px;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;font:400 1rem/1.9 Arial,Helvetica,sans-serif}
+.notes-rule-background{position:absolute;top:0;left:0;width:100%;height:15.2em;max-width:none;pointer-events:none}
+.notes-text span{position:relative;display:block}
+.note-measure{position:absolute;left:-10000px;top:0;visibility:hidden;width:122mm;overflow-wrap:anywhere;white-space:pre-wrap;font:400 4.8mm/1.9 Arial,Helvetica,sans-serif}
+@media print{.sheet-instructions{padding:6mm 8mm 5mm}.notes-scissors{font-size:7mm}.notes-paper{margin:3mm 0}.notes-title{font-size:2.1mm}.sheet-instructions small{font-size:1.8mm}}
+@media print{.notes-text{margin-top:1.5mm;padding:0 .5mm;font-size:4.8mm}}
 
 .denomination-picker select:disabled{opacity:.55;cursor:wait}
+.note-picker{max-width:430px}
+.note-picker textarea{width:100%;min-height:86px;padding:11px 12px;border:1px solid var(--green);border-radius:0;background:#f8f6e9;color:var(--green);font:400 .9rem/1.45 Arial,Helvetica,sans-serif;resize:vertical}
+.note-picker textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note-picker textarea[aria-invalid="true"]{border-color:#a34034}
+.note-picker .note-limit-error{color:#a34034;font-weight:700}
+.sheet-scroller[hidden],.banknote-preview[hidden],.denomination-picker[hidden],.below-note[hidden]{display:none!important}
+.banknote-preview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.65fr);gap:20px;align-items:center;max-width:1100px;margin:0 auto 45px;padding:24px;background:#dfe8ce}
+.banknote-preview-front{display:grid;grid-template-columns:7.5% 85% 7.5%;aspect-ratio:614/261;overflow:hidden;box-shadow:0 12px 26px #173b2430}
+.banknote-preview-front img{display:block;width:100%;height:100%;max-width:none;object-fit:fill}
+.banknote-side{display:flex;flex-direction:column;align-items:center;justify-content:space-around;min-width:0;height:100%;overflow:hidden;border-inline:3px double #2c5634;background:repeating-radial-gradient(circle at center,#31563a20 0 1px,transparent 2px 9px),linear-gradient(#d9e5c4,#f2e9c8,#d9e5c4);color:#214b2d;font:700 clamp(1rem,3vw,2.2rem) Georgia,'Times New Roman',serif}
+.banknote-side-emblem{color:#a37f3f;font-size:1.15em}
+.banknote-preview strong{font:.8rem Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.16em;color:var(--green)}
+.banknote-preview p{margin-top:12px;line-height:1.55;font-size:.9rem;color:#405b45}
+@media(max-width:760px){.banknote-preview{grid-template-columns:1fr;margin-inline:18px}}
 
 .print-grid{display:none}
+.duplex-pages{display:none}
 @media print{
   .maker:has(.print-grid-4, .print-grid-16) .sheet-scroller{display:none!important}
   .print-grid-4,.print-grid-16{display:grid;width:11in;height:8.5in;margin:0;gap:0;background:#e9edda;break-inside:avoid}
@@ -60,7 +78,12 @@
   .print-card{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:.3mm dashed #668268;background:#f7f3dc;font-family:Arial,Helvetica,sans-serif;color:#173a25;break-inside:avoid}
   .print-card-heading{display:flex;justify-content:space-between;gap:2mm;align-items:center;padding:1.3mm 2mm;background:#dfe8ce;font-size:2mm;letter-spacing:.04em}
   .print-card-heading span{white-space:nowrap}
-  .print-card-art{display:block;flex:0 0 43%;width:100%;min-height:0;object-fit:contain;background:#e8dfb3;border-top:.2mm solid #aab99d;border-bottom:.2mm solid #aab99d}
+  .print-card-art{display:block;flex:0 0 36%;width:100%;min-height:0;object-fit:contain;background:#e8dfb3;border-top:.2mm solid #aab99d;border-bottom:.2mm solid #aab99d}
+  .print-card-note{display:flex;flex:none;align-items:flex-start;gap:2mm;min-height:8mm;padding:1mm 2mm;overflow:hidden;border-top:.2mm solid #aab99d;background:#f0efd6}
+  .print-card-note strong{flex:none;font-size:1.7mm;letter-spacing:.07em}
+  .print-card-note-paper{position:relative;flex:1;min-width:0;min-height:5.2mm;overflow:hidden;overflow-wrap:anywhere;font:400 2mm/1.3 Arial,Helvetica,sans-serif}
+  .print-card-note-ruling{position:absolute;top:0;left:0;width:100%;height:3.9em;max-width:none;pointer-events:none}
+  .print-card-note-paper span{position:relative;display:block}
   .print-card-row{display:flex;align-items:center;gap:2mm;flex:1;min-height:0;padding:1mm 2mm;border-top:.2mm solid #aab99d}
   .print-card-private{background:#e8ecd8;border-top:.3mm dashed #668268}
   .print-card-row>div:last-child{min-width:0}
@@ -70,10 +93,66 @@
   .print-card-qr svg{display:block;width:100%;height:100%}
   .print-card footer{padding:.8mm 2mm;border-top:.2mm solid #aab99d;font-size:1.5mm;font-weight:700;letter-spacing:.06em}
   .print-grid-16 .print-card-heading{padding:.5mm 1mm;font-size:1.35mm}
-  .print-grid-16 .print-card-art{flex-basis:33%}
+  .print-grid-16 .print-card-art{flex-basis:27%}
+  .print-grid-16 .print-card-note{gap:.8mm;min-height:4mm;padding:.4mm 1mm}
+  .print-grid-16 .print-card-note strong{font-size:1.1mm}
+  .print-grid-16 .print-card-note-paper{min-height:1.9mm;font-size:1.45mm;white-space:nowrap}
   .print-grid-16 .print-card-row{gap:.8mm;padding:.5mm 1mm}
   .print-grid-16 .print-card-row b{font-size:1.25mm;margin-bottom:.3mm}
   .print-grid-16 .print-card-row code{font-size:1.15mm;line-height:1.15}
   .print-grid-16 .print-card-qr{width:14mm;height:14mm}
   .print-grid-16 .print-card footer{padding:.4mm 1mm;font-size:1.1mm}
+}
+@media print{
+  .banknote-preview{display:none!important}
+  .maker:has(.duplex-pages.ready) .sheet-scroller{display:none!important}
+  .duplex-pages.ready{display:block;width:11in;margin:0;padding:0}
+  .duplex-page{display:grid;width:11in;height:8.5in;margin:0;padding:0;gap:0;background:#e8ead8;break-inside:avoid;break-after:page;overflow:hidden}
+  .duplex-page:last-child{break-after:auto}
+  .duplex-page-1{grid-template-columns:1fr;grid-template-rows:1fr}
+  .duplex-page-4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+  .duplex-page-8{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+  .duplex-page-16{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+  .banknote-front,.banknote-back{min-width:0;min-height:0;overflow:hidden;border:.25mm dashed #698369;break-inside:avoid}
+  .banknote-front{display:grid;grid-template-columns:11.5% 77% 11.5%;background:#dfe6ca}
+  .banknote-front img{display:block;width:100%;height:100%;max-width:none;object-fit:fill}
+  .banknote-front .banknote-side{font-size:5mm;border-width:.7mm}
+  .banknote-back{--banknote-qr:35mm;display:flex;flex-direction:column;background:#f3f1d9;color:#173a25;font-family:Arial,Helvetica,sans-serif}
+  .banknote-back header{display:flex;justify-content:space-between;gap:2mm;padding:2.5mm 4mm;background:#dbe7cf;font-size:3mm;font-weight:700;letter-spacing:.06em}
+  .banknote-back-note{display:flex;gap:3mm;min-height:30mm;padding:3mm 4mm;border-bottom:.2mm solid #a0b09b;overflow:hidden}
+  .banknote-back-note strong{flex:none;font-size:2.4mm;letter-spacing:.1em}
+  .banknote-back-note span{overflow-wrap:anywhere;white-space:pre-wrap;font:400 3.7mm/1.45 Arial,Helvetica,sans-serif}
+  .banknote-back-keys{display:flex;flex:1;flex-direction:column;min-height:0}
+  .banknote-back-key{display:flex;flex:1;align-items:center;gap:3mm;min-height:0;padding:2mm 4mm;border-bottom:.2mm solid #a0b09b}
+  .banknote-back-key.private{background:#e5ead5}
+  .banknote-back-qr{flex:none;width:var(--banknote-qr);height:var(--banknote-qr);background:white}
+  .banknote-back-qr svg{display:block;width:100%;height:100%}
+  .banknote-back-copy{min-width:0}
+  .banknote-back-copy b{display:block;margin-bottom:1mm;font-size:2.5mm;letter-spacing:.06em}
+  .banknote-back-copy code{display:block;overflow-wrap:anywhere;word-break:break-all;font:700 2.5mm/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+  .banknote-back footer{display:flex;justify-content:space-between;gap:2mm;padding:1.5mm 4mm;font-size:2.3mm;font-weight:700;letter-spacing:.04em}
+  .duplex-page-4 .banknote-back{--banknote-qr:20mm}
+  .duplex-page-4 .banknote-back header{padding:1.5mm 2.5mm;font-size:2.1mm}
+  .duplex-page-4 .banknote-back-note{min-height:14mm;padding:1.5mm 2.5mm;gap:2mm}
+  .duplex-page-4 .banknote-back-note strong{font-size:1.8mm}
+  .duplex-page-4 .banknote-back-note span{font-size:2.4mm}
+  .duplex-page-4 .banknote-back-key{padding:1mm 2.5mm;gap:2mm}
+  .duplex-page-4 .banknote-back-copy b,.duplex-page-4 .banknote-back-copy code{font-size:1.8mm}
+  .duplex-page-4 .banknote-back footer{padding:1mm 2.5mm;font-size:1.7mm}
+  .duplex-page-8 .banknote-back{--banknote-qr:14mm}
+  .duplex-page-8 .banknote-back header{padding:1.5mm 3mm;font-size:1.6mm}
+  .duplex-page-8 .banknote-back-note{min-height:7mm;padding:.6mm 3mm;gap:1.5mm}
+  .duplex-page-8 .banknote-back-note strong{font-size:1.4mm}
+  .duplex-page-8 .banknote-back-note span{font-size:1.8mm;white-space:normal}
+  .duplex-page-8 .banknote-back-key{padding:.5mm 3mm;gap:1.5mm}
+  .duplex-page-8 .banknote-back-copy b,.duplex-page-8 .banknote-back-copy code{font-size:1.45mm}
+  .duplex-page-8 .banknote-back footer{padding:1.5mm 3mm;font-size:1.3mm}
+  .duplex-page-16 .banknote-back{--banknote-qr:10mm}
+  .duplex-page-16 .banknote-back header{padding:.5mm 1mm;font-size:1.1mm}
+  .duplex-page-16 .banknote-back-note{min-height:5mm;padding:.4mm 1mm;gap:.8mm}
+  .duplex-page-16 .banknote-back-note strong{font-size:1.1mm}
+  .duplex-page-16 .banknote-back-note span{font-size:1.45mm;white-space:nowrap}
+  .duplex-page-16 .banknote-back-key{padding:.35mm 1mm;gap:.8mm}
+  .duplex-page-16 .banknote-back-copy b,.duplex-page-16 .banknote-back-copy code{font-size:1.1mm}
+  .duplex-page-16 .banknote-back footer{padding:.4mm 1mm;font-size:1mm}
 }
