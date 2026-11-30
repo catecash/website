@@ -1,0 +1,147 @@
+{
+  "title": "Catecash repository directory",
+  "url": "https://catecash.com/repositories/",
+  "scope": "Distinct GitHub repositories checked out in the Catecash workspace, including upstream references and one independent operator app. Repository presence does not imply a public release.",
+  "repositories": [
+    {
+      "group": "network",
+      "name": "catecash/zebra",
+      "url": "https://github.com/catecash/zebra",
+      "kind": "CATECASH NODE",
+      "description": "The Catecash fork of Zebra. It defines Catecash networks and runs the validating node that checks blocks and transactions. Its docs are the starting point for network rules and node operation."
+    },
+    {
+      "group": "network",
+      "name": "catecash/zaino",
+      "url": "https://github.com/catecash/zaino",
+      "kind": "WALLET DATA SERVICE",
+      "description": "Indexes chain data from a node and serves the information light wallets need, so a wallet need not download the full chain."
+    },
+    {
+      "group": "network",
+      "name": "catecash/catescan",
+      "url": "https://github.com/catecash/catescan",
+      "kind": "BLOCK EXPLORER",
+      "description": "The web explorer for blocks, transactions, and public chain activity. Separate deployments serve Catecash mainnet, testnet, and devnet."
+    },
+    {
+      "group": "network",
+      "name": "catecash/catecash-integrity-auditor",
+      "url": "https://github.com/catecash/catecash-integrity-auditor",
+      "kind": "READ-ONLY CHECKER",
+      "description": "Watches node responses for chain replacements, broken block links, unexpected supply, and disagreement between nodes. It checks consistency; it is not a second full validator."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/zingolib",
+      "url": "https://github.com/catecash/zingolib",
+      "kind": "SHARED WALLET LIBRARY",
+      "description": "Rust wallet library and command-line tools. It supplies the light-wallet logic used by other apps and contains Catecash integration work."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/zingo-mobile",
+      "url": "https://github.com/catecash/zingo-mobile",
+      "kind": "MOBILE WALLET",
+      "description": "Android and iOS wallet app built with React Native and Zingolib. Check the app's current Catecash network support before using it."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/zingo-pc",
+      "url": "https://github.com/catecash/zingo-pc",
+      "kind": "DESKTOP WALLET",
+      "description": "Windows, macOS, and Linux desktop wallet built with Electron and Zingolib. Check its current Catecash support and releases."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/catecash-chrome-wallet",
+      "url": "https://github.com/catecash/catecash-chrome-wallet",
+      "kind": "BROWSER WALLET · ALPHA",
+      "description": "Chrome extension with transparent and shielded accounts. It builds transactions locally and sends signed data through a network gateway."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/catecash-brave-wallet",
+      "url": "https://github.com/catecash/catecash-brave-wallet",
+      "kind": "BROWSER WALLET · ALPHA",
+      "description": "Brave extension for Catecash accounts. It has its own encrypted local wallet storage and network selection."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/catecash-firefox-wallet",
+      "url": "https://github.com/catecash/catecash-firefox-wallet",
+      "kind": "BROWSER WALLET · ALPHA",
+      "description": "Firefox extension for Catecash accounts, including transparent and shielded wallet work."
+    },
+    {
+      "group": "wallets",
+      "name": "catecash/catecash-safari-wallet",
+      "url": "https://github.com/catecash/catecash-safari-wallet",
+      "kind": "BROWSER WALLET · ALPHA",
+      "description": "Safari extension and macOS wrapper for Catecash accounts. Distribution requires Apple's signing and review process."
+    },
+    {
+      "group": "mining",
+      "name": "catecash/catecash-gpu-miner",
+      "url": "https://github.com/catecash/catecash-gpu-miner",
+      "kind": "MAC MINER",
+      "description": "Apple Silicon macOS app that uses the GPU to find Equihash solutions and submits candidate blocks to a Catecash node."
+    },
+    {
+      "group": "mining",
+      "name": "catecash/catecash-pc-gpu-miner",
+      "url": "https://github.com/catecash/catecash-pc-gpu-miner",
+      "kind": "WINDOWS MINER",
+      "description": "Windows app for NVIDIA and AMD GPUs. It gets block templates from a Catecash node and submits solved blocks."
+    },
+    {
+      "group": "applications",
+      "name": "catecash/website",
+      "url": "https://github.com/catecash/website",
+      "kind": "MAIN WEBSITE",
+      "description": "Source for catecash.com, including this directory, guides, browser wallet downloads, and website services such as the merch store and faucet code."
+    },
+    {
+      "group": "applications",
+      "name": "catecash/catecash-bridge",
+      "url": "https://github.com/catecash/catecash-bridge",
+      "kind": "SWAP PROTOTYPE",
+      "description": "Experiments for exchanging native Catecash and Solana Catecoin. The proposed fixed-rate swap is still under development; the repository does not provide a public mainnet bridge."
+    },
+    {
+      "group": "applications",
+      "name": "catecash/catecash-action-server",
+      "url": "https://github.com/catecash/catecash-action-server",
+      "kind": "NODE OPERATIONS",
+      "description": "Operator-controlled service for local server actions such as temporarily blocking an IP address or requesting a server reboot. It is infrastructure code, not a public wallet API."
+    },
+    {
+      "group": "applications",
+      "name": "catecash/.github",
+      "url": "https://github.com/catecash/.github",
+      "kind": "PROJECT PROFILE",
+      "description": "The Catecash GitHub organization profile, shared artwork, and project plan."
+    },
+    {
+      "group": "applications",
+      "name": "armenmerikyan/automated-paper-distribution",
+      "url": "https://github.com/armenmerikyan/automated-paper-distribution",
+      "kind": "INDEPENDENT OPERATOR APP",
+      "description": "A separate open-source app for printing unfunded Catecash paper-wallet sheets and funding saved addresses later. Generated private keys and PDFs must stay private."
+    },
+    {
+      "group": "references",
+      "name": "ZcashFoundation/zebra",
+      "url": "https://github.com/ZcashFoundation/zebra",
+      "kind": "UPSTREAM NODE",
+      "description": "The original Rust Zcash full node on which the Catecash node fork is based."
+    },
+    {
+      "group": "references",
+      "name": "zcash/zcash",
+      "url": "https://github.com/zcash/zcash",
+      "kind": "UPSTREAM LEGACY NODE",
+      "description": "The original Zcash zcashd node source and protocol reference. Its README documents the end of support for unmodified zcashd."
+    }
+  ]
+}
