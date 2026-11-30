@@ -60,10 +60,15 @@
 .note-picker .note-limit-error{color:#a34034;font-weight:700}
 .sheet-scroller[hidden],.banknote-preview[hidden],.denomination-picker[hidden],.below-note[hidden]{display:none!important}
 .banknote-preview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.65fr);gap:20px;align-items:center;max-width:1100px;margin:0 auto 45px;padding:24px;background:#dfe8ce}
-.banknote-preview-front{display:grid;grid-template-columns:7.5% 85% 7.5%;aspect-ratio:614/261;overflow:hidden;box-shadow:0 12px 26px #173b2430}
+.banknote-preview-front{position:relative;aspect-ratio:396/204;overflow:hidden;box-shadow:0 12px 26px #173b2430}
 .banknote-preview-front img{display:block;width:100%;height:100%;max-width:none;object-fit:fill}
-.banknote-side{display:flex;flex-direction:column;align-items:center;justify-content:space-around;min-width:0;height:100%;overflow:hidden;border-inline:3px double #2c5634;background:repeating-radial-gradient(circle at center,#31563a20 0 1px,transparent 2px 9px),linear-gradient(#d9e5c4,#f2e9c8,#d9e5c4);color:#214b2d;font:700 clamp(1rem,3vw,2.2rem) Georgia,'Times New Roman',serif}
-.banknote-side-emblem{color:#a37f3f;font-size:1.15em}
+.banknote-preview-strip{position:absolute;inset:auto 0 0;height:26.5%;box-sizing:border-box;padding:1% 22%;display:flex;flex-direction:column;justify-content:space-around;overflow:hidden;background:#f5f7e8;border-top:2px solid #123b21;color:#123b21;font:600 clamp(.36rem,.75vw,.68rem)/1.2 Arial,Helvetica,sans-serif}
+.banknote-preview-strip b{font-weight:800;letter-spacing:.07em;white-space:nowrap}
+.banknote-preview-strip small{display:block;white-space:nowrap;overflow:hidden;font-size:.78em;letter-spacing:.01em}
+.banknote-preview-strip>span{white-space:nowrap;overflow:hidden}
+.banknote-preview-qr{position:absolute;bottom:4%;width:18.2%;aspect-ratio:1;box-sizing:border-box;padding:1%;display:grid;place-items:center;overflow:hidden;background:#f7efc9;border:3px double #173a25;border-radius:8px;color:#173a25;font:700 clamp(.35rem,.8vw,.6rem) Arial,Helvetica,sans-serif}
+.banknote-preview-qr.public{left:2%}.banknote-preview-qr.private{right:2%}
+.banknote-preview-qr svg{display:block;width:100%;height:100%}
 .banknote-preview strong{font:.8rem Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.16em;color:var(--green)}
 .banknote-preview p{margin-top:12px;line-height:1.55;font-size:.9rem;color:#405b45}
 @media(max-width:760px){.banknote-preview{grid-template-columns:1fr;margin-inline:18px}}
