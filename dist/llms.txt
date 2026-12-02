@@ -14,6 +14,7 @@
 - [Paper wallet concept](https://catecash.com/paper-wallet/): development design study, not a production wallet.
 - [Chrome wallet alpha](https://catecash.com/wallet/): download and manual installation; transparent devnet and testnet sends, mainnet sending disabled.
 - [Support](https://catecash.com/support/): user help and network status.
+- [Devnet faucet](https://catecash.com/faucet/devnet/) and [testnet faucet](https://catecash.com/faucet/testnet/): separately routed public test-network claim pages; availability is reported by each page.
 
 ## Source of truth
 - [cate cash Zebra README](https://github.com/catecash/zebra): node and consensus implementation status.

@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir=/var/lib/catecash-deploy
+site_dir=/opt/catecash
+compose_file="$site_dir/compose.yaml"
+
+if [[ "${1:-}" == --current ]]; then
+  cat "$state_dir/current.commit"
+  exit 0
+fi
+
+commit="${1:-}"
+if [[ ! "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Expected a full Git commit SHA." >&2
+  exit 2
+fi
+
+archive="/home/catecash-deploy/incoming/$commit.tar.gz"
+if [[ ! -f "$archive" || -L "$archive" ]]; then
+  echo "Release archive is missing or invalid." >&2
+  exit 1
+fi
+if [[ "$(stat -c %U "$archive")" != catecash-deploy ]]; then
+  echo "Release archive has an unexpected owner." >&2
+  exit 1
+fi
+
+exec 9>"$state_dir/deploy.lock"
+flock -x 9
+
+stage="$(mktemp -d "$state_dir/stage.XXXXXXXX")"
+backup_dir="$site_dir/backups/auto-$commit-$(date -u +%Y%m%dT%H%M%SZ)"
+rollback_image="catecash-web:rollback-$commit"
+cleanup() {
+  rm -rf "$stage"
+  rm -f "$archive"
+}
+trap cleanup EXIT
+
+tar -xzf "$archive" --directory "$stage" --no-same-owner --no-same-permissions
+test "$(cat "$stage/COMMIT_SHA")" = "$commit"
+test -f "$stage/release.sha256"
+test -f "$stage/dist.sha256"
+test -d "$stage/dist"
+
+if find "$stage" -type l -o -type b -o -type c -o -type p -o -type s | grep -q .; then
+  echo "Release contains an unsupported file type." >&2
+  exit 1
+fi
+if find "$stage" -mindepth 1 -maxdepth 1 \
+    ! -name COMMIT_SHA ! -name release.sha256 ! -name dist.sha256 ! -name dist | grep -q .; then
+  echo "Release contains an unexpected top-level path." >&2
+  exit 1
+fi
+
+validate_manifest() {
+  local manifest="$1"
+  awk '
+    NF != 2 || $1 !~ /^[0-9a-f]{64}$/ { exit 1 }
+    $2 !~ /^dist\/[A-Za-z0-9._+@%\/-]+$/ { exit 1 }
+    $2 ~ /(^|\/)\.\.?(\/|$)/ { exit 1 }
+  ' "$manifest"
+}
+validate_manifest "$stage/release.sha256"
+(cd "$stage" && sha256sum --check release.sha256)
+
+if [[ -f "$state_dir/current.sha256" ]]; then
+  validate_manifest "$state_dir/current.sha256"
+  (cd "$site_dir" && sha256sum --check "$state_dir/current.sha256")
+else
+  echo "Deployment state has not been initialized." >&2
+  exit 1
+fi
+
+cp "$site_dir/Caddyfile" "$stage/Caddyfile"
+cp "$site_dir/Dockerfile" "$stage/Dockerfile"
+docker build --pull --tag "catecash-web:release-$commit" "$stage"
+old_image="$(docker image inspect catecash-web:local --format '{{.Id}}')"
+docker tag "$old_image" "$rollback_image"
+merch_before="$(docker inspect --format '{{.Id}}' catecash-merch-1)"
+catedenity_before="$(docker inspect --format '{{.Id}}' catecash-catedenity-1 2>/dev/null || true)"
+
+install -d -m 0750 "$backup_dir"
+tar -C "$site_dir" -czf "$backup_dir/files.tar.gz" \
+  --files-from <(awk '{print $2}' "$state_dir/current.sha256")
+cp "$state_dir/current.sha256" "$backup_dir/release.sha256"
+cp "$state_dir/current.commit" "$backup_dir/COMMIT_SHA"
+
+rollback() {
+  set +e
+  while read -r path; do
+    awk -v p="$path" '$2 == p { found=1 } END { exit !found }' "$state_dir/current.sha256" || rm -f "$site_dir/$path"
+  done < <(awk '{print $2}' "$stage/release.sha256")
+  tar -C "$site_dir" -xzf "$backup_dir/files.tar.gz"
+  docker tag "$rollback_image" catecash-web:local
+  docker compose -f "$compose_file" --project-directory "$site_dir" up -d --no-deps --no-build --force-recreate web
+}
+trap 'rollback' ERR
+
+while read -r path; do
+  if ! awk -v p="$path" '$2 == p { found=1 } END { exit !found }' "$stage/release.sha256"; then
+    rm -f "$site_dir/$path"
+  fi
+done < <(awk '{print $2}' "$state_dir/current.sha256")
+
+cp -R "$stage/dist/." "$site_dir/dist/"
+docker tag "catecash-web:release-$commit" catecash-web:local
+docker compose -f "$compose_file" --project-directory "$site_dir" up -d --no-deps --no-build --force-recreate web
+
+for attempt in {1..30}; do
+  if curl --fail --silent --show-error http://127.0.0.1:8081/ >/dev/null; then
+    break
+  fi
+  if (( attempt == 30 )); then
+    exit 1
+  fi
+  sleep 1
+done
+
+test "$(docker inspect --format '{{.Id}}' catecash-merch-1)" = "$merch_before"
+test "$(docker inspect --format '{{.Id}}' catecash-catedenity-1 2>/dev/null || true)" = "$catedenity_before"
+(cd "$site_dir" && sha256sum --check "$stage/release.sha256")
+docker exec -i catecash-web-1 sh -c 'cd /srv && sha256sum -c -' < "$stage/dist.sha256"
+
+for route in / /agents/ /skills/; do
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    "https://catecash.com${route}?deploy=$commit" >/dev/null
+done
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  "https://catecash.com/?deploy=$commit" --output "$stage/public-home"
+grep -Fq "What if cate cash took Dogecoin’s spot?" "$stage/public-home"
+for path in \
+  sitemap.xml \
+  skills/cate-cash-basics/SKILL.md \
+  skills/cate-cash-pool-mining/SKILL.md \
+  skills/cate-cash-gpu-mining/SKILL.md \
+  skills/cate-cash-node-operator/SKILL.md \
+  skills/cate-cash-source-guide/SKILL.md; do
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    "https://catecash.com/$path?deploy=$commit" --output "$stage/public-response"
+  cmp "$stage/dist/$path" "$stage/public-response"
+done
+
+cp "$stage/release.sha256" "$state_dir/current.sha256.new"
+printf '%s\n' "$commit" > "$state_dir/current.commit.new"
+mv "$state_dir/current.sha256.new" "$state_dir/current.sha256"
+mv "$state_dir/current.commit.new" "$state_dir/current.commit"
+trap - ERR
+docker image rm "$rollback_image" >/dev/null 2>&1 || true

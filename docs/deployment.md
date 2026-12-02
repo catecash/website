@@ -26,6 +26,14 @@ If the isolated test cannot be run or fails, do not promote to main. Report the 
 3. Confirm the running container serves the same file hashes as the tested bundle. Check the public `https://catecash.com/` routes, status, headers, and behavior after the change. For a paper-wallet change, confirm the public page loads the updated script and perform the filename check in a browser. If verification fails, restore the backup and rebuild the affected container.
 4. Report which dev and test checks passed, what reached main, and any remaining limitation. Do not describe a direct production deploy as a completed promotion.
 
+## Automatic main deployment
+
+Every push to `main` runs `.github/workflows/deploy-production.yml`. The workflow repeats source checks and an isolated production-image test before it deploys. Deployments are serialized and use a dedicated `catecash-deploy` SSH identity with a pinned host key. That identity is restricted to uploading one commit-addressed archive, starting its fixed host-side deployment command, and reading the deployed commit; it cannot open a shell or forward connections. The host-side command accepts only a hash-verified static website bundle, backs up the currently managed files, builds the candidate image before changing production, and recreates only the Compose `web` service with `--no-deps`. It verifies that the merch and Catedenity containers were not replaced.
+
+The host keeps a manifest of the previously deployed `dist/` files. A run stops if any managed production file differs from that baseline, which prevents an unreviewed production overlay from being silently overwritten. The host's existing `Dockerfile` and `Caddyfile` are reused for the production build and are not replaced; changes to either require a separately reviewed infrastructure release and baseline reconciliation. Files outside the managed manifest, Compose configuration, secrets, volumes, faucet deployments, and other services are not changed. After deployment, the workflow verifies the deployed commit through the host state and checks the public home, Agents, Skills, and five Markdown skill routes. The GitHub `production` environment contains only the environment-scoped `PRODUCTION_SSH_KEY` secret.
+
+The manual `deploy-host.sh` remains an operator recovery tool for a deliberately approved full-stack release. It is not used by the automatic workflow because it transfers operator-only service secrets and rebuilds multiple services.
+
 ## Previous direct deployment
 
 On 2026-11-26, the paper-wallet PDF filename change went directly to main after source tests and file-hash verification. It did **not** pass through the dev and test stages above. The public HTML and JavaScript hashes matched the deployed files, but an isolated test container and browser PDF filename check were not recorded.

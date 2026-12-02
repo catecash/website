@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+base_url="${1:-https://catecash.com}"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "$tmp_dir"' EXIT
+
+routes=(
+  /
+  /agents/
+  /skills/
+  /skills/cate-cash-basics/SKILL.md
+  /skills/cate-cash-pool-mining/SKILL.md
+  /skills/cate-cash-gpu-mining/SKILL.md
+  /skills/cate-cash-node-operator/SKILL.md
+  /skills/cate-cash-source-guide/SKILL.md
+)
+
+for route in "${routes[@]}"; do
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    --output "$tmp_dir/response" "${base_url}${route}"
+done
+
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  --output "$tmp_dir/home.html" "${base_url}/"
+grep -Fq "What if cate cash took Dogecoin’s spot?" "$tmp_dir/home.html"
+
+for skill in \
+  cate-cash-basics \
+  cate-cash-pool-mining \
+  cate-cash-gpu-mining \
+  cate-cash-node-operator \
+  cate-cash-source-guide; do
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    --output "$tmp_dir/${skill}.md" "${base_url}/skills/${skill}/SKILL.md"
+  cmp "$repo_dir/dist/skills/${skill}/SKILL.md" "$tmp_dir/${skill}.md"
+done
+
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  "${base_url}/skills/" | grep -q '<h1>Skills'
+
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  --output "$tmp_dir/sitemap.xml" "${base_url}/sitemap.xml"
+cmp "$repo_dir/dist/sitemap.xml" "$tmp_dir/sitemap.xml"
+
+for route in /faucet/devnet/ /faucet/testnet/; do
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    --output /dev/null "${base_url}${route}"
+  grep -Fq "<loc>${base_url}${route}</loc>" "$tmp_dir/sitemap.xml"
+done

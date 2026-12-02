@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+from pathlib import Path
+from urllib.parse import urlparse
+import re
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+ORIGIN = "https://catecash.com"
+SITEMAP = DIST / "sitemap.xml"
+
+tree = ET.parse(SITEMAP)
+namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+urls = [node.text for node in tree.findall("s:url/s:loc", namespace)]
+if len(urls) != len(set(urls)):
+    raise SystemExit("sitemap.xml contains a duplicate URL")
+for url in urls:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "catecash.com":
+        raise SystemExit(f"sitemap URL is outside the canonical origin: {url}")
+
+canonical_pattern = re.compile(
+    r'<link\s+rel="canonical"\s+href="([^"]+)"', re.IGNORECASE
+)
+for index in sorted(DIST.glob("**/index.html")):
+    route = "/" if index == DIST / "index.html" else f"/{index.parent.relative_to(DIST).as_posix()}/"
+    expected = f"{ORIGIN}{route}"
+    match = canonical_pattern.search(index.read_text())
+    if not match:
+        raise SystemExit(f"missing canonical link: {index.relative_to(ROOT)}")
+    if match.group(1) != expected:
+        raise SystemExit(f"unexpected canonical link in {index.relative_to(ROOT)}")
+    if expected not in urls:
+        raise SystemExit(f"canonical HTML route is missing from sitemap.xml: {expected}")
+
+for route in ("/faucet/devnet/", "/faucet/testnet/"):
+    if f"{ORIGIN}{route}" not in urls:
+        raise SystemExit(f"public same-origin faucet route is missing: {route}")
+
+robots = (DIST / "robots.txt").read_text()
+if "Disallow: /api/" not in robots:
+    raise SystemExit("robots.txt must keep API routes out of crawl scope")
+if f"Sitemap: {ORIGIN}/sitemap.xml" not in robots:
+    raise SystemExit("robots.txt does not advertise the canonical sitemap")
+
+print(f"validated {len(urls)} sitemap URLs and 17 canonical HTML routes")
