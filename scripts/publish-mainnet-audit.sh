@@ -18,7 +18,7 @@ published_main="$(git ls-remote "$audit_url" refs/heads/main | awk '{print $1}')
 }
 
 tmp="$(mktemp -d)"
-trap 'rm -r "$tmp"' EXIT
+trap 'chmod -R u+w "$tmp" 2>/dev/null || true; rm -r "$tmp"' EXIT
 git -C "$tmp" init -q
 git -C "$tmp" remote add origin "$audit_url"
 git -C "$tmp" fetch -q --depth=1 origin "$audit_commit"
@@ -105,7 +105,8 @@ PY
 python3 "$repo/scripts/check-discovery.py"
 git -C "$repo" add dist/mainnet-audit dist/mainnet-audit-release.json dist/sitemap.xml
 git -C "$repo" diff --cached --check
-git -C "$repo" commit -m "Publish ${audit_status^^} mainnet audit at height $height"
+audit_status_upper="$(printf '%s' "$audit_status" | tr '[:lower:]' '[:upper:]')"
+git -C "$repo" commit -m "Publish $audit_status_upper mainnet audit at height $height"
 git -C "$repo" push origin HEAD:main
 printf 'published audit %s from %s at website commit %s\n' \
   "$report_id" "$audit_commit" "$(git -C "$repo" rev-parse HEAD)"
