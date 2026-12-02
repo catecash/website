@@ -23,7 +23,7 @@ async function init() {
     const names = { devnet: 'devnet', testnet: 'testnet', mainnet: 'mainnet' };
     const networkName = names[config.network];
     if (!networkName) throw new Error('Unknown network');
-    document.title = `Cate Cash ${config.networkLabel} Faucet`;
+    document.title = `cate cash ${config.networkLabel} Faucet`;
     document.querySelectorAll('.network-name').forEach(node => { node.textContent = networkName; });
     document.getElementById('explorer-link').href = config.network === 'mainnet' ? 'https://scan.catecash.com' : `https://scan-${config.network}.catecash.com`;
     document.getElementById('claim-amount').textContent = `${config.amount} CATE`;

@@ -1,0 +1,33 @@
+# Lowercase cate cash website copy
+
+The merged website spells the brand cate cash in page copy, accessibility labels, metadata, guides, and generated wallet labels. The devnet and testnet faucet pages on catecash.com use the same spelling. Some section labels still use uppercase for surrounding words, with the brand exempted from the CSS transform. The release changes copy and the cache keys of the affected scripts.
+
+The local and isolated Caddy previews passed a 16-route browser check, including desktop and mobile layouts and paper-wallet PDF download. The isolated faucet images passed with claims disabled. Public responses matched the tested files and all four existing wallet ZIPs. Privacy Policy verification accounted for Cloudflare email obfuscation. The faucet configuration responses matched before and after the release.
+
+~~~text
+aa054b677a1b1a7c10a4fb5e88bc7e030743ceb580cbc23b138c5b3872beb458  agents/index.html
+06795cef20777921dff64f638103196a6b70c0a6cf17cfd94430ec409e548297  catedenity/index.html
+0ed6d03301ef68b91fa7d77973844ab408ed354c576cdcfbb718007fbda6af4d  index.html
+c6dc70eb65c4f04b2d70e3524fc0f7625df0ed5425b74a7be8076b7a3b4b00eb  llms.txt
+66aebf66dc0aabd6bc29f2b239c4381d295f97dafe9e41c5b8b919fb8f519bdb  marketing/downloads/README.txt
+5a0c1592a63f0c9f76f416f4eec8b4c32363a1c064b945cb630bdc4763bfd21c  marketing/index.html
+0e58394cad5756693d899a5d1f4dbda477736bd938b27521ed10bfcdd16c364c  merch/index.html
+c86ca0ae30986e41d9fc7890aef5d76ee0ca1602e5d3f2eaa6d3c668a84fec1e  merch/merch.js
+d6188b2d6d3737d926fa2137097daee5169dc3b4d8eba1ae8b514641c340a856  mine/catecash-mining-prompts.txt
+5d43866a6fa4689e74d73e7fe62838b62d50269f568967f4eb3547a534dbae02  mine/index.html
+40ff84eeab5dd9eaafb46ead7facdf8ff6d592967242b8cc6b45198ce56a41b6  paper-wallet/banknote-pdf.mjs
+7a4049b72bef4aab0fa1b0c785d0fac87f76feb1b040c6eae40794bb3e02b6a7  paper-wallet/index.html
+738e092c0f60285b9c5baa08d8955603c0242237ee9b4684d3ee754267b80eda  paper-wallet/wallet.js
+36ca2ba9efcd96c31982e8a52f089d58691f4aa4d2427612a5f618540643af35  pool/index.html
+77c7793a205e2cd3461b3250e6eac286c79dd1705a8a21147c3ec3f1fc058bd3  privacy/index.html
+1ecb6c48a0bf5c36c8d9232815cb0775670322b29fe4dea69f5f1b400bde7a6c  repositories/index.html
+798351dd40fc678c6aceaf984e0f7a9e468558f0df77d4eae56a293be7b55765  repositories/index.json
+e94db58890564d377617817c23c13e2ec30078862b2be43ccbcffb2438a93a3f  support/index.html
+9c507ef94e4043aa6a3b6fcfef95aacf067e20e694c7006a029ba85d2ca4aaa5  swap/index.html
+8dc44f8a4684670967ed1ea2102526a1cdabf6c2f4d92d7589510b4674fdba83  terms/index.html
+4ca0aae1dc7857d22bbcba3cad23c535e5eb913be5cb2bbab94815e75d865460  validator/index.html
+47e4a1a20adf6316d63a7d2ac786a03df49c9cfc879274c91e1d79f5cd8c981b  verify/index.html
+ebea71c1bf2197c1c26db6b5dc023c4ce410e63fc906533766a4061ef8049248  wallet/index.html
+c4ea52d0f55de25f1caa79edba0f98dad454dc288c281a8368d2a68373cead42  faucet/public/app.js
+b854337d374654c9d42f1867fbf1e9ba42b6b0791b550d36c7c6068e29ccb536  faucet/public/index.html
+~~~

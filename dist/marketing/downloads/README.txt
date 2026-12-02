@@ -1,4 +1,4 @@
-CATE CASH | 30 PRINTABLE CONCEPTS
+cate cash | 30 PRINTABLE CONCEPTS
 Units: millimeters. STL and editable OpenSCAD sources.
 Suggested starting settings: PLA, 0.2 mm layers, 3 walls, 15% infill. Inspect in slicer; supports may be needed. No physical test prints performed. Magnets and ties not included. No functional QR code or private keys included.
 

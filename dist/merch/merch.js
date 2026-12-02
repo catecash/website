@@ -11,11 +11,11 @@ document.querySelectorAll('.thumbnails button').forEach(thumb => thumb.addEventL
   const view = thumb.dataset.image;
   const image = document.querySelector('#shirt-image');
   image.src = `/assets/catecash-shirt-${view}.jpg`;
-  image.alt = `${view === 'front' ? 'Front' : 'Back'} view of the white Cate Cash limited edition shirt`;
+  image.alt = `${view === 'front' ? 'Front' : 'Back'} view of the white cate cash limited edition shirt`;
   document.querySelectorAll('.thumbnails button').forEach(item => item.setAttribute('aria-pressed', String(item === thumb)));
 }));
 const result = new URLSearchParams(location.search).get('status');
-if (result === 'success') status.textContent = 'Thanks for supporting Cate Cash! If your payment completed, Stripe will confirm it and we’ll start preparing your order.';
+if (result === 'success') status.textContent = 'Thanks for supporting cate cash! If your payment completed, Stripe will confirm it and we’ll start preparing your order.';
 if (result === 'cancelled') status.textContent = 'Checkout was cancelled. You can try again whenever you’re ready.';
 form.addEventListener('submit', async event => {
   event.preventDefault();

@@ -1,6 +1,6 @@
 import { qrcode } from './qrcode.mjs';
 import { networks, newSecret, addressAndWif } from './address.mjs';
-import { downloadBanknotePdf } from './banknote-pdf.mjs?v=cate-cash';
+import { downloadBanknotePdf } from './banknote-pdf.mjs?v=cate-cash-lowercase';
 
 const $ = selector => document.querySelector(selector);
 const generateButton = $('#generate');
@@ -60,7 +60,7 @@ let foldingLayout = printLayout.value;
 
 function updateNetwork() {
   const network = networks[networkSelect.value] || networks.devnet;
-  specimenLabel.textContent = networkSelect.value === 'mainnet' ? 'CATE CASH' : 'SPECIMEN · CATE CASH';
+  specimenLabel.textContent = networkSelect.value === 'mainnet' ? 'cate cash' : 'SPECIMEN · cate cash';
   networkLabel.textContent = network.name;
   networkNotice.textContent = network.notice;
   privateLabel.textContent = `${network.name} PRIVATE KEY · COMPRESSED WIF`;
@@ -71,10 +71,10 @@ function updateDenomination() {
   const amount = denominations.has(denominationSelect.value) ? denominationSelect.value : '1';
   const artwork = amount === '100' ? 'catecash-100-wordmark.webp' : `catecash-${amount}.webp`;
   flapBillImage.src = `/assets/${artwork}`;
-  flapBillImage.alt = `Cate Cash ${amount} concept banknote artwork`;
+  flapBillImage.alt = `cate cash ${amount} concept banknote artwork`;
   introBillImage.src = `/assets/${artwork}`;
   banknotePreviewImage.src = `/assets/${artwork}`;
-  banknotePreviewImage.alt = `Cate Cash ${amount} banknote front`;
+  banknotePreviewImage.alt = `cate cash ${amount} banknote front`;
   banknotePreview.querySelectorAll('.banknote-side-value').forEach(label => { label.textContent = amount; });
   noteDenomination.textContent = `${amount} CATE`;
   selectedDenomination.textContent = `${amount} CATE`;
@@ -235,7 +235,7 @@ function makePrintCard(address, wif, index) {
   const heading = document.createElement('header');
   heading.className = 'print-card-heading';
   const name = document.createElement('strong');
-  name.textContent = `CATE CASH · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
+  name.textContent = `cate cash · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
   const number = document.createElement('span');
   number.textContent = `WALLET ${index}`;
   heading.append(name, number);
@@ -288,7 +288,7 @@ function makeBanknoteBack(address, wif, index, count) {
   card.dataset.wallet = String(index);
   const heading = document.createElement('header');
   const title = document.createElement('span');
-  title.textContent = `CATE CASH · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
+  title.textContent = `cate cash · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
   const number = document.createElement('span');
   number.textContent = `WALLET ${index}`;
   heading.append(title, number);

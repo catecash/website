@@ -107,7 +107,7 @@ function drawBack(ctx, wallet, network, denomination, note, index) {
   ctx.fillStyle = '#173a25';
   ctx.textAlign = 'left';
   ctx.font = 'bold 9px Arial';
-  ctx.fillText(`CATE CASH · ${network} · ${denomination} CATE`, 9, 14);
+  ctx.fillText(`cate cash · ${network} · ${denomination} CATE`, 9, 14);
   ctx.textAlign = 'right';
   ctx.fillText(`WALLET ${index}`, billWidth - 9, 14);
   ctx.textAlign = 'left';

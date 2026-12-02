@@ -1,5 +1,5 @@
 {
-  "title": "Cate Cash repository directory",
+  "title": "cate cash repository directory",
   "url": "https://catecash.com/repositories/",
   "scope": "Distinct GitHub repositories checked out in the Catecash workspace, including upstream references and one independent operator app. Repository presence does not imply a public release.",
   "repositories": [
@@ -7,8 +7,8 @@
       "group": "network",
       "name": "catecash/zebra",
       "url": "https://github.com/catecash/zebra",
-      "kind": "CATE CASH NODE",
-      "description": "The Cate Cash fork of Zebra. It defines Cate Cash networks and runs the validating node that checks blocks and transactions. Its docs are the starting point for network rules and node operation."
+      "kind": "cate cash NODE",
+      "description": "The cate cash fork of Zebra. It defines cate cash networks and runs the validating node that checks blocks and transactions. Its docs are the starting point for network rules and node operation."
     },
     {
       "group": "network",
@@ -22,7 +22,7 @@
       "name": "catecash/catescan",
       "url": "https://github.com/catecash/catescan",
       "kind": "BLOCK EXPLORER",
-      "description": "The web explorer for blocks, transactions, and public chain activity. Separate deployments serve Cate Cash mainnet, testnet, and devnet."
+      "description": "The web explorer for blocks, transactions, and public chain activity. Separate deployments serve cate cash mainnet, testnet, and devnet."
     },
     {
       "group": "network",
@@ -36,21 +36,21 @@
       "name": "catecash/zingolib",
       "url": "https://github.com/catecash/zingolib",
       "kind": "SHARED WALLET LIBRARY",
-      "description": "Rust wallet library and command-line tools. It supplies the light-wallet logic used by other apps and contains Cate Cash integration work."
+      "description": "Rust wallet library and command-line tools. It supplies the light-wallet logic used by other apps and contains cate cash integration work."
     },
     {
       "group": "wallets",
       "name": "catecash/zingo-mobile",
       "url": "https://github.com/catecash/zingo-mobile",
       "kind": "MOBILE WALLET",
-      "description": "Android and iOS wallet app built with React Native and Zingolib. Check the app's current Cate Cash network support before using it."
+      "description": "Android and iOS wallet app built with React Native and Zingolib. Check the app's current cate cash network support before using it."
     },
     {
       "group": "wallets",
       "name": "catecash/zingo-pc",
       "url": "https://github.com/catecash/zingo-pc",
       "kind": "DESKTOP WALLET",
-      "description": "Windows, macOS, and Linux desktop wallet built with Electron and Zingolib. Check its current Cate Cash support and releases."
+      "description": "Windows, macOS, and Linux desktop wallet built with Electron and Zingolib. Check its current cate cash support and releases."
     },
     {
       "group": "wallets",
@@ -64,35 +64,35 @@
       "name": "catecash/catecash-brave-wallet",
       "url": "https://github.com/catecash/catecash-brave-wallet",
       "kind": "BROWSER WALLET · ALPHA",
-      "description": "Brave extension for Cate Cash accounts. It has its own encrypted local wallet storage and network selection."
+      "description": "Brave extension for cate cash accounts. It has its own encrypted local wallet storage and network selection."
     },
     {
       "group": "wallets",
       "name": "catecash/catecash-firefox-wallet",
       "url": "https://github.com/catecash/catecash-firefox-wallet",
       "kind": "BROWSER WALLET · ALPHA",
-      "description": "Firefox extension for Cate Cash accounts, including transparent and shielded wallet work."
+      "description": "Firefox extension for cate cash accounts, including transparent and shielded wallet work."
     },
     {
       "group": "wallets",
       "name": "catecash/catecash-safari-wallet",
       "url": "https://github.com/catecash/catecash-safari-wallet",
       "kind": "BROWSER WALLET · ALPHA",
-      "description": "Safari extension and macOS wrapper for Cate Cash accounts. Distribution requires Apple's signing and review process."
+      "description": "Safari extension and macOS wrapper for cate cash accounts. Distribution requires Apple's signing and review process."
     },
     {
       "group": "mining",
       "name": "catecash/catecash-gpu-miner",
       "url": "https://github.com/catecash/catecash-gpu-miner",
       "kind": "MAC MINER",
-      "description": "Apple Silicon macOS app that uses the GPU to find Equihash solutions and submits candidate blocks to a Cate Cash node."
+      "description": "Apple Silicon macOS app that uses the GPU to find Equihash solutions and submits candidate blocks to a cate cash node."
     },
     {
       "group": "mining",
       "name": "catecash/catecash-pc-gpu-miner",
       "url": "https://github.com/catecash/catecash-pc-gpu-miner",
       "kind": "WINDOWS MINER",
-      "description": "Windows app for NVIDIA and AMD GPUs. It gets block templates from a Cate Cash node and submits solved blocks."
+      "description": "Windows app for NVIDIA and AMD GPUs. It gets block templates from a cate cash node and submits solved blocks."
     },
     {
       "group": "applications",
@@ -106,7 +106,7 @@
       "name": "catecash/catecash-bridge",
       "url": "https://github.com/catecash/catecash-bridge",
       "kind": "SWAP PROTOTYPE",
-      "description": "Experiments for exchanging native Cate Cash and Solana Catecoin. The proposed fixed-rate swap is still under development; the repository does not provide a public mainnet bridge."
+      "description": "Experiments for exchanging native cate cash and Solana Catecoin. The proposed fixed-rate swap is still under development; the repository does not provide a public mainnet bridge."
     },
     {
       "group": "applications",
@@ -120,21 +120,21 @@
       "name": "catecash/.github",
       "url": "https://github.com/catecash/.github",
       "kind": "PROJECT PROFILE",
-      "description": "The Cate Cash GitHub organization profile, shared artwork, and project plan."
+      "description": "The cate cash GitHub organization profile, shared artwork, and project plan."
     },
     {
       "group": "applications",
       "name": "armenmerikyan/automated-paper-distribution",
       "url": "https://github.com/armenmerikyan/automated-paper-distribution",
       "kind": "INDEPENDENT OPERATOR APP",
-      "description": "A separate open-source app for printing unfunded Cate Cash paper-wallet sheets and funding saved addresses later. Generated private keys and PDFs must stay private."
+      "description": "A separate open-source app for printing unfunded cate cash paper-wallet sheets and funding saved addresses later. Generated private keys and PDFs must stay private."
     },
     {
       "group": "references",
       "name": "ZcashFoundation/zebra",
       "url": "https://github.com/ZcashFoundation/zebra",
       "kind": "UPSTREAM NODE",
-      "description": "The original Rust Zcash full node on which the Cate Cash node fork is based."
+      "description": "The original Rust Zcash full node on which the cate cash node fork is based."
     },
     {
       "group": "references",

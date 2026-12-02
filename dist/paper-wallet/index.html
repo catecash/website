@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123721">
-  <meta name="description" content="Generate a Cate Cash transparent paper wallet address and private key for devnet, testnet, or the mainnet candidate.">
+  <meta name="description" content="Generate a cate cash transparent paper wallet address and private key for devnet, testnet, or the mainnet candidate.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://catecash.com/paper-wallet/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <link rel="stylesheet" href="/paper-wallet/wallet.css?v=25">
-  <script type="module" src="/paper-wallet/wallet.js?v=cate-cash"></script>
-  <title>Fold a fortune — Cate Cash paper wallet</title>
+  <script type="module" src="/paper-wallet/wallet.js?v=cate-cash-lowercase"></script>
+  <title>Fold a fortune — cate cash paper wallet</title>
 </head>
 <body>
   <a class="skip" href="#wallet-maker">Skip to wallet maker</a>
-  <div class="status-strip">CATE CASH IS IN DEVELOPMENT <span>✦</span> CHECK THE NETWORK BEFORE SHARING AN ADDRESS</div>
+  <div class="status-strip">cate cash IS IN DEVELOPMENT <span>✦</span> CHECK THE NETWORK BEFORE SHARING AN ADDRESS</div>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="Cate Cash home"><span>&lt; Cate Cash &gt;</span></a>
+      <a class="brand" href="/" aria-label="cate cash home"><span>&lt; cate cash &gt;</span></a>
       <nav aria-label="Paper wallet navigation"><a href="/">The project</a><a href="#how-it-folds">How it folds</a><a href="#wallet-maker">Make a paper wallet</a></nav>
     </div>
   </header>
@@ -27,13 +27,13 @@
       <div class="intro-copy">
         <p class="eyebrow">THE PAPER WALLET STUDY <span> / 001</span></p>
         <h1>A little fortune.<br><em>Folded for later.</em></h1>
-        <p class="intro-deck">A printable transparent address and its private key, tucked beneath a folding seal. Choose the Cate Cash network before generating.</p>
+        <p class="intro-deck">A printable transparent address and its private key, tucked beneath a folding seal. Choose the cate cash network before generating.</p>
         <a class="primary-link" href="#wallet-maker">Make a paper wallet</a>
       </div>
       <div class="intro-art" aria-hidden="true"><img id="intro-bill-image" src="/assets/catecash-1.webp" alt=""></div>
     </section>
 
-    <section class="truth-band" aria-label="Important wallet status"><div class="shell truth-inner"><strong>NETWORK STATUS</strong><p>Cate Cash mainnet mining is live, network ports are open, and the explorer and wallet gateway are public. This paper wallet uses current candidate address parameters; its keys have not been validated end to end against funded mainnet data. Do not deposit funds into a paper wallet until its recovery and spending path is verified. Never send funds to a network other than the one shown on the note.</p></div></section>
+    <section class="truth-band" aria-label="Important wallet status"><div class="shell truth-inner"><strong>NETWORK STATUS</strong><p>cate cash mainnet mining is live, network ports are open, and the explorer and wallet gateway are public. This paper wallet uses current candidate address parameters; its keys have not been validated end to end against funded mainnet data. Do not deposit funds into a paper wallet until its recovery and spending path is verified. Never send funds to a network other than the one shown on the note.</p></div></section>
 
     <section class="how shell" id="how-it-folds" aria-labelledby="how-title">
       <div class="section-head"><p class="eyebrow">THE IDEA <span>/ 002</span></p><h2 id="how-title">A secret with<br><em>a paper door.</em></h2></div>
@@ -52,23 +52,23 @@
       <div class="sheet-scroller" aria-label="Scrollable paper wallet preview"><div class="sheet-stage">
         <div class="wallet-sheet" id="wallet-sheet">
           <div class="sheet-instructions"><div class="notes-topline"><span class="cut-label">CUT ALONG THE OUTER EDGE</span><span class="notes-scissors" aria-hidden="true">✂</span></div><div class="notes-paper"><span class="notes-title">NOTES</span><div id="notes-text" class="notes-text"><img class="notes-rule-background" src="/assets/paper-wallet-notes-ruling.svg?v=3" alt="" aria-hidden="true"><span id="notes-value"></span></div></div><small>PRINT AT 100% SCALE · LANDSCAPE</small></div>
-          <div class="fold-flap"><span class="flap-caption">OUTER SEAL · FOLD DOWN SECOND</span><div class="flap-pattern"><img id="flap-bill-image" class="flap-bill-image" src="/assets/catecash-1.webp" width="1774" height="887" alt="Cate Cash 1 concept banknote artwork"></div><span class="fold-guide">FOLD SEAL DOWN ↓</span></div>
+          <div class="fold-flap"><span class="flap-caption">OUTER SEAL · FOLD DOWN SECOND</span><div class="flap-pattern"><img id="flap-bill-image" class="flap-bill-image" src="/assets/catecash-1.webp" width="1774" height="887" alt="cate cash 1 concept banknote artwork"></div><span class="fold-guide">FOLD SEAL DOWN ↓</span></div>
           <div class="note-face">
             <div class="ornament ornament-one" aria-hidden="true">❧</div><div class="ornament ornament-two" aria-hidden="true">❧</div>
-            <div class="note-top"><span id="specimen-label">SPECIMEN · CATE CASH</span><span><span id="note-network">DEVNET</span> · <span id="note-denomination">1 CATE</span></span></div>
+            <div class="note-top"><span id="specimen-label">SPECIMEN · cate cash</span><span><span id="note-network">DEVNET</span> · <span id="note-denomination">1 CATE</span></span></div>
             <div class="private-panel"><p id="private-label" class="panel-label">DEVNET PRIVATE KEY · COMPRESSED WIF</p><div id="secret-content" class="secret-content"><div id="private-qr" class="qr-box" aria-label="Private key WIF QR code"></div><div class="data-copy"><span>FOLD THIS SIDE INWARD</span><code id="private-value"></code></div></div><div id="secret-cover" class="secret-cover"><span>✦</span><strong>THE SECRET SIDE</strong><small>Generate, then reveal briefly or print before folding.</small></div><span class="note-bottom">FOLD THIS HALF RIGHT AT THE CENTER →</span></div>
-            <div class="public-panel"><div class="note-brand"><img src="/assets/catecash-cat-icon.webp" width="78" height="78" alt=""><div><span>doge &lt; Cate Cash &gt; coin</span><strong>CATE CASH</strong><span id="selected-denomination" class="selected-denomination">1 CATE</span></div></div><p id="public-label" class="panel-label">DEVNET TRANSPARENT P2PKH ADDRESS</p><div class="public-data"><div id="public-qr" class="qr-box" aria-label="Public address QR code"><span class="qr-placeholder">QR</span></div><div class="data-copy"><span>VISIBLE BEFORE FOLDING</span><code id="public-value">Generate an address</code></div></div><span class="note-bottom">VERIFY NETWORK BEFORE DEPOSIT</span></div>
+            <div class="public-panel"><div class="note-brand"><img src="/assets/catecash-cat-icon.webp" width="78" height="78" alt=""><div><span>doge &lt; cate cash &gt; coin</span><strong>cate cash</strong><span id="selected-denomination" class="selected-denomination">1 CATE</span></div></div><p id="public-label" class="panel-label">DEVNET TRANSPARENT P2PKH ADDRESS</p><div class="public-data"><div id="public-qr" class="qr-box" aria-label="Public address QR code"><span class="qr-placeholder">QR</span></div><div class="data-copy"><span>VISIBLE BEFORE FOLDING</span><code id="public-value">Generate an address</code></div></div><span class="note-bottom">VERIFY NETWORK BEFORE DEPOSIT</span></div>
             <div class="note-footer"><span>SINGLE TRANSPARENT KEY · KEEP PRIVATE SIDE SECRET</span><span>✦ &nbsp; CATECASH.COM &nbsp; ✦</span></div>
           </div>
         </div>
       </div></div>
-      <div id="banknote-preview" class="banknote-preview" hidden><div class="banknote-preview-front"><div class="banknote-side"><span class="banknote-side-value">1</span><span class="banknote-side-emblem">✦</span><span class="banknote-side-value">1</span></div><img id="banknote-preview-image" src="/assets/catecash-1.webp" width="1774" height="887" alt="Cate Cash 1 banknote front"><div class="banknote-side"><span class="banknote-side-value">1</span><span class="banknote-side-emblem">✦</span><span class="banknote-side-value">1</span></div></div><div><strong>BACK SIDE</strong><p>Your note, public address, private key, and both QR codes print on the second page. Four matching backs align with the four fronts. Each cut bill is 6.14 × 2.61 inches; the bills rotate on the US Letter sheet.</p></div></div>
+      <div id="banknote-preview" class="banknote-preview" hidden><div class="banknote-preview-front"><div class="banknote-side"><span class="banknote-side-value">1</span><span class="banknote-side-emblem">✦</span><span class="banknote-side-value">1</span></div><img id="banknote-preview-image" src="/assets/catecash-1.webp" width="1774" height="887" alt="cate cash 1 banknote front"><div class="banknote-side"><span class="banknote-side-value">1</span><span class="banknote-side-emblem">✦</span><span class="banknote-side-value">1</span></div></div><div><strong>BACK SIDE</strong><p>Your note, public address, private key, and both QR codes print on the second page. Four matching backs align with the four fronts. Each cut bill is 6.14 × 2.61 inches; the bills rotate on the US Letter sheet.</p></div></div>
       <div id="print-grid" class="print-grid" aria-hidden="true"></div>
       <div id="duplex-pages" class="duplex-pages" aria-hidden="true"></div>
-      <div id="fold-help" class="shell below-note"><p>Fold the private half right along the center line, then fold the banknote artwork seal down over it. The folds hide the printed private key from casual view. A fold is a physical cover, not encryption. Never photograph, upload, or share the WIF key. Verify recovery in a compatible wallet before funding.</p><a href="/">Back to Cate Cash</a></div>
-      <div id="banknote-help" class="shell below-note" hidden><p>Download and print the two-page PDF double-sided on US Letter paper in landscape at 100% scale. Each cut bill is 6.14 × 2.61 inches. Match the printer flip setting to Back alignment, then cut along the wallet edges. The note and both keys are on the back; keep the private side concealed and verify recovery before funding.</p><a href="/">Back to Cate Cash</a></div>
+      <div id="fold-help" class="shell below-note"><p>Fold the private half right along the center line, then fold the banknote artwork seal down over it. The folds hide the printed private key from casual view. A fold is a physical cover, not encryption. Never photograph, upload, or share the WIF key. Verify recovery in a compatible wallet before funding.</p><a href="/">Back to cate cash</a></div>
+      <div id="banknote-help" class="shell below-note" hidden><p>Download and print the two-page PDF double-sided on US Letter paper in landscape at 100% scale. Each cut bill is 6.14 × 2.61 inches. Match the printer flip setting to Back alignment, then cut along the wallet edges. The note and both keys are on the back; keep the private side concealed and verify recovery before funding.</p><a href="/">Back to cate cash</a></div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>CATE CASH · PAPER STUDY</span><span>NETWORK FORMATS SUBJECT TO CHANGE</span><a href="https://github.com/catecash" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="shell footer-legal"><p>© 2026 <a href="https://athena.live/" target="_blank" rel="noopener noreferrer">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>cate cash · PAPER STUDY</span><span>NETWORK FORMATS SUBJECT TO CHANGE</span><a href="https://github.com/catecash" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="shell footer-legal"><p>© 2026 <a href="https://athena.live/" target="_blank" rel="noopener noreferrer">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer>
 </body>
 </html>

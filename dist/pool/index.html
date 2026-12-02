@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download the Cate Cash Mac miner, connect to the mainnet pool, understand payouts, and run your own devnet pool.">
+  <meta name="description" content="How to download the cate cash Mac miner, connect to the mainnet pool, understand payouts, and run your own devnet pool.">
   <link rel="canonical" href="https://catecash.com/pool/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
-  <title>Pool mining FAQ and operator guide | Cate Cash</title>
+  <title>Pool mining FAQ and operator guide | cate cash</title>
   <style>
     :root{font-family:Arial,Helvetica,sans-serif;color:#1b3527;background:#faf8ed}
     *{box-sizing:border-box}body{margin:0}a{color:#215a38}a:focus-visible{outline:3px solid #b79758;outline-offset:3px}
@@ -25,15 +25,15 @@
   </style>
 </head>
 <body>
-  <header><div class="shell"><a href="/">&lt; Cate Cash &gt;</a></div></header>
+  <header><div class="shell"><a href="/">&lt; cate cash &gt;</a></div></header>
   <main class="shell" id="main">
     <p class="eyebrow">Mining · mainnet pool</p>
-    <h1>Cate Cash pool mining</h1>
-    <p class="lead">Join the Cate Cash mainnet pool from an Apple Silicon Mac, or rehearse your own pool on devnet.</p>
+    <h1>cate cash pool mining</h1>
+    <p class="lead">Join the cate cash mainnet pool from an Apple Silicon Mac, or rehearse your own pool on devnet.</p>
     <p><a href="#connect">Connection settings</a> · <a href="#own-pool">Run your own pool</a> · <a href="/mine/catecash-mining-prompts.txt" download>Download Codex prompts</a></p>
 
     <section id="availability">
-      <h2>Is the Cate Cash pool accepting work?</h2>
+      <h2>Is the cate cash pool accepting work?</h2>
       <p>Check the <a href="https://pool.catecash.com/v1/status">live pool status</a>. The public mainnet pool accepts work when <code>ready</code> and <code>payouts_enabled</code> both read <code>true</code>. Connect using <code>https://pool.catecash.com</code> without <code>/v1/status</code>.</p>
     </section>
     <section id="download">
@@ -48,12 +48,12 @@ open "dist/Catecash Miner.app"</code></pre>
       <p>If you downloaded the ZIP, unzip it and open a terminal in the extracted folder. Run the last four lines above from there. <code>make devices</code> should list your Apple GPU. See the <a href="/mine/#windows">Windows guide</a> for that platform’s documented workflow. This pool guide was verified on Apple Silicon.</p>
     </section>
     <section id="connect">
-      <h2>How do I connect the Cate Cash Miner app?</h2>
+      <h2>How do I connect the cate cash Miner app?</h2>
       <div class="table-scroll"><table><thead><tr><th>App field</th><th>Value</th></tr></thead><tbody>
         <tr><td>Mode</td><td>Pool</td></tr>
         <tr><td>Network</td><td>Mainnet (<code>catecash-mainnet</code>)</td></tr>
         <tr><td>Pool URL</td><td><code>https://pool.catecash.com</code></td></tr>
-        <tr><td>Your payout address</td><td>A public Cate Cash mainnet transparent P2PKH address you control and have backed up.</td></tr>
+        <tr><td>Your payout address</td><td>A public cate cash mainnet transparent P2PKH address you control and have backed up.</td></tr>
         <tr><td>Worker name</td><td>A name such as <code>mac</code>. Use 1–32 letters, numbers, underscores, or hyphens.</td></tr>
         <tr><td>Reward plan</td><td>Proportional or PPLNS.</td></tr>
       </tbody></table></div>
@@ -90,7 +90,7 @@ open "dist/Catecash Miner.app"</code></pre>
     </section>
     <section id="own-pool">
       <h2>How do I run my own pool on devnet?</h2>
-      <p>Use the <a href="/mine/#mac">devnet node setup</a> to run a synced, cookie-authenticated Cate Cash Zebra node. Set the node’s <code>mining.miner_address</code> to your public devnet operator address. The coordinator checks that its operator address matches the node’s coinbase payout. From the miner checkout, verify the node and start the loopback development coordinator:</p>
+      <p>Use the <a href="/mine/#mac">devnet node setup</a> to run a synced, cookie-authenticated cate cash Zebra node. Set the node’s <code>mining.miner_address</code> to your public devnet operator address. The coordinator checks that its operator address matches the node’s coinbase payout. From the miner checkout, verify the node and start the loopback development coordinator:</p>
       <pre><code>python3 preflight.py --rpc-url http://127.0.0.1:34342 \
   --cookie-file local-node/rpc/.cookie --network catecash-devnet
 cargo build --locked --release --manifest-path pool-verifier/Cargo.toml
@@ -118,6 +118,6 @@ python3 pool_server.py --development --network catecash-devnet \
       <p>Start with the <a href="/mine/#prompts">Codex prompts</a>, including the operator rehearsal prompt, or <a href="/mine/catecash-mining-prompts.txt" download>download the plain-text guide</a>.</p>
     </section>
   </main>
-  <footer><div class="shell"><a href="/">Cate Cash home</a></div></footer>
+  <footer><div class="shell"><a href="/">cate cash home</a></div></footer>
 </body>
 </html>
