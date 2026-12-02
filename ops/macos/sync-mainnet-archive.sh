@@ -39,7 +39,7 @@ if ! ssh "${ssh_opts[@]}" "$ARCHIVE_DEPLOY_TARGET" "has $artifact_id"; then
     tar -x -C "$work_dir"
   python3 "$WEBSITE_CHECKOUT/scripts/stamp-archive-analytics.py" "$work_dir" --write
   python3 "$WEBSITE_CHECKOUT/scripts/stamp-archive-analytics.py" "$work_dir"
-  tar -C "$work_dir" -czf - index.html README.html manifest.json ranges blocks .nojekyll |
+  COPYFILE_DISABLE=1 tar -C "$work_dir" -czf - index.html README.html manifest.json ranges blocks .nojekyll |
     ssh "${ssh_opts[@]}" "$ARCHIVE_DEPLOY_TARGET" "stage $artifact_id"
   cleanup_artifact
   trap cleanup EXIT
