@@ -32,6 +32,11 @@ curl --fail --silent --show-error --retry 5 --retry-all-errors \
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
   --output "$tmp_dir/home.html" "${base_url}/"
 grep -Fq "What if cate cash took Dogecoin’s spot?" "$tmp_dir/home.html"
+grep -Fq 'href="#faq">FAQ</a>' "$tmp_dir/home.html"
+grep -Fq '/main.js?v=faq-nav-20261202' "$tmp_dir/home.html"
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  --output "$tmp_dir/main.js" "${base_url}/main.js?v=faq-nav-20261202"
+grep -Fq 'function showFaqImmediately()' "$tmp_dir/main.js"
 
 for skill in \
   cate-cash-basics \

@@ -71,6 +71,30 @@ document.querySelector('.site-header .brand')?.addEventListener('click', event =
   }
 });
 
+function showFaqImmediately() {
+  const faq = document.querySelector('#faq');
+  if (!faq) return;
+  const previousBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
+  faq.scrollIntoView({ block: 'start' });
+  faq.querySelector('h2')?.focus({ preventScroll: true });
+  requestAnimationFrame(() => {
+    document.documentElement.style.scrollBehavior = previousBehavior;
+  });
+}
+
+document.querySelectorAll('a[href="#faq"]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    history.pushState(null, '', '#faq');
+    showFaqImmediately();
+  });
+});
+
+if (location.hash === '#faq') {
+  addEventListener('load', showFaqImmediately, { once: true });
+}
+
 // Decorative motion evolves a small population of wave-field genomes. Mutation
 // and crossover keep the path varied; velocity smoothing keeps each frame fluid.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
