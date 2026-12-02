@@ -10,7 +10,7 @@
 
 `dist/wallet/` lists separate alpha packages and installation steps for Chrome, Brave, Firefox, and Safari. The Safari ZIP is a temporary macOS developer preview, not a signed app release. Each `dist/downloads/catecash-wallet-<browser>-0.1.0.zip` packages the corresponding tracked `../source/catecash-<browser>-wallet/dist/` with `manifest.json` at its root. Rebuild and test each extension, replace its ZIP, update its version and SHA-256 on the wallet page, and verify the extracted package before deployment. Mainnet sending is disabled on all four packages.
 
-The separate `faucet/` application is prepared for `faucet.catecash.com`. Its own README documents Turnstile, claim limits, a dedicated mainnet payout signer, and hosting. It starts closed until the signer is deployed, funded, and paired with private Turnstile credentials.
+The separate `faucet/` application is live on all three networks: [devnet](https://catecash.com/faucet/devnet/), [testnet](https://catecash.com/faucet/testnet/), and [mainnet](https://faucet.catecash.com/). Its own README documents Turnstile, claim limits, dedicated payout signers, private routing, and hosting.
 
 ## Merch store
 

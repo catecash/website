@@ -6,7 +6,10 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     pids_limit: 128
+    network_mode: host
     environment:
+      HOST: 127.0.0.1
+      PORT: ${FAUCET_HOST_PORT:-8082}
       CATE_NETWORK: ${CATE_NETWORK:-mainnet}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://faucet.catecash.com}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
@@ -22,8 +25,6 @@ services:
     secrets:
       - turnstile_secret_key
       - payout_token
-    ports:
-      - "127.0.0.1:${FAUCET_HOST_PORT:-8082}:3080"
     volumes:
       - faucet-data:/app/data
 volumes:

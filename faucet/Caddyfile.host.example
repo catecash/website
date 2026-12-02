@@ -1,23 +1,39 @@
 # Add this block to the host Caddyfile after DNS points to the server.
-# Keep the Docker port bound to 127.0.0.1 and do not proxy it directly.
+# The faucet process uses host networking but binds only to loopback.
+# Update these ranges from https://www.cloudflare.com/ips/ when Cloudflare changes them.
+(cloudflare_ranges) {
+	@cloudflare remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+}
+
 faucet.catecash.com {
-    encode zstd gzip
-    reverse_proxy 127.0.0.1:8082 {
-        header_up X-Faucet-Client-IP {remote_host}
-    }
+	encode zstd gzip
+	import cloudflare_ranges
+	reverse_proxy @cloudflare 127.0.0.1:8082 {
+		header_up X-Faucet-Client-IP {http.request.header.CF-Connecting-IP}
+	}
+	reverse_proxy 127.0.0.1:8082 {
+		header_up X-Faucet-Client-IP {remote_host}
+	}
 }
 
 # Add these routes before the existing catch-all reverse_proxy in the
 # catecash.com Caddy site block. handle_path strips the public prefix.
+# import cloudflare_ranges
 # route {
 #     redir /faucet/devnet /faucet/devnet/ 308
 #     redir /faucet/testnet /faucet/testnet/ 308
 #     handle_path /faucet/devnet/* {
+#         reverse_proxy @cloudflare 127.0.0.1:8083 {
+#             header_up X-Faucet-Client-IP {http.request.header.CF-Connecting-IP}
+#         }
 #         reverse_proxy 127.0.0.1:8083 {
 #             header_up X-Faucet-Client-IP {remote_host}
 #         }
 #     }
 #     handle_path /faucet/testnet/* {
+#         reverse_proxy @cloudflare 127.0.0.1:8084 {
+#             header_up X-Faucet-Client-IP {http.request.header.CF-Connecting-IP}
+#         }
 #         reverse_proxy 127.0.0.1:8084 {
 #             header_up X-Faucet-Client-IP {remote_host}
 #         }

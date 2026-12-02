@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+# Install as the certificate client's deploy hook. Keep the source key readable
+# only by root and the destination key readable only by Caddy.
+install -d -m 0750 -o root -g caddy /etc/caddy/catecash-testnet-tls
+install -m 0640 -o root -g caddy /etc/catecash/tls/fullchain.pem /etc/caddy/catecash-testnet-tls/fullchain.pem
+install -m 0640 -o root -g caddy /etc/catecash/tls/privkey.pem /etc/caddy/catecash-testnet-tls/privkey.pem
+systemctl reload catecash-testnet-edge.service
