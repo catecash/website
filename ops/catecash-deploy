@@ -66,7 +66,7 @@ validate_manifest() {
 validate_manifest "$stage/release.sha256"
 (cd "$stage" && sha256sum --check release.sha256)
 
-archive_commit="$(python3 - "$stage/dist/mainnet-archive-release.json" <<'PY'
+readarray -t archive_release_fields < <(python3 - "$stage/dist/mainnet-archive-release.json" <<'PY'
 import json, re, sys
 with open(sys.argv[1]) as source:
     release = json.load(source)
@@ -78,11 +78,27 @@ if release.get("source") != "https://github.com/catecash/catecash-mainnet-archiv
 if release.get("published_path") != "/mainnet-archive/":
     raise SystemExit("invalid archive path")
 print(commit)
+artifact = release.get("artifact_id", commit)
+if not re.fullmatch(re.escape(commit) + r"(?:-[a-z0-9-]+)?", artifact):
+    raise SystemExit("invalid archive artifact")
+print(artifact)
+print(release.get("transform_version", ""))
 PY
-)"
-archive_release="/srv/catecash-mainnet-archive/staged/$archive_commit"
+)
+archive_commit="${archive_release_fields[0]}"
+archive_artifact="${archive_release_fields[1]}"
+archive_transform="${archive_release_fields[2]}"
+archive_release="/srv/catecash-mainnet-archive/staged/$archive_artifact"
 test -f "$archive_release/.ready"
 test "$(cat "$archive_release/.source-commit")" = "$archive_commit"
+if [[ -f "$archive_release/.artifact-id" ]]; then
+  test "$(cat "$archive_release/.artifact-id")" = "$archive_artifact"
+else
+  test "$archive_artifact" = "$archive_commit"
+fi
+if [[ -n "$archive_transform" ]]; then
+  test "$(cat "$archive_release/.transform-version")" = "$archive_transform"
+fi
 test -f "$archive_release/index.html"
 test -f "$archive_release/manifest.json"
 

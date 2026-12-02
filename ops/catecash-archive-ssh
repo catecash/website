@@ -3,19 +3,19 @@ set -euo pipefail
 
 case "${SSH_ORIGINAL_COMMAND:-}" in
   has\ [0-9a-f][0-9a-f]*)
-    commit="${SSH_ORIGINAL_COMMAND#has }"
-    [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || exit 2
-    test -f "/srv/catecash-mainnet-archive/staged/$commit/.ready"
+    artifact="${SSH_ORIGINAL_COMMAND#has }"
+    [[ "$artifact" =~ ^[0-9a-f]{40}(-[a-z0-9-]+)?$ ]] || exit 2
+    test -f "/srv/catecash-mainnet-archive/staged/$artifact/.ready"
     ;;
   stage\ [0-9a-f][0-9a-f]*)
-    commit="${SSH_ORIGINAL_COMMAND#stage }"
-    [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || exit 2
-    incoming="/home/catecash-archive-stage/incoming/$commit.tar.gz"
+    artifact="${SSH_ORIGINAL_COMMAND#stage }"
+    [[ "$artifact" =~ ^[0-9a-f]{40}(-[a-z0-9-]+)?$ ]] || exit 2
+    incoming="/home/catecash-archive-stage/incoming/$artifact.tar.gz"
     umask 077
     install -d -m 0700 /home/catecash-archive-stage/incoming
     test ! -e "$incoming"
     cat > "$incoming"
-    sudo /usr/local/sbin/catecash-archive-stage "$commit" "$incoming"
+    sudo /usr/local/sbin/catecash-archive-stage "$artifact" "$incoming"
     ;;
   *)
     echo "unsupported command" >&2

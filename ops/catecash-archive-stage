@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-commit="${1:-}"
+artifact="${1:-}"
 archive="${2:-}"
 state_dir=/srv/catecash-mainnet-archive
 
-[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "invalid commit" >&2; exit 2; }
-[[ "$archive" == /home/catecash-archive-stage/incoming/$commit.tar.gz ]] || {
+[[ "$artifact" =~ ^[0-9a-f]{40}(-[a-z0-9-]+)?$ ]] || { echo "invalid artifact" >&2; exit 2; }
+commit="${artifact:0:40}"
+transform="${artifact#${commit}}"
+transform="${transform#-}"
+[[ "$archive" == /home/catecash-archive-stage/incoming/$artifact.tar.gz ]] || {
   echo "invalid incoming path" >&2
   exit 2
 }
@@ -18,7 +21,7 @@ state_dir=/srv/catecash-mainnet-archive
 
 exec 9>"$state_dir/stage.lock"
 flock -x 9
-if [[ -f "$state_dir/staged/$commit/.ready" ]]; then
+if [[ -f "$state_dir/staged/$artifact/.ready" ]]; then
   rm -f "$archive"
   exit 0
 fi
@@ -77,13 +80,31 @@ if not isinstance(manifest.get("tip_height"), int) or manifest["tip_height"] < 0
 PY
 count="$(find "$stage" -type f | wc -l)"
 [[ "$count" -ge 100 ]] || { echo "archive is unexpectedly small" >&2; exit 1; }
+if [[ -n "$transform" ]]; then
+  python3 - "$stage" <<'PY'
+from pathlib import Path
+import sys
+marker = "<!-- catecash-archive-analytics:gtm-nkvpl9h7-v1 -->"
+url = "https://www.googletagmanager.com/gtm.js?id=GTM-NKVPL9H7"
+pages = list(Path(sys.argv[1]).glob("**/*.html"))
+if len(pages) < 100:
+    raise SystemExit("archive contains too few HTML pages")
+for page in pages:
+    text = page.read_text()
+    if text.count(marker) != 1 or text.count(url) != 1:
+        raise SystemExit(f"invalid analytics instrumentation: {page}")
+print(f"validated analytics instrumentation on {len(pages)} HTML pages")
+PY
+  printf '%s\n' "$transform" > "$stage/.transform-version"
+fi
 printf '%s\n' "$commit" > "$stage/.source-commit"
+printf '%s\n' "$artifact" > "$stage/.artifact-id"
 touch "$stage/.ready"
 chown -R root:caddy "$stage"
 find "$stage" -type d -exec chmod 0755 {} +
 find "$stage" -type f -exec chmod 0644 {} +
 install -d -o root -g caddy -m 0755 "$state_dir/staged"
-mv "$stage" "$state_dir/staged/$commit"
+mv "$stage" "$state_dir/staged/$artifact"
 trap - EXIT
 rm -f "$archive"
-printf 'staged %s\n' "$commit"
+printf 'staged %s\n' "$artifact"
