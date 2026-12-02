@@ -1,0 +1,34 @@
+Cate Cash mining prompts
+
+Pool FAQ: https://catecash.com/pool/
+
+Mining guide: https://catecash.com/mine/
+
+Replace placeholders with your own settings. Use public payout addresses in miner configuration. Keep keys and RPC cookie contents private.
+
+Prompt · join the mainnet pool on a Mac
+Help me pool mine Cate Cash mainnet on this Apple Silicon Mac. Read https://catecash.com/pool/ and the official catecash/catecash-gpu-miner getting-started guide. Check macOS, Xcode Command Line Tools, Python, Rust, and Apple GPU access. Download or clone the official source, build the miner and app, then use Pool mode, Mainnet, https://pool.catecash.com, my PUBLIC mainnet transparent P2PKH address, a worker name, and my chosen reward plan. Run Test Pool first, stop any duplicate GPU worker before launch, and confirm whether a share was accepted. Keep private keys, recovery phrases, and RPC cookies out of the pool setup.
+
+Prompt · verify accepted shares and rewards
+Check my running Cate Cash pool worker using its Activity log. Report the pool network, worker name, plan, and latest accepted or rejected share. Explain separately whether there is an attributed mainnet block, a pool ledger credit, or a confirmed payout transaction. Do not infer a reward from an accepted share. Keep mining running unless I ask you to stop.
+
+Prompt · run your own pool on devnet
+Help me run my own Cate Cash pool, starting on devnet. Read https://catecash.com/pool/#own-pool and the official catecash/zebra and catecash/catecash-gpu-miner setup guides. Verify my synced node, operator payout, and verifier. Keep the coordinator and node RPC on loopback, use a private RPC cookie path and separate state directories, and run one bounded unpaid GPU share test. Report whether the share passed verification, then stop or keep the lab running as I direct. Before any public deployment, identify a production-capable coordinator and payout signer, show the proposed configuration and checks, and wait for approval to expose an endpoint or enable real payouts.
+
+Prompt 1 · inspect and prepare
+I'm on [Apple Silicon macOS / Windows 10 or 11]. Help me mine Cate Cash on catecash-devnet. Clone the official catecash/zebra and matching GPU miner repositories into a new workspace. Read their README, CODEX.md, getting-started guide, and any AGENTS.md first. Check branches, hardware, build tools, and network status. Show the exact next commands and verify each result before proceeding. Do not use example payout addresses for a real run.
+
+Prompt 2 · create a local devnet payout key
+In my catecash-zebra checkout, follow docs/catecash/devnet-mining.md to generate a new devnet transparent P2PKH payout address. Save the key only in a private file outside every repository, restrict its permissions, and tell me how to back it up. Show only the public address. Never print or copy the private key into chat, logs, Git, an image, or a server.
+
+Prompt 3 · Mac node and solo miner
+Use catecash-gpu-miner/GETTING_STARTED.md and its local devnet node README section. Build the Mac miner and confirm my Apple GPU is listed. Build or source a compatible Linux ARM64 Cate Cash zebrad binary from the inspected catecash/zebra revision, verify its hash and network identity, and place it only in the ignored local-node image path. Create an ignored node config with my PUBLIC devnet P2PKH payout address. Start the Docker node with loopback-only cookie-authenticated RPC, wait for sync, run preflight, then attempt one bounded solo block. Report the node tip, RPC check, GPU result, and any accepted block hash. Stop on network mismatch or missing prerequisites.
+
+Prompt 3 · Windows miner
+I'm on Windows [version] with an [NVIDIA/AMD model] GPU. Follow catecash-pc-gpu-miner/README.md to install the MSYS2 UCRT64 dependencies, build the OpenCL solver, and package CatecashMiner.exe. Check device and build results. Help me run or connect to my own synced catecash-devnet Zebra node. Set mining.miner_address to my PUBLIC P2PKH payout address; use the RPC cookie FILE PATH, never its contents. Walk me through network selection, Test RPC, GPU selection, Start Mining, and how to identify an accepted block or proposal error. Report what you actually verified.
+
+Prompt 4 · provision a private devnet node
+I want my own Cate Cash devnet node on [provider] in [region], with a budget of [amount/month]. The provider credential is in [LOCAL PRIVATE FILE PATH], named [VARIABLE NAME]; do not display it. Read the current provider API docs and catecash/zebra deployment docs. Show the proposed instance size, estimated cost, firewall ports, persistent storage, backup plan, and exact resources to create. Then provision the chosen scope, deploy Cate Cash Zebra as a container, set mining.miner_address to my PUBLIC devnet P2PKH address, and keep cookie-authenticated RPC private. Use read-only mounted secret files outside the Docker build context. Verify chain identity, sync, miner RPC access, restart persistence, and firewall rules. Report resource IDs and how to stop billing.
+
+Prompt 5 · local pool rehearsal
+Read catecash-gpu-miner/POOL_PLAN.md, README.md, pool_server.py, and the pool test instructions. On local devnet only, run the documented pool mock and verifier/accounting tests. Explain what job delivery, share validation, and accounting prove, and identify the missing payout and public launch work. Keep the coordinator on loopback, use no real wallet key or mainnet funds, and do not present mock shares as paid mining. Show how to stop and clean up the test.

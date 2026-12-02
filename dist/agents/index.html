@@ -5,48 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123721">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="description" content="Catecash agent guide: repository map, live mainnet status, public explorer, and documented local devnet mining rehearsal.">
+  <meta name="description" content="Cate Cash agent guide: repository map, live mainnet status, public explorer, and documented local devnet mining rehearsal.">
   <link rel="canonical" href="https://catecash.com/agents/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <link rel="stylesheet" href="/legal.css">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Catecash">
-  <meta property="og:title" content="Catecash agents guide and repository map">
+  <meta property="og:site_name" content="Cate Cash">
+  <meta property="og:title" content="Cate Cash agents guide and repository map">
   <meta property="og:description" content="Source map, current network status, and local devnet mining instructions for agents and developers.">
   <meta property="og:url" content="https://catecash.com/agents/">
   <meta property="og:image" content="https://catecash.com/assets/catecash-100-wordmark.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Catecash agents guide — repositories, network status, and devnet mining</title>
+  <title>Cate Cash agents guide — repositories, network status, and devnet mining</title>
   <style>.agent-main code{overflow-wrap:anywhere;background:#edf0de;padding:.1em .3em}.agent-main pre{overflow:auto;background:#e7ebd8;padding:18px;line-height:1.55}.agent-main pre code{background:none;padding:0}.agent-main .status{border:1px solid #9eae8b;background:#e8edd8;padding:16px 20px}.agent-main .repo-list{list-style:none;padding:0}.agent-main .repo-list li{border-bottom:1px solid var(--line);padding:12px 0;margin:0}.agent-main .repo-list strong{display:block;color:var(--green)}.agent-main .repo-list p{margin:4px 0}.agent-main .jump{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:25px}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">&lt; catecash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#faq">FAQ</a><a href="/#network-links">Networks</a><a href="/agents/" aria-current="page">Agents guide</a></nav></div></header>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">&lt; Cate Cash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#faq">FAQ</a><a href="/#network-links">Networks</a><a href="/agents/" aria-current="page">Agents guide</a></nav></div></header>
   <main class="shell legal-main agent-main" id="main">
-    <p class="eyebrow">CATECASH · AGENTS &amp; DEVELOPERS</p>
+    <p class="eyebrow">CATE CASH · AGENTS &amp; DEVELOPERS</p>
     <h1>Know the project. Read the source.</h1>
-    <p class="intro">This page answers common questions about Catecash, identifies the repositories, and points to the maintained instructions for a local development mining rehearsal. It is plain HTML, so it works with a basic HTTP request and without JavaScript.</p>
-    <p class="status"><strong>Current status:</strong> Catecash mainnet is running on privately peered nodes. The <a href="https://scan.catecash.com">public explorer</a> shows live blocks, and the wallet gateway is available to compatible clients. A <a href="/pool/">public mining pool</a> accepts miners when its live payout status is ready. Public node peering remains closed; consensus and release review continue. Devnet and testnet are separate test networks.</p>
+    <p class="intro">This page answers common questions about Cate Cash, identifies the repositories, and points to the maintained instructions for a local development mining rehearsal. It is plain HTML, so it works with a basic HTTP request and without JavaScript.</p>
+    <p class="status"><strong>Current status:</strong> Cate Cash mainnet is running on privately peered nodes. The <a href="https://scan.catecash.com">public explorer</a> shows live blocks, and the wallet gateway is available to compatible clients. A <a href="/pool/">public mining pool</a> accepts miners when its live payout status is ready. Public node peering remains closed; consensus and release review continue. Devnet and testnet are separate test networks.</p>
     <nav class="jump" aria-label="On this page"><a href="#status">Status and facts</a><a href="#repositories">Repositories</a><a href="#mining">How to mine locally</a><a href="#sources">Source rules</a></nav>
 
     <section id="status"><h2>What should an agent know first?</h2>
-      <p><strong>What is Catecash?</strong> An independent Equihash digital currency. Its ongoing reward design draws on Dogecoin; the node starts from Zebra and targets Zcash feature parity, including shielded payments. It is not affiliated with Dogecoin, the Zcash Foundation, or Electric Coin Company.</p>
-      <p><strong>What is implemented?</strong> The Catecash Zebra fork operates a privately peered mainnet with a public explorer and wallet gateway. Devnet and private testnet support separate rehearsals. Check the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/mainnet-checklist.md">mainnet checklist</a> for open release gates before describing broader access as ready.</p>
+      <p><strong>What is Cate Cash?</strong> An independent Equihash digital currency. Its ongoing reward design draws on Dogecoin; the node starts from Zebra and targets Zcash feature parity, including shielded payments. It is not affiliated with Dogecoin, the Zcash Foundation, or Electric Coin Company.</p>
+      <p><strong>What is implemented?</strong> The Cate Cash Zebra fork operates a privately peered mainnet with a public explorer and wallet gateway. Devnet and private testnet support separate rehearsals. Check the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/mainnet-checklist.md">mainnet checklist</a> for open release gates before describing broader access as ready.</p>
       <p><strong>What are the proposed economics?</strong> Equihash proof of work, a 25-second target, a continuing 5,000 CATE subsidy per publicly mineable block, no halving, no spendable premine, and no founder or team allocation. These are targets requiring final rules, tests, and review. See the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/protocol-plan.md">protocol plan</a>.</p>
       <p><strong>Can a user mine on mainnet?</strong> Yes, through the <a href="/pool/">public pool</a> when live status reports payouts enabled. The <a href="/mine/">mining guide</a> links to Mac and Windows GPU miner repositories and local devnet steps. Public P2P peering remains closed.</p>
     </section>
 
     <section id="repositories"><h2>Which repository does what?</h2><p>For the complete plain-English inventory, including mining apps, browser wallets, operations, and upstream references, see the <a href="/repositories/">repository directory</a>.</p><p>These links point to source repositories. Read each README and its status notes before claiming a feature is released.</p>
       <ul class="repo-list">
-        <li><strong><a href="https://github.com/catecash/zebra">catecash/zebra</a> — node and consensus</strong><p>Catecash's Zebra fork. Contains network identities, configurations, consensus work, mining examples, and the <a href="https://github.com/catecash/zebra/tree/main/docs/catecash">Catecash technical docs</a>. Start here for mining and network truth.</p></li>
+        <li><strong><a href="https://github.com/catecash/zebra">catecash/zebra</a> — node and consensus</strong><p>Cate Cash's Zebra fork. Contains network identities, configurations, consensus work, mining examples, and the <a href="https://github.com/catecash/zebra/tree/main/docs/catecash">Cate Cash technical docs</a>. Start here for mining and network truth.</p></li>
         <li><strong><a href="https://github.com/catecash/catescan">catecash/catescan</a> — block explorer</strong><p>Displays live mainnet blocks at <a href="https://scan.catecash.com">scan.catecash.com</a> and separate development and testnet chain data.</p></li>
         <li><strong><a href="https://github.com/catecash/zaino">catecash/zaino</a> — wallet gateway/indexer</strong><p>Indexes a Zebra node and serves light wallet clients. Check network identity and genesis before connecting a client.</p></li>
-        <li><strong><a href="https://github.com/catecash/zingolib">catecash/zingolib</a> — wallet library</strong><p>Rust light wallet logic and bindings; development work includes Catecash network integration and mining reward queries. Verify branch and network support before use.</p></li>
-        <li><strong><a href="https://github.com/catecash/zingo-pc">catecash/zingo-pc</a> — desktop wallet</strong><p>Desktop light wallet based on Zingo PC. Consult the repository for current Catecash support and release status.</p></li>
-        <li><strong><a href="https://github.com/catecash/zingo-mobile">catecash/zingo-mobile</a> — mobile wallet</strong><p>Android and iOS light wallet based on Zingo Mobile. Consult the repository for current Catecash support and release status.</p></li>
+        <li><strong><a href="https://github.com/catecash/zingolib">catecash/zingolib</a> — wallet library</strong><p>Rust light wallet logic and bindings; development work includes Cate Cash network integration and mining reward queries. Verify branch and network support before use.</p></li>
+        <li><strong><a href="https://github.com/catecash/zingo-pc">catecash/zingo-pc</a> — desktop wallet</strong><p>Desktop light wallet based on Zingo PC. Consult the repository for current Cate Cash support and release status.</p></li>
+        <li><strong><a href="https://github.com/catecash/zingo-mobile">catecash/zingo-mobile</a> — mobile wallet</strong><p>Android and iOS light wallet based on Zingo Mobile. Consult the repository for current Cate Cash support and release status.</p></li>
         <li><strong><a href="https://github.com/catecash/catecash-bridge">catecash/catecash-bridge</a> — bridge prototype</strong><p>Testnet prototype for native CATE and wrapped CATE. No public mainnet bridge or redeemable production wrapped token exists.</p></li>
         <li><strong><a href="https://github.com/catecash/.github">catecash/.github</a> — organization profile</strong><p>GitHub organization overview and project identity.</p></li>
-        <li><strong><a href="https://github.com/ZcashFoundation/zebra">ZcashFoundation/zebra</a> and <a href="https://github.com/zcash/zcash">zcash/zcash</a> — upstream references</strong><p>Original node and Zcash protocol sources, not Catecash releases.</p></li>
+        <li><strong><a href="https://github.com/ZcashFoundation/zebra">ZcashFoundation/zebra</a> and <a href="https://github.com/zcash/zcash">zcash/zcash</a> — upstream references</strong><p>Original node and Zcash protocol sources, not Cate Cash releases.</p></li>
       </ul>
       <p>The website, merch, and paper wallet design study are served at <a href="/">catecash.com</a>. The paper wallet is not a production wallet.</p>
     </section>

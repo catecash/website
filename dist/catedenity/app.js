@@ -17,6 +17,7 @@ async function api(path, options = {}) {
     headers: { 'Content-Type': 'application/json' },
     ...options
   });
+  if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Wallet sign-in is currently unavailable.');
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Request failed');
   return data;
@@ -89,4 +90,7 @@ wallet?.on?.('chainChanged', () => {
   if (address) logout.click();
 });
 
-api('me').then(render).catch(error => { status.textContent = error.message; });
+api('me').then(data => {
+  render(data);
+  connect.disabled = false;
+}).catch(() => { $('wallet-state').textContent = 'Wallet sign-in is currently unavailable.'; });

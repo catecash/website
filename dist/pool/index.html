@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catecash public mining pool connection settings, reward plans, and payout terms.">
+  <meta name="description" content="How to download the Cate Cash Mac miner, connect to the mainnet pool, understand payouts, and run your own devnet pool.">
   <link rel="canonical" href="https://catecash.com/pool/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
-  <title>Mining pool status | Catecash</title>
+  <title>Pool mining FAQ and operator guide | Cate Cash</title>
   <style>
     :root{font-family:Arial,Helvetica,sans-serif;color:#1b3527;background:#faf8ed}
     *{box-sizing:border-box}body{margin:0}a{color:#215a38}a:focus-visible{outline:3px solid #b79758;outline-offset:3px}
@@ -20,58 +20,104 @@
     .note{background:#e9edda;border-left:4px solid #57744a;padding:18px;margin:20px 0 0}
     .table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:590px;text-align:left}th,td{padding:12px;border-bottom:1px solid #c9cbb0;vertical-align:top}th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
     code{background:#e9edda;padding:2px 4px;overflow-wrap:anywhere}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d2d1e;color:#f4f0d6;padding:16px;border-radius:5px;line-height:1.55}pre code{background:none;padding:0;color:inherit}
     footer{background:#0d2d1e;color:#f4f0d6;padding:24px 0}footer a{color:inherit}
   </style>
 </head>
 <body>
-  <header><div class="shell"><a href="/">&lt; catecash &gt;</a></div></header>
-  <main class="shell">
-    <p class="eyebrow">Mining · public pool</p>
-    <h1>Catecash mining pool</h1>
-    <p class="lead">The first Catecash pool runs as a separate service beside Zebra. It accepts mainnet GPU miners through HTTPS when its <a href="https://pool.catecash.com/v1/status">live status</a> reports <code>ready: true</code> and <code>payouts_enabled: true</code>.</p>
-    <p class="status" role="status">Pool 1: check live status before connecting</p>
-    <p>Pool URL: <code>https://pool.catecash.com</code>. Use the base URL in Pool mode. The status URL is for checking availability; it is not the mining connection URL.</p>
-    <section>
-      <h2>Pool choices</h2>
-      <div class="table-scroll"><table><thead><tr><th>Pool</th><th>Reward method</th><th>Connection</th><th>Status</th></tr></thead><tbody>
-        <tr><td>Proportional</td><td>Accepted proportional shares since the previous proportional block</td><td><code>https://pool.catecash.com</code></td><td>Check live status</td></tr>
-        <tr><td>PPLNS</td><td>Last 1,000 accepted PPLNS shares when a PPLNS block is found</td><td><code>https://pool.catecash.com</code></td><td>Check live status</td></tr>
-      </tbody></table></div>
-      <p>Both reward plans run on one host with separate share accounting. A block found under one plan pays that plan's shares. Additional independent pool hosts will be listed here after their signer and payment path are verified.</p>
+  <header><div class="shell"><a href="/">&lt; Cate Cash &gt;</a></div></header>
+  <main class="shell" id="main">
+    <p class="eyebrow">Mining · mainnet pool</p>
+    <h1>Cate Cash pool mining</h1>
+    <p class="lead">Join the Cate Cash mainnet pool from an Apple Silicon Mac, or rehearse your own pool on devnet.</p>
+    <p><a href="#connect">Connection settings</a> · <a href="#own-pool">Run your own pool</a> · <a href="/mine/catecash-mining-prompts.txt" download>Download Codex prompts</a></p>
+
+    <section id="availability">
+      <h2>Is the Cate Cash pool accepting work?</h2>
+      <p>Check the <a href="https://pool.catecash.com/v1/status">live pool status</a>. The public mainnet pool accepts work when <code>ready</code> and <code>payouts_enabled</code> both read <code>true</code>. Connect using <code>https://pool.catecash.com</code> without <code>/v1/status</code>.</p>
     </section>
-    <section>
-      <h2>Payout terms</h2>
-      <ul>
-        <li>Operator fee: 1% of each pool-found block reward. The remaining 99% is allocated to miners by the selected plan.</li>
-        <li>Coinbase rewards must mature for 240 blocks. The pool then sweeps each recorded reward into its shielded payment wallet and waits for confirmation before paying miners.</li>
-        <li>Payments are scheduled daily for balances of at least 1 CATE, after the reward is mature and funded. They go to the transparent mainnet payout address you enter. The first payment cannot occur until a pool block is found and matures.</li>
-        <li>Orphaned blocks do not pay. If a transaction result is uncertain, payments pause for reconciliation rather than risking a duplicate payment. Network payment fees are covered from the operator share.</li>
-      </ul>
+    <section id="download">
+      <h2>Where do I download the Mac miner?</h2>
+      <p>Download the <a href="https://github.com/catecash/catecash-gpu-miner/archive/refs/heads/main.zip">official Mac miner source ZIP</a> or clone the <a href="https://github.com/catecash/catecash-gpu-miner">GitHub repository</a>. The ZIP contains source code. Follow the <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/GETTING_STARTED.md">build guide</a> on Apple Silicon macOS 13 or later with Xcode Command Line Tools, Python 3.9 or later, and Rust/Cargo for the native app build.</p>
+      <pre><code>git clone https://github.com/catecash/catecash-gpu-miner.git
+cd catecash-gpu-miner
+make
+make devices
+mac-app/build.sh
+open "dist/Catecash Miner.app"</code></pre>
+      <p>If you downloaded the ZIP, unzip it and open a terminal in the extracted folder. Run the last four lines above from there. <code>make devices</code> should list your Apple GPU. See the <a href="/mine/#windows">Windows guide</a> for that platform’s documented workflow. This pool guide was verified on Apple Silicon.</p>
     </section>
-    <section>
-      <h2>How to join</h2>
-      <p>On an Apple Silicon Mac, follow the <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/GETTING_STARTED.md">Mac miner build and app guide</a>. In the Catecash Miner app, use these settings when live status shows the pool is ready:</p>
+    <section id="connect">
+      <h2>How do I connect the Cate Cash Miner app?</h2>
       <div class="table-scroll"><table><thead><tr><th>App field</th><th>Value</th></tr></thead><tbody>
         <tr><td>Mode</td><td>Pool</td></tr>
         <tr><td>Network</td><td>Mainnet (<code>catecash-mainnet</code>)</td></tr>
-        <tr><td>Pool URL</td><td><code>https://pool.catecash.com</code> — the base URL, without <code>/v1/status</code>.</td></tr>
-        <tr><td>Your payout address</td><td>Your own public Catecash mainnet transparent P2PKH address. Keep its private key off the pool.</td></tr>
-        <tr><td>Worker name</td><td>A name for this Mac: 1–32 letters, numbers, underscores, or hyphens.</td></tr>
-        <tr><td>Reward plan</td><td>Proportional or PPLNS; read the published rules before choosing.</td></tr>
-        <tr><td>RPC URL / RPC cookie file</td><td>Not used in Pool mode. Those fields are for Solo mode with your own node.</td></tr>
+        <tr><td>Pool URL</td><td><code>https://pool.catecash.com</code></td></tr>
+        <tr><td>Your payout address</td><td>A public Cate Cash mainnet transparent P2PKH address you control and have backed up.</td></tr>
+        <tr><td>Worker name</td><td>A name such as <code>mac</code>. Use 1–32 letters, numbers, underscores, or hyphens.</td></tr>
+        <tr><td>Reward plan</td><td>Proportional or PPLNS.</td></tr>
       </tbody></table></div>
       <ol>
-        <li>Read the payout terms above and create your own backed-up mainnet payout address.</li>
-        <li>Enter the settings above, then select <strong>Test Pool</strong>. It must confirm the correct network and that the pool is ready.</li>
-        <li>Select <strong>Start Mining</strong> after the test succeeds. Watch accepted shares and the pool's published payment records. A submitted share is not a block or a payment.</li>
+        <li>Enter the settings and choose <strong>Test Pool</strong>. Confirm the Activity log says <strong>Pool ready</strong> for mainnet.</li>
+        <li>Stop any other miner using the same GPU. Choose a duty cycle, such as 20%, then click <strong>Start Mining</strong>.</li>
+        <li>Look for <strong>Accepted share</strong> in Activity. Click <strong>Stop</strong> before changing the payout address or other settings.</li>
       </ol>
-      <p class="note">Do not mine if <a href="https://pool.catecash.com/v1/status">live status</a> reports <code>ready: false</code> or <code>payouts_enabled: false</code>. Never send a private key or RPC cookie to the pool.</p>
+      <p class="note">Pool mode uses your public payout address. Leave the operator wallet section closed. The RPC URL and cookie belong to Solo mode. Keep private keys and recovery phrases in your wallet.</p>
     </section>
-    <section>
-      <h2>Follow the work</h2>
-      <p>Read the <a href="/mine/">mining guide</a> for Mac and Windows source links. This first pool is an experimental service; accepted shares are recorded, and rewards become payable only after a pool block is mined, matures, and reaches the shielded payment wallet.</p>
+    <section id="cli">
+      <h2>How do I start pool mining with one command?</h2>
+      <p><a href="/pool/catecash-pool-setup.sh" download>Download the pool setup script</a>. From the folder where you saved it, run this command with your public mainnet payout address and a worker name.</p>
+      <pre><code>bash catecash-pool-setup.sh YOUR_MAINNET_P2PKH_ADDRESS my-worker</code></pre>
+      <p>On Apple Silicon, run it in Terminal with Xcode Command Line Tools and Python 3.9 or later. On 64-bit Windows, run it in the MSYS2 UCRT64 shell with a current NVIDIA or AMD OpenCL driver and GitHub access to the Windows solver source.</p>
+      <p>The script downloads specific source revisions, builds the GPU solver, and starts the mainnet pool client at 20% GPU duty cycle on the proportional plan. Press Ctrl-C to stop. Look for <strong>Accepted share</strong> in the terminal.</p>
+      <h3>How do I check the connection before starting manually?</h3>
+      <p>From the Mac miner directory, after <code>make</code>, replace the public address placeholder and check the connection:</p>
+      <pre><code>python3 pool_client.py --pool-url https://pool.catecash.com \
+  --network catecash-mainnet --payout-address YOUR_MAINNET_P2PKH_ADDRESS \
+  --worker mac --plan proportional --intensity 20 --check</code></pre>
+      <p>When the check passes, remove <code>--check</code> to start mining. Add <code>--max-shares 1</code> for a one-share test, or press Ctrl-C to stop a continuous run.</p>
+    </section>
+    <section id="rewards">
+      <h2>What counts toward rewards, and when are payments sent?</h2>
+      <p>An accepted share meets the pool difficulty. If a solution also meets the network difficulty, the pool can submit it as a block candidate. A share, an on-chain block, a pool credit, and a payment are separate events.</p>
+      <ul>
+        <li><strong>Proportional:</strong> accepted proportional shares since the previous proportional block. <strong>PPLNS:</strong> the last 1,000 accepted PPLNS shares when a PPLNS block is found. Each plan accounts for its own shares.</li>
+        <li><strong>Fee:</strong> the operator takes 1% of each pool-found block reward and covers network payment fees from that share. The remaining 99% is allocated to miners under the block’s plan.</li>
+        <li><strong>Maturity:</strong> coinbase rewards must mature for 240 blocks. The pool sweeps each recorded reward into its shielded payment wallet and waits for confirmation.</li>
+        <li><strong>Schedule:</strong> payments are scheduled daily for funded balances of at least 1 CATE. Orphaned blocks do not pay. An uncertain payment pauses processing for reconciliation.</li>
+      </ul>
+      <p>Verify actual payment with the pool’s payout transaction ID and the <a href="https://scan.catecash.com/">mainnet explorer</a>. An accepted share alone does not establish a payout.</p>
+    </section>
+    <section id="own-pool">
+      <h2>How do I run my own pool on devnet?</h2>
+      <p>Use the <a href="/mine/#mac">devnet node setup</a> to run a synced, cookie-authenticated Cate Cash Zebra node. Set the node’s <code>mining.miner_address</code> to your public devnet operator address. The coordinator checks that its operator address matches the node’s coinbase payout. From the miner checkout, verify the node and start the loopback development coordinator:</p>
+      <pre><code>python3 preflight.py --rpc-url http://127.0.0.1:34342 \
+  --cookie-file local-node/rpc/.cookie --network catecash-devnet
+cargo build --locked --release --manifest-path pool-verifier/Cargo.toml
+mkdir -p private
+python3 pool_server.py --development --network catecash-devnet \
+  --rpc-url http://127.0.0.1:34342 --cookie-file local-node/rpc/.cookie \
+  --operator-address YOUR_DEVNET_OPERATOR_P2PKH \
+  --ledger private/pool-devnet.sqlite3 \
+  --verifier pool-verifier/target/release/catecash-pool-verifier</code></pre>
+      <p>In a second terminal, build the GPU solver with <code>make</code>, then try one share with a public devnet miner address you control:</p>
+      <pre><code>python3 pool_client.py --pool-url http://127.0.0.1:3085 \
+  --network catecash-devnet --payout-address YOUR_DEVNET_MINER_P2PKH \
+  --worker local-test --plan proportional --intensity 20 \
+  --allow-unpaid-development --max-shares 1</code></pre>
+      <p>This test uses a real node template and verifies an Equihash share. It is local and unpaid. It requires a compatible devnet template within the coordinator’s supported target range. Ctrl-C stops the coordinator. Keep the cookie and SQLite ledger out of Git and keep the RPC and pool ports on loopback.</p>
+    </section>
+    <section id="public-pool">
+      <h2>What do I need before opening a paying public pool?</h2>
+      <p>The public repository’s <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/POOL_PLAN.md">pool coordinator and release plan</a> provide a devnet rehearsal. A paying mainnet pool needs a production coordinator and payout system.</p>
+      <ol>
+        <li>Run a synced mainnet Zebra node with private RPC. Put the compatible pool job/share API behind HTTPS and verify Equihash, targets, stale jobs, duplicate shares, and rate limits.</li>
+        <li>Keep durable per-plan accounting and reconcile block maturity and reorganizations. Keep payout keys separate from the public service. Verify that payout signing, broadcasting, and payment reconciliation work, and publish fees, thresholds, schedules, and reward rules.</li>
+        <li>Rehearse with multiple workers and verified test payments before accepting mainnet work. Test monitoring, backups, and rollback. Enable public job issuance and report payouts ready only after those checks pass.</li>
+      </ol>
+      <p>Start with the <a href="/mine/#prompts">Codex prompts</a>, including the operator rehearsal prompt, or <a href="/mine/catecash-mining-prompts.txt" download>download the plain-text guide</a>.</p>
     </section>
   </main>
-  <footer><div class="shell"><a href="/">Catecash home</a></div></footer>
+  <footer><div class="shell"><a href="/">Cate Cash home</a></div></footer>
 </body>
 </html>

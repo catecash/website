@@ -4,32 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a18">
-  <meta name="description" content="Claim a small amount of CATE on the selected Catecash network.">
-  <title>Catecash Faucet</title>
+  <meta name="description" content="Claim a small amount of CATE on the selected Cate Cash network.">
+  <title>Cate Cash Faucet</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=cate-cash" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="https://catecash.com" aria-label="Catecash home"><img src="cat.webp" width="46" height="46" alt=""><span>CATECASH <small>FAUCET</small></span></a>
+    <a class="brand" href="https://catecash.com" aria-label="Cate Cash home"><img src="cat.webp" width="46" height="46" alt=""><span>CATE CASH <small>FAUCET</small></span></a>
     <a class="header-link" id="explorer-link" href="https://scan.catecash.com">Block explorer</a>
   </header>
   <main>
     <section class="intro">
       <div class="eyebrow"><span class="sparkle">✦</span> A LITTLE CATE TO GET STARTED</div>
       <h1>Your first CATE<br><em>is on us.</em></h1>
-      <p>Enter your Catecash <span class="network-name">network</span> address, pass a quick human check, and claim a small starter amount.</p>
+      <p>Enter your Cate Cash <span class="network-name">network</span> address, pass a quick human check, and claim a small starter amount.</p>
       <div class="facts"><div><strong id="claim-amount">0.1 CATE</strong><span>per claim</span></div><div><strong id="cooldown">24 hours</strong><span>between claims</span></div></div>
     </section>
     <section class="claim-card" aria-labelledby="claim-heading">
       <div class="card-head"><span>01 / CLAIM</span><span id="availability" class="availability">Checking availability</span></div>
       <h2 id="claim-heading">Get your CATE</h2>
-      <p>Use a transparent Catecash <span class="network-name">network</span> wallet address. Verify the network before submitting.</p>
+      <p>Use a transparent Cate Cash <span class="network-name">network</span> wallet address. Verify the network before submitting.</p>
       <form id="claim-form">
-        <label for="address">Your Catecash address</label>
-        <input id="address" name="address" type="text" placeholder="Catecash address" autocomplete="off" spellcheck="false" maxlength="60" required aria-describedby="address-help">
-        <span id="address-help" class="hint">Claims can be sent only to Catecash <span class="network-name">network</span> transparent addresses.</span>
+        <label for="address">Your Cate Cash address</label>
+        <input id="address" name="address" type="text" placeholder="Cate Cash address" autocomplete="off" spellcheck="false" maxlength="60" required aria-describedby="address-help">
+        <span id="address-help" class="hint">Claims can be sent only to Cate Cash <span class="network-name">network</span> transparent addresses.</span>
         <div id="turnstile" class="turnstile"></div>
         <button id="claim-button" type="submit" disabled>Claim CATE</button>
       </form>
@@ -37,6 +37,6 @@
       <div class="card-foot"><span>✦</span><span>One claim per wallet and visitor per cooldown period. Available while the daily allocation lasts.</span></div>
     </section>
   </main>
-  <footer><span>© 2026 CATECASH</span><nav><a href="https://catecash.com/privacy/">Privacy</a><a href="https://catecash.com/terms/">Terms</a><a href="https://catecash.com">Main site</a></nav></footer>
+  <footer><span>© 2026 CATE CASH</span><nav><a href="https://catecash.com/privacy/">Privacy</a><a href="https://catecash.com/terms/">Terms</a><a href="https://catecash.com">Main site</a></nav></footer>
 </body>
 </html>
