@@ -15,12 +15,19 @@ routes=(
   /skills/cate-cash-gpu-mining/SKILL.md
   /skills/cate-cash-node-operator/SKILL.md
   /skills/cate-cash-source-guide/SKILL.md
+  /mainnet-archive/
+  /mainnet-archive/manifest.json
+  /mainnet-archive/blocks/028/0028473.html
 )
 
 for route in "${routes[@]}"; do
   curl --fail --silent --show-error --retry 5 --retry-all-errors \
     --output "$tmp_dir/response" "${base_url}${route}"
 done
+
+archive_commit="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$repo_dir/dist/mainnet-archive-release.json")"
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  "${base_url}/mainnet-archive/.source-commit" | grep -Fxq "$archive_commit"
 
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
   --output "$tmp_dir/home.html" "${base_url}/"

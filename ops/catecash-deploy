@@ -43,6 +43,7 @@ test "$(cat "$stage/COMMIT_SHA")" = "$commit"
 test -f "$stage/release.sha256"
 test -f "$stage/dist.sha256"
 test -d "$stage/dist"
+test -f "$stage/dist/mainnet-archive-release.json"
 
 if find "$stage" -type l -o -type b -o -type c -o -type p -o -type s | grep -q .; then
   echo "Release contains an unsupported file type." >&2
@@ -64,6 +65,26 @@ validate_manifest() {
 }
 validate_manifest "$stage/release.sha256"
 (cd "$stage" && sha256sum --check release.sha256)
+
+archive_commit="$(python3 - "$stage/dist/mainnet-archive-release.json" <<'PY'
+import json, re, sys
+with open(sys.argv[1]) as source:
+    release = json.load(source)
+commit = release.get("commit", "")
+if not re.fullmatch(r"[0-9a-f]{40}", commit):
+    raise SystemExit("invalid archive commit")
+if release.get("source") != "https://github.com/catecash/catecash-mainnet-archive":
+    raise SystemExit("invalid archive source")
+if release.get("published_path") != "/mainnet-archive/":
+    raise SystemExit("invalid archive path")
+print(commit)
+PY
+)"
+archive_release="/srv/catecash-mainnet-archive/staged/$archive_commit"
+test -f "$archive_release/.ready"
+test "$(cat "$archive_release/.source-commit")" = "$archive_commit"
+test -f "$archive_release/index.html"
+test -f "$archive_release/manifest.json"
 
 if [[ -f "$state_dir/current.sha256" ]]; then
   validate_manifest "$state_dir/current.sha256"
@@ -105,6 +126,12 @@ rollback() {
   tar -C "$site_dir" -xzf "$backup_dir/files.tar.gz"
   docker tag "$rollback_image" catecash-web:local
   docker compose -f "$compose_file" --project-directory "$site_dir" up -d --no-deps --no-build --force-recreate web
+  if [[ -n "${archive_previous:-}" ]]; then
+    ln -sfn "$archive_previous" /srv/catecash-mainnet-archive/current.new
+    mv -Tf /srv/catecash-mainnet-archive/current.new /srv/catecash-mainnet-archive/current
+  else
+    rm -f /srv/catecash-mainnet-archive/current
+  fi
 }
 trap 'rollback' ERR
 
@@ -117,6 +144,9 @@ done < <(awk '{print $2}' "$state_dir/current.sha256")
 cp -R "$stage/dist/." "$site_dir/dist/"
 docker tag "catecash-web:release-$commit" catecash-web:local
 docker compose -f "$compose_file" --project-directory "$site_dir" up -d --no-deps --no-build --force-recreate web
+archive_previous="$(readlink -f /srv/catecash-mainnet-archive/current 2>/dev/null || true)"
+ln -sfn "$archive_release" /srv/catecash-mainnet-archive/current.new
+mv -Tf /srv/catecash-mainnet-archive/current.new /srv/catecash-mainnet-archive/current
 
 for attempt in {1..30}; do
   if curl --fail --silent --show-error http://127.0.0.1:8081/ >/dev/null; then
@@ -133,10 +163,12 @@ test "$(docker inspect --format '{{.Id}}' catecash-catedenity-1 2>/dev/null || t
 (cd "$site_dir" && sha256sum --check "$stage/release.sha256")
 docker exec -i catecash-web-1 sh -c 'cd /srv && sha256sum -c -' < "$stage/dist.sha256"
 
-for route in / /agents/ /skills/; do
+for route in / /agents/ /skills/ /mainnet-archive/; do
   curl --fail --silent --show-error --retry 5 --retry-all-errors \
     "https://catecash.com${route}?deploy=$commit" >/dev/null
 done
+curl --fail --silent --show-error --retry 5 --retry-all-errors \
+  "https://catecash.com/mainnet-archive/.source-commit?deploy=$commit" | grep -Fxq "$archive_commit"
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
   "https://catecash.com/?deploy=$commit" --output "$stage/public-home"
 grep -Fq "What if cate cash took Dogecoin’s spot?" "$stage/public-home"

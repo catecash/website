@@ -34,7 +34,7 @@ for index in sorted(DIST.glob("**/index.html")):
     if expected not in urls:
         raise SystemExit(f"canonical HTML route is missing from sitemap.xml: {expected}")
 
-for route in ("/faucet/devnet/", "/faucet/testnet/"):
+for route in ("/faucet/devnet/", "/faucet/testnet/", "/mainnet-archive/"):
     if f"{ORIGIN}{route}" not in urls:
         raise SystemExit(f"public same-origin faucet route is missing: {route}")
 
@@ -43,5 +43,11 @@ if "Disallow: /api/" not in robots:
     raise SystemExit("robots.txt must keep API routes out of crawl scope")
 if f"Sitemap: {ORIGIN}/sitemap.xml" not in robots:
     raise SystemExit("robots.txt does not advertise the canonical sitemap")
+
+release = __import__("json").loads((DIST / "mainnet-archive-release.json").read_text())
+if not re.fullmatch(r"[0-9a-f]{40}", release.get("commit", "")):
+    raise SystemExit("mainnet archive release has an invalid source commit")
+if release.get("published_path") != "/mainnet-archive/":
+    raise SystemExit("mainnet archive release has an invalid public path")
 
 print(f"validated {len(urls)} sitemap URLs and 17 canonical HTML routes")
