@@ -47,3 +47,15 @@ d8c0f75066b211d73f2af01a276bf905f559f66cf60e1b46c4c38d3ed3830b30  dist/llms.txt
 ## Production promotion
 
 Transfer only the nine approved files, preserving their paths under `/opt/catecash/dist/`. Back up replaced files first, rebuild only the `web` service, and verify public response hashes, routes, links, and content types against the table above.
+
+Completed on 2026-12-02:
+
+- GitHub `main` received source commit `b5af0bc` before deployment.
+- The three replaced production files matched the recorded pre-deploy hashes. `/opt/catecash/dist/skills` did not exist before promotion.
+- Backed up the replaced files at `/opt/catecash/backups/skills-b5af0bc-20261202`.
+- Transferred only the nine approved files and rebuilt only the Compose `web` service with `--no-deps`.
+- The rebuilt `catecash-web-1` container started successfully.
+- Remote filesystem hashes and public HTTPS response hashes matched all nine approved hashes.
+- Public `/agents/` included the header, callout, and footer links to `/skills/`.
+- Public `/skills/` returned 200 with `text/html; charset=utf-8` and the `Skills` heading.
+- Public skill files returned 200 with `text/markdown; charset=utf-8`; the five catalog links and downloads resolved.
