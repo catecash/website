@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { createHmac, randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
@@ -25,12 +26,13 @@ const positiveHours = value => {
 };
 
 export function configFromEnv(env = process.env) {
+  const secret = name => env[`${name}_FILE`] ? readFileSync(env[`${name}_FILE`], 'utf8').trim() : env[name];
   const origin = new URL(env.PUBLIC_ORIGIN || 'https://faucet.catecash.com');
   if (origin.protocol !== 'https:' || origin.pathname !== '/') throw new Error('PUBLIC_ORIGIN must be HTTPS origin');
   const config = {
     host: env.HOST || '127.0.0.1', port: Number(env.PORT || 3080), origin: origin.origin,
-    siteKey: env.TURNSTILE_SITE_KEY || '', secretKey: env.TURNSTILE_SECRET_KEY || '',
-    payoutUrl: env.PAYOUT_URL || '', payoutToken: env.PAYOUT_TOKEN || '',
+    siteKey: env.TURNSTILE_SITE_KEY || '', secretKey: secret('TURNSTILE_SECRET_KEY') || '',
+    payoutUrl: env.PAYOUT_URL || '', payoutToken: secret('PAYOUT_TOKEN') || '',
     enabled: env.FAUCET_ENABLED === 'true', dataDir: resolve(env.DATA_DIR || './data'),
     amountAtoms: atoms(env.CLAIM_CATE || '0.1'),
     addressCooldownMs: positiveHours(env.ADDRESS_COOLDOWN_HOURS || '24'),

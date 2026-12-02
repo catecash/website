@@ -1,12 +1,16 @@
 import { createServer } from 'node:http';
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const origin = process.env.SITE_ORIGIN || 'https://catecash.com';
-const stripeKey = process.env.MERCH_STRIPE_API_KEY || process.env.STRIPE_API_KEY;
-const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-const printifyKey = process.env.PRINTIFY_API_KEY;
+const secret = name => process.env[`${name}_FILE`]
+  ? readFileSync(process.env[`${name}_FILE`], 'utf8').trim()
+  : process.env[name];
+const stripeKey = secret('MERCH_STRIPE_API_KEY') || process.env.STRIPE_API_KEY;
+const webhookSecret = secret('STRIPE_WEBHOOK_SECRET');
+const printifyKey = secret('PRINTIFY_API_KEY');
 const shopId = '29879981';
 const productId = '6b04d28d5be9c21c540d5967';
 const orderDir = process.env.ORDER_DIR || '/data/orders';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -39,6 +39,25 @@ test('validates the Catecash mainnet prefix and checksum', () => {
 test('requires complete configuration before opening', () => {
   assert.throws(() => configFromEnv({ ...env, TURNSTILE_SECRET_KEY: '' }));
   assert.throws(() => configFromEnv({ ...env, PAYOUT_URL: 'http://example.com/pay' }));
+});
+
+test('reads mounted secrets in preference to environment values', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'faucet-secrets-'));
+  try {
+    const turnstileFile = join(directory, 'turnstile');
+    const payoutFile = join(directory, 'payout');
+    writeFileSync(turnstileFile, 'mounted-turnstile\n');
+    writeFileSync(payoutFile, 'mounted-payout\n');
+    const config = configFromEnv({
+      ...env,
+      TURNSTILE_SECRET_KEY_FILE: turnstileFile,
+      PAYOUT_TOKEN_FILE: payoutFile
+    });
+    assert.equal(config.secretKey, 'mounted-turnstile');
+    assert.equal(config.payoutToken, 'mounted-payout');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('ledger enforces cooldowns, daily cap, lifetime cap, and ambiguous payout lock', () => {
