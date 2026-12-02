@@ -28,6 +28,26 @@ cleanup() { rm -rf "$stage"; rm -f "$archive"; }
 trap cleanup EXIT
 
 [[ "$(stat -c %s "$archive")" -le 943718400 ]] || { echo "archive exceeds 900 MiB" >&2; exit 1; }
+python3 - "$archive" <<'PY'
+import pathlib, sys, tarfile
+
+allowed = {"index.html", "README.html", "manifest.json", "ranges", "blocks", ".nojekyll"}
+total = 0
+count = 0
+with tarfile.open(sys.argv[1], "r:gz") as archive:
+    for member in archive:
+        path = pathlib.PurePosixPath(member.name)
+        if path.is_absolute() or ".." in path.parts or not path.parts:
+            raise SystemExit("unsafe archive path")
+        if path.parts[0] not in allowed:
+            raise SystemExit("unexpected top-level archive path")
+        if not (member.isfile() or member.isdir()):
+            raise SystemExit("unsupported archive member type")
+        total += member.size
+        count += 1
+        if total > 943718400 or count > 40000:
+            raise SystemExit("expanded archive exceeds limits")
+PY
 tar -xzf "$archive" -C "$stage" --no-same-owner --no-same-permissions
 if find "$stage" -type l -o -type b -o -type c -o -type p -o -type s | grep -q .; then
   echo "unsupported archive file type" >&2
