@@ -5,6 +5,7 @@
 ## Start here
 - [Project overview and FAQ](https://catecash.com/): concept, proposed economics, network directory, and concise questions and answers.
 - [Agents guide](https://catecash.com/agents/): repository map, source of truth, and local development mining instructions.
+- [OpenClaw skills](https://catecash.com/skills/): installable plain-text skills for orientation, pool mining, GPU setup, node operation, and official source research.
 - [Repository directory](https://catecash.com/repositories/): plain-English descriptions of every distinct checked-out GitHub repository.
 - [Repository JSON index](https://catecash.com/repositories/index.json): structured repository names, URLs, groups, and descriptions.
 - [Verify chain and token identities](https://catecash.com/verify/): native cate cash genesis hashes and the separate Solana Catecoin mint and cluster identity.

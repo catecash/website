@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123721">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="Download real OpenClaw skills for cate cash orientation, pool mining, GPU mining, node operation, and official source research.">
+  <link rel="canonical" href="https://catecash.com/skills/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="stylesheet" href="/legal.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cate cash">
+  <meta property="og:title" content="cate cash skills for OpenClaw">
+  <meta property="og:description" content="Installable SKILL.md guides for cate cash networks, mining, nodes, wallets, explorers, and source research.">
+  <meta property="og:url" content="https://catecash.com/skills/">
+  <meta property="og:image" content="https://catecash.com/assets/catecash-100-wordmark.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>cate cash skills for OpenClaw</title>
+  <style>
+    .skills-main code{overflow-wrap:anywhere;background:#edf0de;padding:.1em .3em}.skills-main pre{overflow:auto;background:#e7ebd8;padding:18px;line-height:1.55}.skills-main pre code{background:none;padding:0}.skills-main .notice{border:1px solid #9eae8b;background:#e8edd8;padding:18px 20px;margin:24px 0}.skills-main .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.skills-main .card{border:1px solid var(--line);padding:22px;background:#fffdf5}.skills-main .card h2{font-size:1.45rem}.skills-main .card p{margin-bottom:14px}.skills-main .actions{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}.skills-main .path{font-size:.86rem;color:var(--muted)}@media(max-width:720px){.skills-main .grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">&lt; cate cash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/agents/">Agents guide</a><a href="/skills/" aria-current="page">Skills</a><a href="/repositories/">Repositories</a></nav></div></header>
+  <main class="shell legal-main skills-main" id="main">
+    <p class="eyebrow"><span style="text-transform:none">cate cash</span> · OPENCLAW SKILLS</p>
+    <h1>Skills</h1>
+    <p class="intro">Give an agent the right map. These are real, readable OpenClaw skill files: one correctly named directory per skill, with a plain-text <code>SKILL.md</code>, valid YAML frontmatter, and procedural instructions. Read a skill before installing it. The files do not contain wallet keys or credentials.</p>
+    <div class="notice"><strong>Network boundary:</strong> the public HTTPS pool is the public mainnet mining path, but miners must check its live readiness and payout flags before connecting. Public mainnet P2P peering is closed. Testnet is a private rehearsal network; local devnet is for isolated development.</div>
+
+    <section aria-labelledby="catalog"><h2 id="catalog">Skill catalog</h2>
+      <div class="grid">
+        <article class="card"><h2>cate cash basics</h2><p>Start from zero: identify cate cash, choose the right network, inspect live status, and use wallets and explorers without mixing networks.</p><p class="path"><code>cate-cash-basics/SKILL.md</code></p><p class="actions"><a href="/skills/cate-cash-basics/SKILL.md">Read</a><a href="/skills/cate-cash-basics/SKILL.md" download>Download SKILL.md</a></p></article>
+        <article class="card"><h2>pool mining</h2><p>Check mainnet pool availability, configure a worker, recognize accepted shares, and distinguish shares, blocks, credits, and confirmed payouts.</p><p class="path"><code>cate-cash-pool-mining/SKILL.md</code></p><p class="actions"><a href="/skills/cate-cash-pool-mining/SKILL.md">Read</a><a href="/skills/cate-cash-pool-mining/SKILL.md" download>Download SKILL.md</a></p></article>
+        <article class="card"><h2>GPU mining</h2><p>Set up the official Apple Silicon or Windows GPU miner, verify the GPU and RPC or pool connection, and run a bounded first test.</p><p class="path"><code>cate-cash-gpu-mining/SKILL.md</code></p><p class="actions"><a href="/skills/cate-cash-gpu-mining/SKILL.md">Read</a><a href="/skills/cate-cash-gpu-mining/SKILL.md" download>Download SKILL.md</a></p></article>
+        <article class="card"><h2>node operator</h2><p>Build the official Zebra fork and rehearse a two-node local devnet while keeping RPC, keys, state, and network identities separated.</p><p class="path"><code>cate-cash-node-operator/SKILL.md</code></p><p class="actions"><a href="/skills/cate-cash-node-operator/SKILL.md">Read</a><a href="/skills/cate-cash-node-operator/SKILL.md" download>Download SKILL.md</a></p></article>
+        <article class="card"><h2>source guide</h2><p>Find the official cate cash GitHub repositories and documentation, resolve conflicting claims, and cite the narrowest current source.</p><p class="path"><code>cate-cash-source-guide/SKILL.md</code></p><p class="actions"><a href="/skills/cate-cash-source-guide/SKILL.md">Read</a><a href="/skills/cate-cash-source-guide/SKILL.md" download>Download SKILL.md</a></p></article>
+      </div>
+    </section>
+
+    <section id="install"><h2>Install in OpenClaw</h2>
+      <p>OpenClaw discovers workspace skills under <code>&lt;workspace&gt;/skills</code>. The standard single-agent workspace is <code>~/.openclaw/workspace</code>. Keep the directory name identical to the frontmatter <code>name</code>.</p>
+      <pre><code>skill=cate-cash-basics
+install -d ~/.openclaw/workspace/skills/$skill
+curl -fsSL "https://catecash.com/skills/$skill/SKILL.md" \
+  -o ~/.openclaw/workspace/skills/$skill/SKILL.md
+openclaw skills list
+openclaw skills check</code></pre>
+      <p>Replace <code>cate-cash-basics</code> with any catalog name. Inspect the downloaded file before use. If an existing session does not refresh, start a new session or restart the gateway. Invoke explicitly with <code>/skill cate-cash-basics</code>, or describe a matching task and let OpenClaw select an eligible skill.</p>
+      <p>For every local agent, put the same directory under <code>~/.openclaw/skills</code>. Workspace skills take precedence over managed or bundled skills with the same name. See the official <a href="https://docs.openclaw.ai/tools/creating-skills">creating skills</a> and <a href="https://docs.openclaw.ai/tools/skills">skills reference</a> for discovery, precedence, validation, and security guidance.</p>
+    </section>
+
+    <section><h2>What these skills will not do</h2><ul><li>They will not ask for or expose a wallet private key, recovery phrase, RPC cookie contents, or server credential.</li><li>They will not treat an accepted pool share as a block, credit, or payout.</li><li>They will not reuse devnet keys, addresses, genesis data, or state on testnet or mainnet.</li><li>They will not claim public P2P access or a ready paying pool without checking the current authoritative status.</li></ul></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 <a href="https://athena.live/">Athena Live LLC</a>. All rights reserved.</p><nav aria-label="Site links"><a href="/">Home</a><a href="/agents/">Agents guide</a><a href="/skills/" aria-current="page">Skills</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>
+</body>
+</html>
