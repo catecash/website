@@ -1,0 +1,19 @@
+{
+  "name": "@catecash/catedenity",
+  "version": "0.1.0",
+  "description": "Wallet sign-in helpers for EIP-1193 providers and SIWE",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./browser": "./src/browser.js"
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {"node": ">=20"},
+  "publishConfig": {"access": "public"},
+  "license": "MIT",
+  "dependencies": {"ethers": "^6.0.0"}
+}

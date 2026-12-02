@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catecash mining pool development status and the checks required before miners can join.">
+  <meta name="description" content="Catecash mining pool status, planned pool choices, and how miners will join after public launch.">
   <link rel="canonical" href="https://catecash.com/pool/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <title>Mining pool status | Catecash</title>
@@ -18,6 +18,8 @@
     .status{display:inline-block;background:#f2e9c9;border:1px solid #b79758;border-radius:4px;padding:10px 14px;font-weight:700;margin:8px 0 35px}
     section{border-top:1px solid #c9cbb0;padding:28px 0}ul{margin:12px 0 0;padding-left:22px}
     .note{background:#e9edda;border-left:4px solid #57744a;padding:18px;margin:20px 0 0}
+    .table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:590px;text-align:left}th,td{padding:12px;border-bottom:1px solid #c9cbb0;vertical-align:top}th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+    code{background:#e9edda;padding:2px 4px;overflow-wrap:anywhere}
     footer{background:#0d2d1e;color:#f4f0d6;padding:24px 0}footer a{color:inherit}
   </style>
 </head>
@@ -26,24 +28,52 @@
   <main class="shell">
     <p class="eyebrow">Mining · pool development</p>
     <h1>Catecash mining pool</h1>
-    <p class="lead">A Mac GPU client is being tested for shared mining. The public pool is not accepting miners yet.</p>
+    <p class="lead">Pool software is being developed as a separate service beside Catecash Zebra. Public pools are not accepting miners yet.</p>
     <p class="status" role="status">Status: closed to public mining</p>
+    <p>The <a href="https://pool.catecash.com/v1/status">HTTPS pool status endpoint</a> is live and reports whether the service is ready. It currently reports <code>ready: false</code> and <code>payouts_enabled: false</code>. This is a status page, not a mining connection URL; job and share requests are blocked.</p>
+    <section>
+      <h2>Pool choices under development</h2>
+      <div class="table-scroll"><table><thead><tr><th>Pool</th><th>Reward method</th><th>Connection</th><th>Status</th></tr></thead><tbody>
+        <tr><td>Proportional</td><td>Accepted shares in the block's round</td><td><code>https://pool.catecash.com</code> (reserved)</td><td>Closed</td></tr>
+        <tr><td>PPLNS</td><td>Recent accepted shares in a published window</td><td><code>https://pool.catecash.com</code> (reserved)</td><td>Closed</td></tr>
+      </tbody></table></div>
+      <p>These are separate reward plans in the prototype. One host can run both; additional hosts can operate independent pools. The address above is reserved for the first host and is not accepting mining connections. Additional public endpoints will be listed only after each service and its payouts are verified.</p>
+    </section>
     <section>
       <h2>What is ready</h2>
       <ul>
         <li>The native Apple Silicon miner has Solo and Pool modes.</li>
         <li>A local pool protocol test exercises job delivery and GPU share submission.</li>
-        <li>A development coordinator checks the node network, share hash, duplicate submissions, and Equihash solution.</li>
+        <li>A separate development coordinator checks the node network, share hash, duplicate submissions, and Equihash solution.</li>
       </ul>
+    </section>
+    <section>
+      <h2>How to join when a pool opens</h2>
+      <p>On an Apple Silicon Mac, follow the <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/GETTING_STARTED.md">Mac miner build and app guide</a>. In the Catecash Miner app, use these settings only after this page announces that the pool is open:</p>
+      <div class="table-scroll"><table><thead><tr><th>App field</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Mode</td><td>Pool</td></tr>
+        <tr><td>Network</td><td>Mainnet (<code>catecash-mainnet</code>)</td></tr>
+        <tr><td>Pool URL</td><td><code>https://pool.catecash.com</code> — the base URL, without <code>/v1/status</code>. Reserved; closed now.</td></tr>
+        <tr><td>Your payout address</td><td>Your own public Catecash mainnet transparent P2PKH address. Keep its private key off the pool.</td></tr>
+        <tr><td>Worker name</td><td>A name for this Mac: 1–32 letters, numbers, underscores, or hyphens.</td></tr>
+        <tr><td>Reward plan</td><td>Proportional or PPLNS; read the published rules before choosing.</td></tr>
+        <tr><td>RPC URL / RPC cookie file</td><td>Not used in Pool mode. Those fields are for Solo mode with your own node.</td></tr>
+      </tbody></table></div>
+      <ol>
+        <li>Read the pool's fee, payout minimum, payment schedule, share difficulty, and reorganization rules.</li>
+        <li>Enter the settings above, then select <strong>Test Pool</strong>. It must confirm the correct network and that the pool is ready.</li>
+        <li>Select <strong>Start Mining</strong> after the test succeeds. Watch accepted shares and the pool's published payment records. A submitted share is not a block or a payment.</li>
+      </ol>
+      <p class="note">The URL is reserved but closed. Wait until the <a href="https://pool.catecash.com/v1/status">status endpoint</a> reports <code>ready: true</code> and <code>payouts_enabled: true</code>, and this page announces the payout terms. Do not send a private key or RPC cookie to a pool.</p>
     </section>
     <section>
       <h2>Before miners can join</h2>
       <ul>
-        <li>Finish and test reward accounting, payout terms, and actual payouts.</li>
+        <li>Finish payout signing, chain reconciliation, payment receipts, and independent balance checks; publish terms for each pool.</li>
         <li>Rehearse multiple workers, stale jobs, node outages, and chain reorganizations.</li>
         <li>Publish a verified HTTPS pool URL and signed Mac app.</li>
       </ul>
-      <p class="note">Do not enter an unannounced pool URL or expect rewards from the development service. A valid Catecash transparent address is needed for future payouts; never give a pool your wallet private key.</p>
+      <p class="note">The development service is closed to public shares and does not pay miners.</p>
     </section>
     <section>
       <h2>Follow the work</h2>

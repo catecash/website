@@ -2,6 +2,8 @@
 
 [Get started with Codex](CODEX.md): installation, credentials, launch, and monitoring.
 
+[Project plan](docs/project-plan.md): near-term network, wallet, token, NFT, launchpad, and swap targets.
+
 ## Browser wallet downloads
 
 `dist/mine/` gives visitors a local devnet mining path and links to the Mac and Windows GPU miner GitHub guides. It explicitly distinguishes local development mining from the unopened public pool and public mining access.

@@ -5,6 +5,10 @@
     handle @checkout_api {
         reverse_proxy merch:3000
     }
+    @catedenity_api path /api/catedenity/*
+    handle @catedenity_api {
+        reverse_proxy catedenity:3000
+    }
     @verify_mainnet {
         path /verify/api/mainnet/status /verify/api/mainnet/blocks /verify/api/mainnet/block/13200
         method GET

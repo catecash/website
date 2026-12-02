@@ -28,8 +28,20 @@ services:
       - validator_expedited_price_id
     volumes:
       - merch-orders:/app/data
+  catedenity:
+    build:
+      context: .
+      dockerfile: Catedenity.Dockerfile
+    image: catecash-catedenity:local
+    restart: unless-stopped
+    environment:
+      SITE_ORIGIN: https://catecash.com
+      PROFILE_FILE: /app/data/profiles.json
+    volumes:
+      - catedenity-profiles:/app/data
 volumes:
   merch-orders:
+  catedenity-profiles:
 secrets:
   printify_api_key:
     file: ./secrets/printify_api_key
