@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir=/var/lib/catecash-deploy
+repo_url=https://github.com/catecash/website.git
+api_root=https://api.github.com/repos/catecash/website
+status_file="$state_dir/poller.status"
+
+exec 9>"$state_dir/poller.lock"
+flock -n 9 || exit 0
+
+record_status() {
+  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" > "$status_file"
+}
+
+current_commit="$(cat "$state_dir/current.commit")"
+target_commit="$(git ls-remote "$repo_url" refs/heads/main | awk 'NR == 1 { print $1 }')"
+if [[ ! "$target_commit" =~ ^[0-9a-f]{40}$ ]]; then
+  record_status "error invalid-main-ref"
+  exit 1
+fi
+if [[ "$target_commit" == "$current_commit" ]]; then
+  record_status "ok unchanged $target_commit"
+  exit 0
+fi
+
+tmp_dir="$(mktemp -d "$state_dir/poller.XXXXXXXX")"
+cleanup() {
+  rm -rf "$tmp_dir"
+}
+trap cleanup EXIT
+
+curl --fail --silent --show-error --location \
+  --header 'Accept: application/vnd.github+json' \
+  "$api_root/actions/runs?branch=main&event=push&per_page=10" \
+  --output "$tmp_dir/runs.json"
+run_id="$(python3 - "$tmp_dir/runs.json" "$target_commit" <<'PY'
+import json, sys
+with open(sys.argv[1]) as source:
+    runs = json.load(source)["workflow_runs"]
+for run in runs:
+    if run["head_sha"] == sys.argv[2] and run["path"].endswith("deploy-production.yml"):
+        print(run["id"])
+        break
+PY
+)"
+if [[ ! "$run_id" =~ ^[0-9]+$ ]]; then
+  record_status "waiting workflow-run $target_commit"
+  exit 0
+fi
+
+curl --fail --silent --show-error --location \
+  --header 'Accept: application/vnd.github+json' \
+  "$api_root/actions/runs/$run_id/jobs" \
+  --output "$tmp_dir/jobs.json"
+if ! python3 - "$tmp_dir/jobs.json" <<'PY'
+import json, sys
+with open(sys.argv[1]) as source:
+    jobs = json.load(source)["jobs"]
+raise SystemExit(0 if any(
+    job["name"] == "validate" and job["status"] == "completed" and job["conclusion"] == "success"
+    for job in jobs
+) else 1)
+PY
+then
+  record_status "waiting validation $target_commit run=$run_id"
+  exit 0
+fi
+
+curl --fail --silent --show-error --location \
+  "$api_root/tarball/$target_commit" \
+  --output "$tmp_dir/source.tar.gz"
+install -d -m 0700 "$tmp_dir/source" "$tmp_dir/release/stage"
+tar -xzf "$tmp_dir/source.tar.gz" --directory "$tmp_dir/source" \
+  --strip-components=1 --no-same-owner --no-same-permissions
+test -d "$tmp_dir/source/dist"
+if find "$tmp_dir/source/dist" -type l -o -type b -o -type c -o -type p -o -type s | grep -q .; then
+  record_status "error unsupported-dist-file $target_commit"
+  exit 1
+fi
+
+cp -R "$tmp_dir/source/dist" "$tmp_dir/release/stage/dist"
+(
+  cd "$tmp_dir/release/stage"
+  (cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > dist.sha256
+  find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > release.sha256
+  printf '%s\n' "$target_commit" > COMMIT_SHA
+  tar --create --gzip --file "$tmp_dir/release.tar.gz" \
+    COMMIT_SHA dist.sha256 release.sha256 dist
+)
+chown catecash-deploy:catecash-deploy "$tmp_dir/release.tar.gz"
+mv "$tmp_dir/release.tar.gz" "/home/catecash-deploy/incoming/$target_commit.tar.gz"
+/usr/local/sbin/catecash-deploy "$target_commit"
+record_status "ok deployed $target_commit run=$run_id"

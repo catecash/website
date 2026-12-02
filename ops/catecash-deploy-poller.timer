@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for validated catecash/website releases
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=3min
+RandomizedDelaySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

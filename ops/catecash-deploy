@@ -73,6 +73,16 @@ else
   exit 1
 fi
 
+marker="$stage/dist/.well-known/catecash-deployment.txt"
+if [[ -e "$marker" ]]; then
+  echo "Release must not provide the host-managed deployment marker." >&2
+  exit 1
+fi
+install -d -m 0755 "$(dirname "$marker")"
+printf '%s\n' "$commit" > "$marker"
+(cd "$stage" && sha256sum dist/.well-known/catecash-deployment.txt >> release.sha256)
+(cd "$stage/dist" && sha256sum ./.well-known/catecash-deployment.txt >> ../dist.sha256)
+
 cp "$site_dir/Caddyfile" "$stage/Caddyfile"
 cp "$site_dir/Dockerfile" "$stage/Dockerfile"
 docker build --pull --tag "catecash-web:release-$commit" "$stage"
