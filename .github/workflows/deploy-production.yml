@@ -29,6 +29,7 @@ jobs:
           git diff --check HEAD^
           node --check dist/main.js
           node --check dist/paper-wallet/wallet.js
+          python3 -m unittest -q test_stamp_audit_site.py
           python3 scripts/check-discovery.py
 
       - name: Test the production image in isolation
@@ -59,6 +60,14 @@ jobs:
             /skills/cate-cash-source-guide/SKILL.md; do
             curl --fail --silent --show-error "http://127.0.0.1:8766${route}" >/dev/null
           done
+
+          if [[ -f dist/mainnet-audit-release.json ]]; then
+            audit_report_id="$(python3 -c 'import json; print(json.load(open("dist/mainnet-audit-release.json"))["report_id"])')"
+            for route in /mainnet-audit/ "/mainnet-audit/${audit_report_id}/"; do
+              curl --fail --silent --show-error "http://127.0.0.1:8766${route}" >/dev/null
+            done
+            python3 scripts/stamp-audit-site.py dist/mainnet-audit
+          fi
 
           scripts/build-release-bundle.sh "$RUNNER_TEMP/release"
           docker cp "$container:/srv/." "$RUNNER_TEMP/served"

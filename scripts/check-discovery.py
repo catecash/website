@@ -50,4 +50,18 @@ if not re.fullmatch(r"[0-9a-f]{40}", release.get("commit", "")):
 if release.get("published_path") != "/mainnet-archive/":
     raise SystemExit("mainnet archive release has an invalid public path")
 
+audit_release_path = DIST / "mainnet-audit-release.json"
+if audit_release_path.exists():
+    audit_release = __import__("json").loads(audit_release_path.read_text())
+    if not re.fullmatch(r"[0-9a-f]{40}", audit_release.get("audit_commit", "")):
+        raise SystemExit("mainnet audit release has an invalid source commit")
+    report_id = audit_release.get("report_id", "")
+    if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}", report_id):
+        raise SystemExit("mainnet audit release has an invalid report ID")
+    if audit_release.get("published_path") != "/mainnet-audit/":
+        raise SystemExit("mainnet audit release has an invalid public path")
+    for route in ("/mainnet-audit/", f"/mainnet-audit/{report_id}/"):
+        if f"{ORIGIN}{route}" not in urls:
+            raise SystemExit(f"mainnet audit route is missing from sitemap: {route}")
+
 print(f"validated {len(urls)} sitemap URLs and 17 canonical HTML routes")

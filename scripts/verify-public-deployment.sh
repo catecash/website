@@ -20,6 +20,11 @@ routes=(
   /mainnet-archive/blocks/028/0028473.html
 )
 
+if [[ -f "$repo_dir/dist/mainnet-audit-release.json" ]]; then
+  audit_report_id="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["report_id"])' "$repo_dir/dist/mainnet-audit-release.json")"
+  routes+=(/mainnet-audit/ "/mainnet-audit/${audit_report_id}/")
+fi
+
 for route in "${routes[@]}"; do
   curl --fail --silent --show-error --retry 5 --retry-all-errors \
     --output "$tmp_dir/response" "${base_url}${route}"
@@ -37,6 +42,17 @@ grep -Fq '/main.js?v=faq-nav-20261202' "$tmp_dir/home.html"
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
   --output "$tmp_dir/main.js" "${base_url}/main.js?v=faq-nav-20261202"
 grep -Fq 'function showFaqImmediately()' "$tmp_dir/main.js"
+
+if [[ -n "${audit_report_id:-}" ]]; then
+  grep -Fq 'href="/mainnet-audit/">Mainnet audit</a>' "$tmp_dir/home.html"
+  for route in /mainnet-audit/ "/mainnet-audit/${audit_report_id}/"; do
+    curl --fail --silent --show-error --retry 5 --retry-all-errors \
+      --output "$tmp_dir/audit.html" "${base_url}${route}"
+    [[ "$(grep -Fc 'catecash-audit-analytics:gtm-nkvpl9h7-v1' "$tmp_dir/audit.html")" -eq 1 ]]
+    [[ "$(grep -Fc 'googletagmanager.com/gtm.js?id=GTM-NKVPL9H7' "$tmp_dir/audit.html")" -eq 1 ]]
+  done
+  grep -Fq 'PASSED' "$tmp_dir/audit.html"
+fi
 
 for skill in \
   cate-cash-basics \
