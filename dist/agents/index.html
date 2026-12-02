@@ -26,14 +26,14 @@
     <p class="eyebrow">CATECASH · AGENTS &amp; DEVELOPERS</p>
     <h1>Know the project. Read the source.</h1>
     <p class="intro">This page answers common questions about Catecash, identifies the repositories, and points to the maintained instructions for a local development mining rehearsal. It is plain HTML, so it works with a basic HTTP request and without JavaScript.</p>
-    <p class="status"><strong>Current status:</strong> Catecash mainnet is running on privately peered nodes. The <a href="https://scan.catecash.com">public explorer</a> shows live blocks, and the wallet gateway is available to compatible clients. Public node peering and mining are not open; consensus and release review continue. Devnet and testnet are separate test networks.</p>
+    <p class="status"><strong>Current status:</strong> Catecash mainnet is running on privately peered nodes. The <a href="https://scan.catecash.com">public explorer</a> shows live blocks, and the wallet gateway is available to compatible clients. A <a href="/pool/">public mining pool</a> accepts miners when its live payout status is ready. Public node peering remains closed; consensus and release review continue. Devnet and testnet are separate test networks.</p>
     <nav class="jump" aria-label="On this page"><a href="#status">Status and facts</a><a href="#repositories">Repositories</a><a href="#mining">How to mine locally</a><a href="#sources">Source rules</a></nav>
 
     <section id="status"><h2>What should an agent know first?</h2>
       <p><strong>What is Catecash?</strong> An independent Equihash digital currency. Its ongoing reward design draws on Dogecoin; the node starts from Zebra and targets Zcash feature parity, including shielded payments. It is not affiliated with Dogecoin, the Zcash Foundation, or Electric Coin Company.</p>
       <p><strong>What is implemented?</strong> The Catecash Zebra fork operates a privately peered mainnet with a public explorer and wallet gateway. Devnet and private testnet support separate rehearsals. Check the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/mainnet-checklist.md">mainnet checklist</a> for open release gates before describing broader access as ready.</p>
       <p><strong>What are the proposed economics?</strong> Equihash proof of work, a 25-second target, a continuing 5,000 CATE subsidy per publicly mineable block, no halving, no spendable premine, and no founder or team allocation. These are targets requiring final rules, tests, and review. See the <a href="https://github.com/catecash/zebra/blob/main/docs/catecash/protocol-plan.md">protocol plan</a>.</p>
-      <p><strong>Can a user mine on mainnet?</strong> Mainnet mining is active on private peers. Public mining access is not open. The <a href="/mine/">mining guide</a> links to Mac and Windows GPU miner repositories for a local devnet run; it is not a route to mainnet rewards.</p>
+      <p><strong>Can a user mine on mainnet?</strong> Yes, through the <a href="/pool/">public pool</a> when live status reports payouts enabled. The <a href="/mine/">mining guide</a> links to Mac and Windows GPU miner repositories and local devnet steps. Public P2P peering remains closed.</p>
     </section>
 
     <section id="repositories"><h2>Which repository does what?</h2><p>For the complete plain-English inventory, including mining apps, browser wallets, operations, and upstream references, see the <a href="/repositories/">repository directory</a>.</p><p>These links point to source repositories. Read each README and its status notes before claiming a feature is released.</p>
@@ -63,8 +63,8 @@
       <pre><code>target/debug/zebrad -c configs/catecash-devnet-peer.toml start
 # In a second terminal:
 target/debug/zebrad -c configs/catecash-devnet-miner.toml start</code></pre>
-      <p><strong>What about external miners?</strong> The development node documents <code>getblocktemplate</code> and <code>submitblock</code> for an Equihash miner. Follow its authenticated RPC and network guidance; there is no public mining endpoint advertised here.</p>
-      <p><strong>What about testnet or mainnet?</strong> The testnet is a private rehearsal. Mainnet is running on private peers with a public explorer and wallet gateway; public P2P and mining remain closed. Do not reuse devnet keys, genesis data, or sample addresses on mainnet.</p>
+      <p><strong>What about external miners?</strong> Use the <a href="/pool/">public HTTPS pool</a> with your own mainnet payout address; its page lists the connection settings and terms. Direct node RPC remains private.</p>
+      <p><strong>What about testnet or mainnet?</strong> The testnet is a private rehearsal. Mainnet runs on private peers with a public explorer, wallet gateway, and mining pool; public P2P peering remains closed. Do not reuse devnet keys, genesis data, or sample addresses on mainnet.</p>
     </section>
 
     <section id="sources"><h2>How should agents use and cite this information?</h2>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catecash mining pool status, planned pool choices, and how miners will join after public launch.">
+  <meta name="description" content="Catecash public mining pool connection settings, reward plans, and payout terms.">
   <link rel="canonical" href="https://catecash.com/pool/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <title>Mining pool status | Catecash</title>
@@ -26,58 +26,50 @@
 <body>
   <header><div class="shell"><a href="/">&lt; catecash &gt;</a></div></header>
   <main class="shell">
-    <p class="eyebrow">Mining · pool development</p>
+    <p class="eyebrow">Mining · public pool</p>
     <h1>Catecash mining pool</h1>
-    <p class="lead">Pool software is being developed as a separate service beside Catecash Zebra. Public pools are not accepting miners yet.</p>
-    <p class="status" role="status">Status: closed to public mining</p>
-    <p>The <a href="https://pool.catecash.com/v1/status">HTTPS pool status endpoint</a> is live and reports whether the service is ready. It currently reports <code>ready: false</code> and <code>payouts_enabled: false</code>. This is a status page, not a mining connection URL; job and share requests are blocked.</p>
+    <p class="lead">The first Catecash pool runs as a separate service beside Zebra. It accepts mainnet GPU miners through HTTPS when its <a href="https://pool.catecash.com/v1/status">live status</a> reports <code>ready: true</code> and <code>payouts_enabled: true</code>.</p>
+    <p class="status" role="status">Pool 1: check live status before connecting</p>
+    <p>Pool URL: <code>https://pool.catecash.com</code>. Use the base URL in Pool mode. The status URL is for checking availability; it is not the mining connection URL.</p>
     <section>
-      <h2>Pool choices under development</h2>
+      <h2>Pool choices</h2>
       <div class="table-scroll"><table><thead><tr><th>Pool</th><th>Reward method</th><th>Connection</th><th>Status</th></tr></thead><tbody>
-        <tr><td>Proportional</td><td>Accepted shares in the block's round</td><td><code>https://pool.catecash.com</code> (reserved)</td><td>Closed</td></tr>
-        <tr><td>PPLNS</td><td>Recent accepted shares in a published window</td><td><code>https://pool.catecash.com</code> (reserved)</td><td>Closed</td></tr>
+        <tr><td>Proportional</td><td>Accepted proportional shares since the previous proportional block</td><td><code>https://pool.catecash.com</code></td><td>Check live status</td></tr>
+        <tr><td>PPLNS</td><td>Last 1,000 accepted PPLNS shares when a PPLNS block is found</td><td><code>https://pool.catecash.com</code></td><td>Check live status</td></tr>
       </tbody></table></div>
-      <p>These are separate reward plans in the prototype. One host can run both; additional hosts can operate independent pools. The address above is reserved for the first host and is not accepting mining connections. Additional public endpoints will be listed only after each service and its payouts are verified.</p>
+      <p>Both reward plans run on one host with separate share accounting. A block found under one plan pays that plan's shares. Additional independent pool hosts will be listed here after their signer and payment path are verified.</p>
     </section>
     <section>
-      <h2>What is ready</h2>
+      <h2>Payout terms</h2>
       <ul>
-        <li>The native Apple Silicon miner has Solo and Pool modes.</li>
-        <li>A local pool protocol test exercises job delivery and GPU share submission.</li>
-        <li>A separate development coordinator checks the node network, share hash, duplicate submissions, and Equihash solution.</li>
+        <li>Operator fee: 1% of each pool-found block reward. The remaining 99% is allocated to miners by the selected plan.</li>
+        <li>Coinbase rewards must mature for 240 blocks. The pool then sweeps each recorded reward into its shielded payment wallet and waits for confirmation before paying miners.</li>
+        <li>Payments are scheduled daily for balances of at least 1 CATE, after the reward is mature and funded. They go to the transparent mainnet payout address you enter. The first payment cannot occur until a pool block is found and matures.</li>
+        <li>Orphaned blocks do not pay. If a transaction result is uncertain, payments pause for reconciliation rather than risking a duplicate payment. Network payment fees are covered from the operator share.</li>
       </ul>
     </section>
     <section>
-      <h2>How to join when a pool opens</h2>
-      <p>On an Apple Silicon Mac, follow the <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/GETTING_STARTED.md">Mac miner build and app guide</a>. In the Catecash Miner app, use these settings only after this page announces that the pool is open:</p>
+      <h2>How to join</h2>
+      <p>On an Apple Silicon Mac, follow the <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/GETTING_STARTED.md">Mac miner build and app guide</a>. In the Catecash Miner app, use these settings when live status shows the pool is ready:</p>
       <div class="table-scroll"><table><thead><tr><th>App field</th><th>Value</th></tr></thead><tbody>
         <tr><td>Mode</td><td>Pool</td></tr>
         <tr><td>Network</td><td>Mainnet (<code>catecash-mainnet</code>)</td></tr>
-        <tr><td>Pool URL</td><td><code>https://pool.catecash.com</code> — the base URL, without <code>/v1/status</code>. Reserved; closed now.</td></tr>
+        <tr><td>Pool URL</td><td><code>https://pool.catecash.com</code> — the base URL, without <code>/v1/status</code>.</td></tr>
         <tr><td>Your payout address</td><td>Your own public Catecash mainnet transparent P2PKH address. Keep its private key off the pool.</td></tr>
         <tr><td>Worker name</td><td>A name for this Mac: 1–32 letters, numbers, underscores, or hyphens.</td></tr>
         <tr><td>Reward plan</td><td>Proportional or PPLNS; read the published rules before choosing.</td></tr>
         <tr><td>RPC URL / RPC cookie file</td><td>Not used in Pool mode. Those fields are for Solo mode with your own node.</td></tr>
       </tbody></table></div>
       <ol>
-        <li>Read the pool's fee, payout minimum, payment schedule, share difficulty, and reorganization rules.</li>
+        <li>Read the payout terms above and create your own backed-up mainnet payout address.</li>
         <li>Enter the settings above, then select <strong>Test Pool</strong>. It must confirm the correct network and that the pool is ready.</li>
         <li>Select <strong>Start Mining</strong> after the test succeeds. Watch accepted shares and the pool's published payment records. A submitted share is not a block or a payment.</li>
       </ol>
-      <p class="note">The URL is reserved but closed. Wait until the <a href="https://pool.catecash.com/v1/status">status endpoint</a> reports <code>ready: true</code> and <code>payouts_enabled: true</code>, and this page announces the payout terms. Do not send a private key or RPC cookie to a pool.</p>
-    </section>
-    <section>
-      <h2>Before miners can join</h2>
-      <ul>
-        <li>Finish payout signing, chain reconciliation, payment receipts, and independent balance checks; publish terms for each pool.</li>
-        <li>Rehearse multiple workers, stale jobs, node outages, and chain reorganizations.</li>
-        <li>Publish a verified HTTPS pool URL and signed Mac app.</li>
-      </ul>
-      <p class="note">The development service is closed to public shares and does not pay miners.</p>
+      <p class="note">Do not mine if <a href="https://pool.catecash.com/v1/status">live status</a> reports <code>ready: false</code> or <code>payouts_enabled: false</code>. Never send a private key or RPC cookie to the pool.</p>
     </section>
     <section>
       <h2>Follow the work</h2>
-      <p>Read the <a href="/mine/">local devnet mining guide</a> for Mac and Windows source links, and check this page for the public pool launch status.</p>
+      <p>Read the <a href="/mine/">mining guide</a> for Mac and Windows source links. This first pool is an experimental service; accepted shares are recorded, and rewards become payable only after a pool block is mined, matures, and reaches the shielded payment wallet.</p>
     </section>
   </main>
   <footer><div class="shell"><a href="/">Catecash home</a></div></footer>

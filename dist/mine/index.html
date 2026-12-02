@@ -19,7 +19,7 @@
     <p class="eyebrow">CATECASH · GETTING STARTED</p>
     <h1>Mine with Codex, step by step.</h1>
     <p class="intro">Use these prompts in <a href="https://openai.com/codex/">Codex</a> to download the open-source projects, build a miner, run your own Catecash Zebra node, and test its RPC connection. Start on <strong>devnet</strong> so you can verify every step.</p>
-    <p class="status"><strong>Current status:</strong> Mainnet mining is active on privately peered nodes; public mining access and the public pool are not open. These steps use local development mining; devnet coins are test assets. Check <a href="/pool/">pool status</a> for updates.</p>
+    <p class="status"><strong>Current status:</strong> The public mainnet pool is available when its live status reports payouts enabled. Mainnet node peering remains private. These steps also cover local development mining; devnet coins are test assets. See <a href="/pool/">pool settings and payout terms</a> before connecting.</p>
     <nav class="quick-links" aria-label="On this page"><a href="#prepare">Prepare</a><a href="#mac">Mac</a><a href="#windows">Windows</a><a href="#host">Your own host and RPC</a><a href="#pool">Pools</a><a href="#wallet">Wallet test</a></nav>
 
     <section id="prepare"><h2>1. Prepare source and a payout address</h2>
@@ -73,7 +73,7 @@ python3 preflight.py --rpc-url http://127.0.0.1:34342 \
       <p>The Mac miner has experimental Pool mode. The <a href="https://github.com/catecash/catecash-gpu-miner/blob/main/POOL_PLAN.md">pool plan</a>, loopback development coordinator, verifier, and accounting tests are available in source. The coordinator does <strong>not</strong> pay miners, and no public pool URL has been published. Do not deploy the development coordinator as a paying public pool.</p>
       <p class="prompt-label">Prompt 5 · local pool rehearsal</p>
       <pre><code>Read catecash-gpu-miner/POOL_PLAN.md, README.md, pool_server.py, and the pool test instructions. On local devnet only, run the documented pool mock and verifier/accounting tests. Explain what job delivery, share validation, and accounting prove, and identify the missing payout and public launch work. Keep the coordinator on loopback, use no real wallet key or mainnet funds, and do not present mock shares as paid mining. Show how to stop and clean up the test.</code></pre>
-      <p>The <a href="/pool/">pool status page</a> lists the proportional and PPLNS plans under development and the steps for joining after launch. Each verified public pool will have its own HTTPS URL and payout terms. A pool should need your public payout address and worker name, never your private key.</p>
+      <p>The <a href="/pool/">public pool page</a> lists the proportional and PPLNS plans, HTTPS URL, payout terms, and Mac connection settings. Check live status before mining. A pool needs your public payout address and worker name, never your private key.</p>
     </section>
 
     <section id="wallet"><h2>5. Try the wallet and join the community</h2>
