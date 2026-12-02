@@ -62,7 +62,7 @@ jobs:
 
           scripts/build-release-bundle.sh "$RUNNER_TEMP/release"
           docker cp "$container:/srv/." "$RUNNER_TEMP/served"
-          (cd "$RUNNER_TEMP/served" && sha256sum --check "$RUNNER_TEMP/release/dist.sha256")
+          (cd "$RUNNER_TEMP/served" && sha256sum --check "$RUNNER_TEMP/release/stage/dist.sha256")
 
   deploy:
     needs: validate
