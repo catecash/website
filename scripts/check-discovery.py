@@ -56,8 +56,11 @@ if audit_release_path.exists():
     if not re.fullmatch(r"[0-9a-f]{40}", audit_release.get("audit_commit", "")):
         raise SystemExit("mainnet audit release has an invalid source commit")
     report_id = audit_release.get("report_id", "")
-    if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}", report_id):
+    if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}(?:-failed)?", report_id):
         raise SystemExit("mainnet audit release has an invalid report ID")
+    status = audit_release.get("status")
+    if status not in {"passed", "failed"} or (status == "failed") != report_id.endswith("-failed"):
+        raise SystemExit("mainnet audit release status does not match its report ID")
     if audit_release.get("published_path") != "/mainnet-audit/":
         raise SystemExit("mainnet audit release has an invalid public path")
     for route in ("/mainnet-audit/", f"/mainnet-audit/{report_id}/"):

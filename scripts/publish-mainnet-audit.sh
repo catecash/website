@@ -24,7 +24,7 @@ git -C "$tmp" remote add origin "$audit_url"
 git -C "$tmp" fetch -q --depth=1 origin "$audit_commit"
 git -C "$tmp" checkout -q --detach FETCH_HEAD
 
-read -r report_id height block_hash report_path < <(python3 - "$tmp/reports/latest.json" <<'PY'
+read -r report_id height block_hash status report_path < <(python3 - "$tmp/reports/latest.json" <<'PY'
 import json, re, sys
 from pathlib import Path
 
@@ -33,13 +33,16 @@ report_id = metadata.get("report_id", "")
 height = metadata.get("height")
 block_hash = metadata.get("block_hash", "")
 path = metadata.get("path", "")
-if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}", report_id):
+status = metadata.get("status", "")
+if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}(?:-failed)?", report_id):
     raise SystemExit("invalid audit report ID")
 if not isinstance(height, int) or height < 0 or not re.fullmatch(r"[0-9a-f]{64}", block_hash):
     raise SystemExit("invalid audit snapshot metadata")
+if status not in {"passed", "failed"} or (status == "failed") != report_id.endswith("-failed"):
+    raise SystemExit("audit status does not match its immutable report ID")
 if path != f"reports/{report_id}/index.html":
     raise SystemExit("audit report path does not match its immutable ID")
-print(report_id, height, block_hash, path)
+print(report_id, height, block_hash, status, path)
 PY
 )
 [[ -f "$tmp/$report_path" && -f "$tmp/reports/index.html" ]] || {
@@ -55,7 +58,7 @@ cp "$tmp/$report_path" "$repo/dist/mainnet-audit/$report_id/index.html"
 python3 "$repo/scripts/stamp-audit-site.py" "$repo/dist/mainnet-audit"
 
 python3 - "$repo/dist/mainnet-audit-release.json" "$audit_commit" "$report_id" \
-  "$height" "$block_hash" "$source_report_sha256" <<'PY'
+  "$height" "$block_hash" "$status" "$source_report_sha256" <<'PY'
 import json, sys
 from pathlib import Path
 
@@ -64,7 +67,8 @@ release = {
     "report_id": sys.argv[3],
     "height": int(sys.argv[4]),
     "block_hash": sys.argv[5],
-    "source_report_sha256": sys.argv[6],
+    "status": sys.argv[6],
+    "source_report_sha256": sys.argv[7],
     "published_path": "/mainnet-audit/",
     "analytics_transform": "gtm-nkvpl9h7-v1",
 }
@@ -98,7 +102,7 @@ PY
 python3 "$repo/scripts/check-discovery.py"
 git -C "$repo" add dist/mainnet-audit dist/mainnet-audit-release.json dist/sitemap.xml
 git -C "$repo" diff --cached --check
-git -C "$repo" commit -m "Publish mainnet audit at height $height"
+git -C "$repo" commit -m "Publish ${status^^} mainnet audit at height $height"
 git -C "$repo" push origin HEAD:main
 printf 'published audit %s from %s at website commit %s\n' \
   "$report_id" "$audit_commit" "$(git -C "$repo" rev-parse HEAD)"

@@ -22,6 +22,7 @@ routes=(
 
 if [[ -f "$repo_dir/dist/mainnet-audit-release.json" ]]; then
   audit_report_id="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["report_id"])' "$repo_dir/dist/mainnet-audit-release.json")"
+  audit_status="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$repo_dir/dist/mainnet-audit-release.json")"
   routes+=(/mainnet-audit/ "/mainnet-audit/${audit_report_id}/")
 fi
 
@@ -51,7 +52,7 @@ if [[ -n "${audit_report_id:-}" ]]; then
     [[ "$(grep -Fc 'catecash-audit-analytics:gtm-nkvpl9h7-v1' "$tmp_dir/audit.html")" -eq 1 ]]
     [[ "$(grep -Fc 'googletagmanager.com/gtm.js?id=GTM-NKVPL9H7' "$tmp_dir/audit.html")" -eq 1 ]]
   done
-  grep -Fq 'PASSED' "$tmp_dir/audit.html"
+  grep -Fq ">${audit_status^^}<" "$tmp_dir/audit.html"
 fi
 
 for skill in \
