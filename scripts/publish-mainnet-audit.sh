@@ -18,13 +18,13 @@ published_main="$(git ls-remote "$audit_url" refs/heads/main | awk '{print $1}')
 }
 
 tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+trap 'rm -r "$tmp"' EXIT
 git -C "$tmp" init -q
 git -C "$tmp" remote add origin "$audit_url"
 git -C "$tmp" fetch -q --depth=1 origin "$audit_commit"
 git -C "$tmp" checkout -q --detach FETCH_HEAD
 
-read -r report_id height block_hash status report_path < <(python3 - "$tmp/reports/latest.json" <<'PY'
+audit_metadata="$(python3 - "$tmp/reports/latest.json" <<'PY'
 import json, re, sys
 from pathlib import Path
 
@@ -44,21 +44,24 @@ if path != f"reports/{report_id}/index.html":
     raise SystemExit("audit report path does not match its immutable ID")
 print(report_id, height, block_hash, status, path)
 PY
-)
+)"
+read -r report_id height block_hash audit_status report_path <<<"$audit_metadata"
 [[ -f "$tmp/$report_path" && -f "$tmp/reports/index.html" ]] || {
   echo "published audit snapshot is incomplete" >&2
   exit 1
 }
 
 source_report_sha256="$(shasum -a 256 "$tmp/$report_path" | awk '{print $1}')"
-rm -rf "$repo/dist/mainnet-audit"
+if [[ -d "$repo/dist/mainnet-audit" ]]; then
+  rm -r "$repo/dist/mainnet-audit"
+fi
 mkdir -p "$repo/dist/mainnet-audit/$report_id"
 cp "$tmp/reports/index.html" "$repo/dist/mainnet-audit/index.html"
 cp "$tmp/$report_path" "$repo/dist/mainnet-audit/$report_id/index.html"
 python3 "$repo/scripts/stamp-audit-site.py" "$repo/dist/mainnet-audit"
 
 python3 - "$repo/dist/mainnet-audit-release.json" "$audit_commit" "$report_id" \
-  "$height" "$block_hash" "$status" "$source_report_sha256" <<'PY'
+  "$height" "$block_hash" "$audit_status" "$source_report_sha256" <<'PY'
 import json, sys
 from pathlib import Path
 
@@ -102,7 +105,7 @@ PY
 python3 "$repo/scripts/check-discovery.py"
 git -C "$repo" add dist/mainnet-audit dist/mainnet-audit-release.json dist/sitemap.xml
 git -C "$repo" diff --cached --check
-git -C "$repo" commit -m "Publish ${status^^} mainnet audit at height $height"
+git -C "$repo" commit -m "Publish ${audit_status^^} mainnet audit at height $height"
 git -C "$repo" push origin HEAD:main
 printf 'published audit %s from %s at website commit %s\n' \
   "$report_id" "$audit_commit" "$(git -C "$repo" rev-parse HEAD)"
