@@ -1,9 +1,0 @@
-{
-  "name": "catecash-swap-liquidity",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@solana/addresses": "8.6.0",
-    "@solana/codecs-strings": "8.6.0"
-  }
-}
