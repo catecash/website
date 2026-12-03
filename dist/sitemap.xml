@@ -22,6 +22,7 @@
   <url><loc>https://catecash.com/faucet/testnet/</loc></url>
   <!-- BEGIN mainnet-audit-release -->
   <url><loc>https://catecash.com/mainnet-audit/</loc></url>
+  <url><loc>https://catecash.com/mainnet-audit/29006-002019dc3d0b7734-expanded/</loc></url>
   <url><loc>https://catecash.com/mainnet-audit/29006-002019dc3d0b7734-failed/</loc></url>
   <!-- END mainnet-audit-release -->
 </urlset>
