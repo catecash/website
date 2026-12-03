@@ -34,11 +34,16 @@ height = metadata.get("height")
 block_hash = metadata.get("block_hash", "")
 path = metadata.get("path", "")
 status = metadata.get("status", "")
-if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}(?:-failed)?", report_id):
+if not re.fullmatch(r"[0-9]+-[0-9a-f]{16}(?:-failed|-expanded)?", report_id):
     raise SystemExit("invalid audit report ID")
 if not isinstance(height, int) or height < 0 or not re.fullmatch(r"[0-9a-f]{64}", block_hash):
     raise SystemExit("invalid audit snapshot metadata")
-if status not in {"passed", "failed"} or (status == "failed") != report_id.endswith("-failed"):
+valid_ids = {
+    "passed": not report_id.endswith(("-failed", "-expanded")),
+    "failed": report_id.endswith("-failed"),
+    "completed_with_current_source_failure": report_id.endswith("-expanded"),
+}
+if status not in valid_ids or not valid_ids[status]:
     raise SystemExit("audit status does not match its immutable report ID")
 if path != f"reports/{report_id}/index.html":
     raise SystemExit("audit report path does not match its immutable ID")
@@ -52,9 +57,6 @@ read -r report_id height block_hash audit_status report_path <<<"$audit_metadata
 }
 
 source_report_sha256="$(shasum -a 256 "$tmp/$report_path" | awk '{print $1}')"
-if [[ -d "$repo/dist/mainnet-audit" ]]; then
-  rm -r "$repo/dist/mainnet-audit"
-fi
 mkdir -p "$repo/dist/mainnet-audit/$report_id"
 cp "$tmp/reports/index.html" "$repo/dist/mainnet-audit/index.html"
 cp "$tmp/$report_path" "$repo/dist/mainnet-audit/$report_id/index.html"
@@ -78,19 +80,25 @@ release = {
 Path(sys.argv[1]).write_text(json.dumps(release, indent=2) + "\n")
 PY
 
-python3 - "$repo/dist/sitemap.xml" "$report_id" <<'PY'
+python3 - "$repo/dist/sitemap.xml" "$repo/dist/mainnet-audit" <<'PY'
 import sys
 from pathlib import Path
 
 path = Path(sys.argv[1])
-report_id = sys.argv[2]
+audit_root = Path(sys.argv[2])
 text = path.read_text()
 start = "  <!-- BEGIN mainnet-audit-release -->"
 end = "  <!-- END mainnet-audit-release -->"
+report_ids = sorted(
+    page.parent.name for page in audit_root.glob("*/index.html")
+)
 block = "\n".join([
     start,
     "  <url><loc>https://catecash.com/mainnet-audit/</loc></url>",
-    f"  <url><loc>https://catecash.com/mainnet-audit/{report_id}/</loc></url>",
+    *[
+        f"  <url><loc>https://catecash.com/mainnet-audit/{report_id}/</loc></url>"
+        for report_id in report_ids
+    ],
     end,
 ])
 if start in text:

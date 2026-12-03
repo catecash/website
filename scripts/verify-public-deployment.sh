@@ -45,7 +45,11 @@ curl --fail --silent --show-error --retry 5 --retry-all-errors \
 grep -Fq 'function showFaqImmediately()' "$tmp_dir/main.js"
 
 if [[ -n "${audit_report_id:-}" ]]; then
-  audit_status_upper="$(printf '%s' "$audit_status" | tr '[:lower:]' '[:upper:]')"
+  if [[ "$audit_status" == completed_with_current_source_failure ]]; then
+    audit_status_upper="COMPLETED WITH CURRENT-SOURCE FAILURE"
+  else
+    audit_status_upper="$(printf '%s' "$audit_status" | tr '[:lower:]' '[:upper:]')"
+  fi
   grep -Fq 'href="/mainnet-audit/">Mainnet audit</a>' "$tmp_dir/home.html"
   for route in /mainnet-audit/ "/mainnet-audit/${audit_report_id}/"; do
     curl --fail --silent --show-error --retry 5 --retry-all-errors \
