@@ -10,7 +10,7 @@ Use this skill to prepare an official GPU miner, verify the hardware and connect
 
 ## Select the mining path
 
-1. Public mainnet mining uses the HTTPS pool, not public node P2P or direct public RPC. Apply the `cate-cash-pool-mining` workflow and check live pool readiness first.
+1. Public mainnet mining uses the HTTPS pool. Apply the `cate-cash-pool-mining` workflow and check live pool readiness first.
 2. Solo mining requires the user's own compatible, synchronized Zebra node and private RPC access. Keep HTTP RPC on loopback; use HTTPS for a remote endpoint.
 3. Local development should use `catecash-devnet` and a payout address created for devnet only.
 

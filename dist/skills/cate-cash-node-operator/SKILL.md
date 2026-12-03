@@ -6,13 +6,13 @@ homepage: https://github.com/catecash/zebra
 
 # cate cash node operator
 
-Use this skill for node setup and local devnet rehearsals. Do not imply that the public can peer with the privately operated mainnet or testnet.
+Use this skill for node setup and local devnet rehearsals. Confirm network and endpoint access against the current operator documentation.
 
 ## Choose the environment
 
 1. Default learning and validation work to a fresh local `catecash-devnet` rehearsal.
 2. Treat testnet as a private rehearsal network unless current operator documentation grants access.
-3. Treat mainnet P2P and RPC as private operator infrastructure. A public explorer, wallet gateway, or mining pool does not imply public node access.
+3. Use only the mainnet operator endpoints documented for your role, and keep node RPC private.
 4. Before any non-local operation, read the current `mainnet-checklist.md`, `mainnet-runbook.md`, network contract, and deployment notes under https://github.com/catecash/zebra/tree/main/docs/catecash. Report open gates and contradictions.
 
 ## Prepare a local devnet payout key

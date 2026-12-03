@@ -13,7 +13,7 @@ Use this skill when someone is new to cate cash, asks which network or wallet to
 1. Ask what they intend to do: learn, inspect the chain, test locally, use a wallet, mine through the public pool, develop against testnet, or operate infrastructure.
 2. Determine whether value is expected to be real. Never let a network name remain implicit when funds, mining rewards, addresses, or keys are involved.
 3. State the boundary before giving commands:
-   - `catecash-mainnet` is the live private-peer chain exposed through public explorer and wallet services. Public P2P peering is closed.
+   - `catecash-mainnet` is the live chain with a public explorer and wallet gateway.
    - The public mainnet pool is a separate HTTPS service. It is usable only when its live status reports both `ready: true` and `payouts_enabled: true`.
    - `catecash-testnet` is a private rehearsal network. Do not assume public P2P access.
    - `catecash-devnet` is for development and local rehearsals. Its assets have no mainnet value.
@@ -38,7 +38,7 @@ Use this skill when someone is new to cate cash, asks which network or wallet to
 
 ## Report clearly
 
-Include the selected network, the live endpoint checked, the observed status and time, the wallet or explorer used, and any access limitation. Label devnet and testnet results as test assets. Never imply that private mainnet peering is publicly available.
+Include the selected network, the live endpoint checked, the observed status and time, the wallet or explorer used, and any access limitation. Label devnet and testnet results as test assets. Verify access against current operator documentation before recommending a service.
 
 ## Canonical references
 

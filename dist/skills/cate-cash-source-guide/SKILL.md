@@ -44,4 +44,4 @@ Use this skill when locating official code or documentation, checking a claim, s
 
 ## Report
 
-Provide a source map with the task, selected repository or endpoint, revision or observation time, supported claim, and limitation. Explicitly distinguish public mainnet pool access, private mainnet P2P, private testnet, and local devnet.
+Provide a source map with the task, selected repository or endpoint, revision or observation time, supported claim, and limitation. Explicitly distinguish public mainnet pool access, operator-documented endpoints, private testnet, and local devnet.

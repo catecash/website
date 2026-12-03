@@ -1,6 +1,6 @@
 # cate cash
 
-> cate cash mainnet is running on privately peered nodes. Its public explorer and wallet gateway are live. The public mining pool accepts miners when its live status reports payouts enabled; public node peering remains closed. Devnet and testnet are separate test networks.
+> cate cash mainnet is running. Its public explorer and wallet gateway are live. The public mining pool accepts miners when its live status reports payouts enabled. Devnet and testnet are separate test networks.
 
 ## Start here
 - [Project overview and FAQ](https://catecash.com/): concept, proposed economics, network directory, and concise questions and answers.
@@ -23,4 +23,4 @@
 - [Devnet mining instructions](https://github.com/catecash/zebra/blob/main/docs/catecash/devnet-mining.md): local key generation and miner setup.
 - [Protocol plan](https://github.com/catecash/zebra/blob/main/docs/catecash/protocol-plan.md): proposed parameters and unresolved work.
 
-Distinguish the running private-peer mainnet from open public peering and mining. Do not describe devnet or testnet balances as mainnet funds. Read linked repository documentation before operating software.
+Verify service availability using the listed endpoints and current operator documentation. Do not describe devnet or testnet balances as mainnet funds. Read linked repository documentation before operating software.
