@@ -8,7 +8,7 @@
 
 `dist/mine/` gives visitors a local devnet mining path and links to the Mac and Windows GPU miner GitHub guides. It explicitly distinguishes local development mining from the unopened public pool and public mining access.
 
-`dist/wallet/` lists separate alpha packages and installation steps for Chrome, Brave, Firefox, and Safari. The Safari ZIP is a temporary macOS developer preview, not a signed app release. Each `dist/downloads/catecash-wallet-<browser>-0.1.0.zip` packages the corresponding tracked `../source/catecash-<browser>-wallet/dist/` with `manifest.json` at its root. Rebuild and test each extension, replace its ZIP, update its version and SHA-256 on the wallet page, and verify the extracted package before deployment. Mainnet sending is disabled on all four packages.
+`dist/wallet/` lists separate alpha packages and installation steps for Chrome, Brave, Firefox, and Safari. The Safari ZIP is a temporary macOS developer preview. Versioned archives in `dist/downloads/` package each browser’s built extension with `manifest.json` at the ZIP root. The wallet page links to each current package and its checksum. Rebuild and test the extension from a clean source revision, then verify the extracted package before publishing.
 
 The separate `faucet/` application is live on all three networks: [devnet](https://catecash.com/faucet/devnet/), [testnet](https://catecash.com/faucet/testnet/), and [mainnet](https://faucet.catecash.com/). Its own README documents Turnstile, claim limits, dedicated payout signers, private routing, and hosting.
 
