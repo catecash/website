@@ -45,6 +45,7 @@ curl --fail --silent --show-error --retry 5 --retry-all-errors \
 grep -Fq 'function showFaqImmediately()' "$tmp_dir/main.js"
 
 if [[ -n "${audit_report_id:-}" ]]; then
+  audit_status_upper="$(printf '%s' "$audit_status" | tr '[:lower:]' '[:upper:]')"
   grep -Fq 'href="/mainnet-audit/">Mainnet audit</a>' "$tmp_dir/home.html"
   for route in /mainnet-audit/ "/mainnet-audit/${audit_report_id}/"; do
     curl --fail --silent --show-error --retry 5 --retry-all-errors \
@@ -52,7 +53,7 @@ if [[ -n "${audit_report_id:-}" ]]; then
     [[ "$(grep -Fc 'catecash-audit-analytics:gtm-nkvpl9h7-v1' "$tmp_dir/audit.html")" -eq 1 ]]
     [[ "$(grep -Fc 'googletagmanager.com/gtm.js?id=GTM-NKVPL9H7' "$tmp_dir/audit.html")" -eq 1 ]]
   done
-  grep -Fq ">${audit_status^^}<" "$tmp_dir/audit.html"
+  grep -Fq ">${audit_status_upper}<" "$tmp_dir/audit.html"
 fi
 
 for skill in \
