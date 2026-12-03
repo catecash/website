@@ -1,0 +1,5 @@
+# Inside the existing route for catecash.com and www.catecash.com, before
+# the catch-all reverse proxy. The backend admits GET only.
+handle /swap/api/liquidity {
+	reverse_proxy 127.0.0.1:8092
+}

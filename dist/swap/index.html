@@ -47,7 +47,16 @@
       </div>
       <p class="price-status" id="price-status" role="status" aria-live="polite">Checking DEX Screener for an exact-mint quote…</p>
       <p><a id="price-source" href="https://dexscreener.com/solana/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">View source on DEX Screener</a></p>
-      <p><small>Reference only. This page does not assert liquidity, depth, slippage, executable size, or swap availability.</small></p>
+      <p><small>Reference prices do not indicate a tradable amount.</small></p>
+    </section>
+
+    <section class="swap-card" aria-labelledby="liquidity-title">
+      <h2 id="liquidity-title">Swap liquidity: CATE → Solana Catecoin</h2>
+      <p>Total Catecoin across eligible funded offers in the iOS wallet’s Solana swap contract. Each offer fills separately.</p>
+      <div role="status">
+        <strong class="price-value" id="catecoin-liquidity">Checking…</strong>
+        <p class="price-status" id="liquidity-status">Checking finalized Solana offers…</p>
+      </div>
     </section>
 
     <section aria-labelledby="how-title">
@@ -57,7 +66,7 @@
         <li>A taker verifies the funded offer, locks 1 transparent CATE on the cate cash chain, and saves a signed refund and encrypted recovery backup.</li>
         <li>The two parties complete the claims across the chains. If a swap cannot complete, the design includes deadlines and refund paths.</li>
       </ol>
-      <p class="swap-note"><strong>Status:</strong> New Mainnet Catecoin orders are disabled. The Chrome wallet flow has not passed a live wallet swap, and there is no public production bridge or redemption. Do not send either asset to an address expecting an automatic conversion.</p>
+      <p class="swap-note"><strong>Status:</strong> This page shows offers from the iOS wallet’s swap contract. Mainnet swap orders are disabled on the website and in the Chrome wallet. Do not send either asset to an address expecting an automatic conversion.</p>
     </section>
 
     <section class="swap-card" aria-labelledby="mint-title">
@@ -70,5 +79,6 @@
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 Athena Live LLC</span><a href="/privacy/">Privacy Policy</a></div></footer>
   <script type="module" src="/swap/price.mjs?v=20261202"></script>
+  <script type="module" src="/swap/liquidity.mjs?v=20261202"></script>
 </body>
 </html>
