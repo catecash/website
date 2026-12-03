@@ -51,6 +51,9 @@ if [[ -n "${audit_report_id:-}" ]]; then
     audit_status_upper="$(printf '%s' "$audit_status" | tr '[:lower:]' '[:upper:]')"
   fi
   grep -Fq 'href="/mainnet-audit/">Mainnet audit</a>' "$tmp_dir/home.html"
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    --output "$tmp_dir/audit-landing.html" "${base_url}/mainnet-audit/"
+  cmp "$repo_dir/dist/mainnet-audit/index.html" "$tmp_dir/audit-landing.html"
   for route in /mainnet-audit/ "/mainnet-audit/${audit_report_id}/"; do
     curl --fail --silent --show-error --retry 5 --retry-all-errors \
       --output "$tmp_dir/audit.html" "${base_url}${route}"

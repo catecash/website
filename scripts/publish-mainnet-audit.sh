@@ -51,14 +51,13 @@ print(report_id, height, block_hash, status, path)
 PY
 )"
 read -r report_id height block_hash audit_status report_path <<<"$audit_metadata"
-[[ -f "$tmp/$report_path" && -f "$tmp/reports/index.html" ]] || {
+[[ -f "$tmp/$report_path" ]] || {
   echo "published audit snapshot is incomplete" >&2
   exit 1
 }
 
 source_report_sha256="$(shasum -a 256 "$tmp/$report_path" | awk '{print $1}')"
 mkdir -p "$repo/dist/mainnet-audit/$report_id"
-cp "$tmp/reports/index.html" "$repo/dist/mainnet-audit/index.html"
 cp "$tmp/$report_path" "$repo/dist/mainnet-audit/$report_id/index.html"
 python3 "$repo/scripts/stamp-audit-site.py" "$repo/dist/mainnet-audit"
 
@@ -79,6 +78,9 @@ release = {
 }
 Path(sys.argv[1]).write_text(json.dumps(release, indent=2) + "\n")
 PY
+
+python3 "$repo/scripts/render-audit-landing.py" "$repo/dist/mainnet-audit" \
+  "$repo/dist/mainnet-audit-release.json"
 
 python3 - "$repo/dist/sitemap.xml" "$repo/dist/mainnet-audit" <<'PY'
 import sys

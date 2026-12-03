@@ -1,9 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cate Cash integrity audits</title><link rel="canonical" href="https://catecash.com/mainnet-audit/">
-</head><!-- catecash-audit-analytics:gtm-nkvpl9h7-v1 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the current-source rejection at block 25,250 with the historical-rules replay through block 29,006.">
+  <meta name="theme-color" content="#faf8ed">
+  <title>Mainnet integrity audit · cate cash</title>
+  <link rel="canonical" href="https://catecash.com/mainnet-audit/">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
+  <link rel="stylesheet" href="/legal.css">
+  <style>
+    .audit-main { padding-block: clamp(32px, 7vw, 80px); }
+    .audit-hero { background: #153a26; color: #f7f4e5; padding: clamp(22px, 6vw, 60px); border-radius: 18px; }
+    .audit-hero h1 { color: inherit; font-size: clamp(2.6rem, 7vw, 5rem); max-width: 11ch; }
+    .audit-hero .eyebrow { color: #d9dfbe; }
+    .audit-hero p:last-child { margin-bottom: 0; max-width: 61ch; font-size: 1.06rem; }
+    .status { display: inline-block; padding: .3rem .6rem; border-radius: 4px; font-size: .74rem; font-weight: 700; letter-spacing: .05em; }
+    .status-failed { background: #f7ded1; color: #702a21; }
+    .status-open { background: #f6e7bc; color: #563c11; }
+    .audit-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .audit-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 0; background: #fffdf4; border: 1px solid var(--line); border-radius: 12px; }
+    .audit-metrics > div { padding: 18px clamp(14px, 3vw, 25px); }
+    .audit-metrics > div + div { border-inline-start: 1px solid var(--line); }
+    .audit-metrics dt, .difficulty dt { font-weight: 700; font-size: .82rem; color: var(--muted); }
+    .audit-metrics dd { margin: .25rem 0 0; color: var(--green); font: 400 clamp(1.6rem, 4vw, 2.35rem)/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
+    .audit-section { margin-top: clamp(30px, 6vw, 58px); }
+    .audit-section h2 { font-size: clamp(1.65rem, 4vw, 2.15rem); }
+    .audit-section p { margin: .5rem 0 0; max-width: 72ch; }
+    .audit-trace { margin: 16px 0 0; padding-inline-start: 1.35rem; }
+    .audit-trace li { padding-inline-start: .4rem; margin-block: 12px; }
+    .difficulty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0 0; }
+    .difficulty > div { border-inline-start: 3px solid #a6ae85; padding-inline-start: 12px; }
+    .difficulty dd { margin: .35rem 0 0; }
+    .audit-evidence { background: #edf0db; border: 1px solid #c8d0b1; border-radius: 12px; padding: clamp(18px, 4vw, 30px); }
+    .audit-links { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 20px; }
+    .audit-link { display: inline-block; padding: .65rem .9rem; border: 1px solid #587351; border-radius: 6px; font-weight: 700; }
+    .audit-link-primary { color: #fffdf4; background: #153a26; }
+    .audit-link:hover { text-decoration-thickness: 2px; }
+    .audit-hash { overflow-wrap: anywhere; }
+    @media (max-width: 560px) {
+      .audit-metrics { grid-template-columns: 1fr; }
+      .audit-metrics > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .audit-metrics > div + div { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+      .audit-metrics dd { margin: 0; }
+    }
+  </style>
+</head>
+<!-- catecash-audit-analytics:gtm-nkvpl9h7-v1 -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKVPL9H7"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<body><h1>Cate Cash integrity audits</h1><p><a href="29006-002019dc3d0b7734-expanded/">Expanded mainnet audit target height 29006 — COMPLETED WITH CURRENT-SOURCE FAILURE</a></p><p>Snapshot <code>002019dc3d0b7734ca4414c347e2ae2e632b3b99b1c4036fd17abd06ebc0a39a</code>.</p></body></html>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="cate cash home">&lt; cate cash &gt;</a>
+      <nav aria-label="Main navigation"><a href="/verify/">Verify identities</a><a href="/repositories/">Source repositories</a></nav>
+    </div>
+  </header>
+  <main class="shell audit-main" id="main">
+    <header class="audit-hero">
+      <p class="eyebrow">Cate Cash mainnet</p>
+      <div class="audit-badges">
+        <span class="status status-failed">Current-source replay failed</span>
+        <span class="status status-open">Compatibility issue open</span>
+      </div>
+      <h1>Mainnet integrity audit</h1>
+      <p>The pinned current source rejected block 25,250. A fresh isolated verifier using the historical rules replayed through the fixed snapshot at block 29,006 and matched both reference nodes.</p>
+    </header>
+
+    <dl class="audit-metrics" aria-label="Audit block heights">
+      <div><dt>Last accepted block</dt><dd>25,249</dd></div>
+      <div><dt>First rejected block</dt><dd>25,250</dd></div>
+      <div><dt>Audit target</dt><dd>29,006</dd></div>
+    </dl>
+
+    <section class="audit-section" aria-labelledby="finding-title">
+      <h2 id="finding-title">Where the current-source replay stopped</h2>
+      <ol class="audit-trace">
+        <li>The pinned Cate Cash Zebra verifier started with an empty state and accepted blocks through height 25,249.</li>
+        <li>Two independently hosted reference nodes agreed on the block hash at height 25,250.</li>
+        <li>The isolated verifier checked that block through its consensus path and returned <code>InvalidDifficultyThreshold</code>.</li>
+      </ol>
+      <dl class="difficulty">
+        <div><dt>Target in the block header</dt><dd><code>1f629bf6</code></dd></div>
+        <div><dt>Target the verifier expected</dt><dd><code>200093d8</code></dd></div>
+      </dl>
+      <p>The pinned current source continued to use DigiShield at height 25,250. The historical rules switch to NU7 there and reproduce the canonical block’s difficulty bits.</p>
+    </section>
+
+    <section class="audit-section audit-evidence" aria-labelledby="investigation-title">
+      <h2 id="investigation-title">Historical-rules replay</h2>
+      <p>With checkpoint sync disabled, the historical verifier passed through block 29,006. The two references agreed on all 29,007 block hashes through that height. Current-source compatibility remains open.</p>
+      <div class="audit-links">
+        <a class="audit-link audit-link-primary" href="https://github.com/catecash/catecash-integrity-auditor/issues/1">Follow GitHub issue #1</a>
+        <a class="audit-link" href="29006-002019dc3d0b7734-expanded/">Read the expanded report</a>
+        <a class="audit-link" href="29006-002019dc3d0b7734-failed/">Read the original failed report</a>
+      </div>
+    </section>
+
+    <section class="audit-section" aria-labelledby="snapshot-title">
+      <h2 id="snapshot-title">Fixed snapshot</h2>
+      <p>Block 29,006 · <code class="audit-hash">002019dc3d0b7734ca4414c347e2ae2e632b3b99b1c4036fd17abd06ebc0a39a</code></p>
+    </section>
+
+    <section class="audit-section" aria-labelledby="reports-title">
+      <h2 id="reports-title">Published reports</h2>
+      <!-- BEGIN audit-report-list -->
+      <ul class="audit-trace">
+        <li><a href="29006-002019dc3d0b7734-expanded/">Latest · Height 29,006 · Historical replay passed, current-source failure recorded</a></li>
+        <li><a href="29006-002019dc3d0b7734-failed/">Height 29,006 · Current-source replay failed</a></li>
+      </ul>
+      <!-- END audit-report-list -->
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 Athena Live LLC</span>
+      <nav aria-label="Footer"><a href="https://github.com/catecash/catecash-integrity-auditor">Audit source</a><a href="/privacy/">Privacy Policy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

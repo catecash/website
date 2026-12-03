@@ -29,8 +29,9 @@ jobs:
           git diff --check HEAD^
           node --check dist/main.js
           node --check dist/paper-wallet/wallet.js
-          python3 -m unittest -q test_stamp_audit_site.py
+          python3 -m unittest -q test_stamp_audit_site.py test_audit_landing.py
           python3 scripts/check-discovery.py
+          python3 scripts/render-audit-landing.py dist/mainnet-audit dist/mainnet-audit-release.json --check
 
       - name: Test the production image in isolation
         run: |
