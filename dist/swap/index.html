@@ -13,6 +13,11 @@
     .swap-card{background:#fffdf2;border:1px solid #c9cbb0;padding:24px;margin:24px 0}
     .swap-card h2{margin-top:0}
     .swap-rate{font:400 clamp(1.7rem,5vw,3rem)/1.2 Georgia,'Times New Roman',serif;color:#153a26;margin:8px 0 14px}
+    .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+    .price-figure{border:1px solid #b9c8a8;background:#f4f3df;padding:16px;margin:0}
+    .price-label,.price-detail{display:block;color:#536355;font-size:.9rem;line-height:1.5}
+    .price-value{display:block;color:#153a26;font:600 clamp(1.35rem,4vw,2rem)/1.25 Georgia,'Times New Roman',serif;margin:5px 0}
+    .price-status{min-height:1.6em}
     .mint{display:block;padding:16px;background:#e8ebd6;border:1px solid #b9c8a8;font:600 .98rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
     .swap-steps{padding-left:24px}
     .swap-steps li{padding-left:6px;margin:12px 0;line-height:1.6}
@@ -31,6 +36,18 @@
       <h2 id="rate-title">The exchange rate</h2>
       <p class="swap-rate">1 cate cash CATE ⇄ 100 Catecoin</p>
       <p>For example, a person offering 100 Catecoin seeks 1 native CATE. A person paying 1 native CATE seeks 100 Catecoin. This fixed ratio is a swap rule in the wallet code, not a USD price or a guarantee that a counterparty is available.</p>
+    </section>
+
+    <section class="swap-card" aria-labelledby="price-title">
+      <h2 id="price-title">Market price reference</h2>
+      <p>DEX Screener may report a USD quote for the official Solana Catecoin mint. The native CATE figure below is a mathematical estimate using the proposed fixed ratio, not a native CATE market quote.</p>
+      <div class="price-grid">
+        <p class="price-figure"><span class="price-label">Solana Catecoin quote</span><strong class="price-value" id="catecoin-price">Checking…</strong><span class="price-detail">Official mint on Solana</span></p>
+        <p class="price-figure"><span class="price-label">Native cate cash CATE estimate</span><strong class="price-value" id="native-cate-price">—</strong><span class="price-detail">Implied at the proposed 100:1 rate</span></p>
+      </div>
+      <p class="price-status" id="price-status" role="status" aria-live="polite">Checking DEX Screener for an exact-mint quote…</p>
+      <p><a id="price-source" href="https://dexscreener.com/solana/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">View source on DEX Screener</a></p>
+      <p><small>Reference only. This page does not assert liquidity, depth, slippage, executable size, or swap availability.</small></p>
     </section>
 
     <section aria-labelledby="how-title">
@@ -52,5 +69,6 @@
     <p><a href="/">← Back to cate cash home</a></p>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 Athena Live LLC</span><a href="/privacy/">Privacy Policy</a></div></footer>
+  <script type="module" src="/swap/price.mjs?v=20261202"></script>
 </body>
 </html>
