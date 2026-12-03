@@ -1,0 +1,4 @@
+# Inside the existing catecash.com/www route and before the catch-all proxy.
+handle /swap/api/price-history {
+	reverse_proxy 127.0.0.1:8093
+}

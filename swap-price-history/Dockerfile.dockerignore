@@ -1,0 +1,7 @@
+**
+!swap-price-history/
+!swap-price-history/Dockerfile
+!swap-price-history/server.mjs
+!dist/
+!dist/swap/
+!dist/swap/quote.mjs

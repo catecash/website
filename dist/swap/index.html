@@ -18,6 +18,11 @@
     .price-label,.price-detail{display:block;color:#536355;font-size:.9rem;line-height:1.5}
     .price-value{display:block;color:#153a26;font:600 clamp(1.35rem,4vw,2rem)/1.25 Georgia,'Times New Roman',serif;margin:5px 0}
     .price-status{min-height:1.6em}
+    .history-plots{display:grid;gap:12px;margin:14px 0}
+    .history-plot{min-width:0;margin:0;border:1px solid #d2d6bd;border-radius:8px;background:#f8f8ed;padding:10px}
+    .history-plot figcaption{font-size:.92rem;font-weight:700;margin:2px 4px 6px}
+    .history-plot figcaption small{display:block;font-weight:400;color:#536355}
+    .history-plot canvas{display:block;width:100%;height:118px}
     .mint{display:block;padding:16px;background:#e8ebd6;border:1px solid #b9c8a8;font:600 .98rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
     .swap-steps{padding-left:24px}
     .swap-steps li{padding-left:6px;margin:12px 0;line-height:1.6}
@@ -45,7 +50,15 @@
         <p class="price-figure"><span class="price-label">Native cate cash CATE estimate</span><strong class="price-value" id="native-cate-price">—</strong><span class="price-detail">Implied at the proposed 100:1 rate</span></p>
         <p class="price-figure"><span class="price-label">Solana Catecoin quote</span><strong class="price-value" id="catecoin-price">Checking…</strong><span class="price-detail">Official mint on Solana</span></p>
       </div>
-      <p class="price-status" id="price-status" role="status" aria-live="polite">Checking DEX Screener for an exact-mint quote…</p>
+      <p class="price-status" id="price-status">Checking stored quotes…</p>
+      <h3 id="history-title">15-minute quote history</h3>
+      <p id="history-note" role="status">Loading stored observations…</p>
+      <div class="history-plots" id="history-plots" aria-labelledby="history-title">
+        <figure class="history-plot"><figcaption>Native CATE estimate (USD)<small>Implied at the proposed 100:1 rate</small></figcaption><canvas id="history-native" aria-hidden="true"></canvas></figure>
+        <figure class="history-plot"><figcaption>Solana Catecoin quote (USD)</figcaption><canvas id="history-catecoin" aria-hidden="true"></canvas></figure>
+        <figure class="history-plot"><figcaption>Solana Catecoin rolling 24-hour volume (USD)<small>Latest reported volume <strong id="volume-day-latest">—</strong></small></figcaption><canvas id="history-volume" aria-hidden="true"></canvas></figure>
+      </div>
+      <p><small>Times show when CateCash recorded each DEX Screener observation. Repeated quotes may reflect a cached response. The volume line shows a rolling 24-hour total at each observation.</small></p>
       <p><a id="price-source" href="https://dexscreener.com/solana/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">View source on DEX Screener</a></p>
       <p><small>Reference only. This page does not assert liquidity, depth, slippage, executable size, or swap availability.</small></p>
     </section>
@@ -69,6 +82,6 @@
     <p><a href="/">← Back to cate cash home</a></p>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 Athena Live LLC</span><a href="/privacy/">Privacy Policy</a></div></footer>
-  <script type="module" src="/swap/price.mjs?v=20261202"></script>
+  <script type="module" src="/swap/price.mjs?v=history1"></script>
 </body>
 </html>

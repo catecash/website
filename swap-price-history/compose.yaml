@@ -1,0 +1,14 @@
+services:
+  collector:
+    build:
+      context: ..
+      dockerfile: swap-price-history/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:8093:8093"]
+    volumes:
+      - observations:/data
+volumes:
+  observations:
