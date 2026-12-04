@@ -1,6 +1,6 @@
 import { qrcode } from './qrcode.mjs';
 import { networks, newSecret, addressAndWif } from './address.mjs';
-import { downloadBanknotePdf } from './banknote-pdf.mjs?v=cate-cash-lowercase';
+import { downloadBanknotePdf } from './banknote-pdf.mjs?v=6';
 
 const $ = selector => document.querySelector(selector);
 const generateButton = $('#generate');
@@ -8,16 +8,24 @@ const revealButton = $('#reveal');
 const revealLabel = $('.reveal-slider-label');
 const printButton = $('#print');
 const walletStyle = $('#wallet-style');
+const walletStyleHint = $('#wallet-style-hint');
+const denominationPicker = $('#denomination-picker');
+const notePicker = $('.note-picker');
+const qrSheetWarning = $('#qr-sheet-warning');
 const printLayout = $('#print-layout');
 const printLayoutPicker = $('#print-layout-picker');
 const printLayoutHint = $('#print-layout-hint');
 const printGrid = $('#print-grid');
 const duplexPages = $('#duplex-pages');
-const duplexOptions = $('#duplex-options');
-const backFlip = $('#back-flip');
 const sheetScroller = $('.sheet-scroller');
 const banknotePreview = $('#banknote-preview');
 const banknotePreviewImage = $('#banknote-preview-image');
+const banknotePreviewTag = $('#banknote-preview-tag');
+const banknotePreviewPublicQr = $('#banknote-preview-public-qr');
+const banknotePreviewPrivateQr = $('#banknote-preview-private-qr');
+const banknotePreviewNote = $('#banknote-preview-note');
+const banknotePreviewAddress = $('#banknote-preview-address');
+const banknotePreviewWif = $('#banknote-preview-wif');
 const foldHelp = $('#fold-help');
 const banknoteHelp = $('#banknote-help');
 const noteInput = $('#wallet-note');
@@ -60,22 +68,22 @@ let foldingLayout = printLayout.value;
 
 function updateNetwork() {
   const network = networks[networkSelect.value] || networks.devnet;
-  specimenLabel.textContent = networkSelect.value === 'mainnet' ? 'cate cash' : 'SPECIMEN · cate cash';
+  specimenLabel.textContent = networkSelect.value === 'mainnet' ? 'CATECASH' : 'SPECIMEN · CATECASH';
   networkLabel.textContent = network.name;
   networkNotice.textContent = network.notice;
   privateLabel.textContent = `${network.name} PRIVATE KEY · COMPRESSED WIF`;
   publicLabel.textContent = `${network.name} TRANSPARENT P2PKH ADDRESS`;
+  banknotePreviewTag.textContent = `${network.name} / WALLET 1 / RECEIVE LEFT / SPEND RIGHT`;
 }
 
 function updateDenomination() {
   const amount = denominations.has(denominationSelect.value) ? denominationSelect.value : '1';
   const artwork = amount === '100' ? 'catecash-100-wordmark.webp' : `catecash-${amount}.webp`;
   flapBillImage.src = `/assets/${artwork}`;
-  flapBillImage.alt = `cate cash ${amount} concept banknote artwork`;
+  flapBillImage.alt = `Catecash ${amount} concept banknote artwork`;
   introBillImage.src = `/assets/${artwork}`;
   banknotePreviewImage.src = `/assets/${artwork}`;
-  banknotePreviewImage.alt = `cate cash ${amount} banknote front`;
-  banknotePreview.querySelectorAll('.banknote-side-value').forEach(label => { label.textContent = amount; });
+  banknotePreviewImage.alt = `Catecash ${amount} banknote front`;
   noteDenomination.textContent = `${amount} CATE`;
   selectedDenomination.textContent = `${amount} CATE`;
 }
@@ -169,6 +177,10 @@ function clearWallet() {
   document.title = pageTitle;
   publicValue.textContent = 'Generate an address';
   publicQr.replaceChildren(Object.assign(document.createElement('span'), { className: 'qr-placeholder', textContent: 'QR' }));
+  banknotePreviewPublicQr.textContent = 'QR';
+  banknotePreviewPrivateQr.textContent = 'QR';
+  banknotePreviewAddress.textContent = '';
+  banknotePreviewWif.textContent = '';
   revealButton.disabled = true;
   printButton.disabled = true;
   clearButton.disabled = true;
@@ -178,8 +190,10 @@ function clearWallet() {
 function updatePrintLayout() {
   const count = Number(printLayout.value);
   if (walletStyle.value === 'fold') foldingLayout = printLayout.value;
-  printLayoutHint.textContent = walletStyle.value === 'banknote'
-    ? `${count} banknote ${count === 1 ? 'front' : 'fronts'} on page 1, with matching ${count === 1 ? 'back' : 'backs'} on page 2. Print double-sided at 100% scale.`
+  printLayoutHint.textContent = walletStyle.value === 'qr-sheet'
+    ? '15 wallet pairs on one US Letter landscape sheet. Each QR is 1 × 1 inch.'
+    : walletStyle.value === 'banknote'
+    ? 'Six single-sided banknotes fill one US Letter page. Use borderless printing at 100% scale.'
     : count === 1
       ? 'One folding wallet on a landscape page.'
       : `${count} separate wallets on one landscape page. Cut apart and keep each private key covered.`;
@@ -192,24 +206,35 @@ function updatePrintLayout() {
 
 function updateWalletStyle() {
   const banknote = walletStyle.value === 'banknote';
+  const qrSheet = walletStyle.value === 'qr-sheet';
   if (banknote) {
-    foldingLayout = printLayout.value;
+    if (printLayoutPicker.hidden === false) foldingLayout = printLayout.value;
     printLayout.value = '4';
-  } else {
+  } else if (!qrSheet) {
     printLayout.value = foldingLayout;
   }
-  printLayoutPicker.hidden = banknote;
-  duplexOptions.hidden = !banknote;
-  sheetScroller.hidden = banknote;
+  printLayoutPicker.hidden = banknote || qrSheet;
+  denominationPicker.hidden = qrSheet;
+  notePicker.hidden = qrSheet;
+  qrSheetWarning.hidden = !qrSheet;
+  walletStyleHint.textContent = qrSheet
+    ? 'Prints 15 distinct transparent address and compressed WIF pairs. Each QR is one inch square, including its quiet zone.'
+    : 'Banknote style prints six bills across the entire US Letter sheet. Both QR codes, including the private spending key, appear on the front.';
+  sheetScroller.hidden = banknote || qrSheet;
   banknotePreview.hidden = !banknote;
-  foldHelp.hidden = banknote;
+  foldHelp.hidden = banknote || qrSheet;
   banknoteHelp.hidden = !banknote;
-  printButton.textContent = banknote ? 'Download two-sided PDF' : 'Print note';
+  printButton.textContent = banknote ? 'Download banknote PDF' : qrSheet ? 'Print 15 private key pairs' : 'Print note';
   updatePrintLayout();
 }
 
 function updateNote() {
-  const count = Number(printLayout.value);
+  if (walletStyle.value === 'qr-sheet') {
+    noteInput.setCustomValidity('');
+    printButton.disabled = !secretWif;
+    return;
+  }
+  const count = walletStyle.value === 'banknote' ? 6 : Number(printLayout.value);
   const limit = walletStyle.value === 'banknote' ? 48 : noteLimits[count];
   const note = noteInput.value.trim();
   const overLimit = note.length > limit;
@@ -219,6 +244,8 @@ function updateNote() {
     ? note.split(/\r?\n/).length > 3
     : count === 1 && noteMeasure.getBoundingClientRect().height > 8 * lineHeight + 1;
   notesValue.textContent = note;
+  banknotePreviewNote.textContent = note;
+  banknotePreviewNote.hidden = !note;
   noteInput.setCustomValidity(overLimit ? `Shorten the note to ${limit} characters for this print layout.` : overLines ? `Shorten the note to fit within ${walletStyle.value === 'banknote' ? 3 : 8} printed lines.` : '');
   noteInput.setAttribute('aria-invalid', String(overLimit || overLines));
   noteLimit.classList.toggle('note-limit-error', overLimit || overLines);
@@ -229,13 +256,54 @@ function updateNote() {
   printButton.disabled = !secretWif || overLimit || overLines;
 }
 
+function makeQrSheetCard(address, wif, index) {
+  const card = document.createElement('article');
+  card.className = 'qr-sheet-card';
+  const heading = document.createElement('header');
+  heading.textContent = `CATECASH · ${networkLabel.textContent} · WALLET ${index}`;
+  card.append(heading);
+  const pair = document.createElement('div');
+  pair.className = 'qr-sheet-pair';
+  for (const [kind, value] of [['PUBLIC ADDRESS', address], ['PRIVATE KEY · WIF', wif]]) {
+    const half = document.createElement('section');
+    half.className = kind.startsWith('PRIVATE') ? 'qr-sheet-private' : 'qr-sheet-public';
+    const label = document.createElement('strong');
+    label.textContent = kind;
+    const qr = document.createElement('div');
+    qr.className = 'qr-sheet-qr';
+    renderQr(qr, value, `${kind} for wallet ${index}`);
+    const copy = document.createElement('code');
+    copy.textContent = value;
+    half.append(label, qr, copy);
+    pair.append(half);
+  }
+  card.append(pair);
+  return card;
+}
+
+async function buildQrSheet() {
+  const network = networkSelect.value;
+  const cards = [makeQrSheetCard(publicValue.textContent, secretWif, 1)];
+  for (let index = 2; index <= 15; index++) {
+    const secret = newSecret();
+    try {
+      const { address, wif } = await addressAndWif(secret, network);
+      cards.push(makeQrSheetCard(address, wif, index));
+    } finally {
+      secret.fill(0);
+    }
+  }
+  printGrid.replaceChildren(...cards);
+  printGrid.className = 'print-grid print-grid-qr-sheet';
+}
+
 function makePrintCard(address, wif, index) {
   const card = document.createElement('article');
   card.className = 'print-card';
   const heading = document.createElement('header');
   heading.className = 'print-card-heading';
   const name = document.createElement('strong');
-  name.textContent = `cate cash · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
+  name.textContent = `CATECASH · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
   const number = document.createElement('span');
   number.textContent = `WALLET ${index}`;
   heading.append(name, number);
@@ -282,107 +350,9 @@ function makePrintCard(address, wif, index) {
   return card;
 }
 
-function makeBanknoteBack(address, wif, index, count) {
-  const card = document.createElement('article');
-  card.className = 'banknote-back';
-  card.dataset.wallet = String(index);
-  const heading = document.createElement('header');
-  const title = document.createElement('span');
-  title.textContent = `cate cash · ${networkLabel.textContent} · ${noteDenomination.textContent}`;
-  const number = document.createElement('span');
-  number.textContent = `WALLET ${index}`;
-  heading.append(title, number);
-  const note = document.createElement('section');
-  note.className = 'banknote-back-note';
-  const noteLabel = document.createElement('strong');
-  noteLabel.textContent = 'NOTE';
-  const noteValue = document.createElement('span');
-  noteValue.textContent = count === 1 ? noteInput.value.trim() : noteInput.value.trim().replace(/\s+/g, ' ');
-  note.append(noteLabel, noteValue);
-  const keys = document.createElement('div');
-  keys.className = 'banknote-back-keys';
-  for (const [kind, value, privateKey] of [['PUBLIC ADDRESS', address, false], ['PRIVATE KEY · WIF', wif, true]]) {
-    const row = document.createElement('section');
-    row.className = `banknote-back-key${privateKey ? ' private' : ''}`;
-    const qr = document.createElement('div');
-    qr.className = 'banknote-back-qr';
-    renderQr(qr, value, `${kind} QR code`);
-    const copy = document.createElement('div');
-    copy.className = 'banknote-back-copy';
-    const label = document.createElement('b');
-    label.textContent = kind;
-    const code = document.createElement('code');
-    code.textContent = value;
-    copy.append(label, code);
-    row.append(qr, copy);
-    keys.append(row);
-  }
-  const footer = document.createElement('footer');
-  const footerLeft = document.createElement('span');
-  footerLeft.textContent = 'KEEP PRIVATE KEY SECRET';
-  const footerRight = document.createElement('span');
-  footerRight.textContent = 'CATECASH.COM';
-  footer.append(footerLeft, footerRight);
-  card.append(heading, note, keys, footer);
-  return card;
-}
-
-function makeBanknoteSide() {
-  const side = document.createElement('div');
-  side.className = 'banknote-side';
-  for (const [className, value] of [['banknote-side-value', denominationSelect.value], ['banknote-side-emblem', '✦'], ['banknote-side-value', denominationSelect.value]]) {
-    const mark = document.createElement('span');
-    mark.className = className;
-    mark.textContent = value;
-    side.append(mark);
-  }
-  return side;
-}
-
-async function buildDuplexPages() {
-  const count = Number(printLayout.value);
-  if (count !== 4) throw new Error('Two-sided banknotes require four wallets per sheet.');
-  const network = networkSelect.value;
-  const wallets = [{ address: publicValue.textContent, wif: secretWif }];
-  for (let index = 2; index <= count; index++) {
-    const secret = newSecret();
-    try {
-      wallets.push(await addressAndWif(secret, network));
-    } finally {
-      secret.fill(0);
-    }
-  }
-  const frontPage = document.createElement('div');
-  frontPage.className = `duplex-page duplex-page-${count} duplex-front`;
-  const backPage = document.createElement('div');
-  backPage.className = `duplex-page duplex-page-${count} duplex-back`;
-  const columns = 2;
-  const rows = count / columns;
-  wallets.forEach(({ address, wif }, position) => {
-    const index = position + 1;
-    const front = document.createElement('article');
-    front.className = 'banknote-front';
-    front.dataset.wallet = String(index);
-    const artwork = document.createElement('img');
-    artwork.src = flapBillImage.getAttribute('src');
-    artwork.alt = flapBillImage.alt;
-    front.append(makeBanknoteSide(), artwork, makeBanknoteSide());
-    frontPage.append(front);
-    const back = makeBanknoteBack(address, wif, index, count);
-    const row = Math.floor(position / columns);
-    const column = position % columns;
-    back.style.gridColumn = String((backFlip.value === 'short' ? columns - 1 - column : column) + 1);
-    back.style.gridRow = String((backFlip.value === 'long' ? rows - 1 - row : row) + 1);
-    backPage.append(back);
-  });
-  duplexPages.replaceChildren(frontPage, backPage);
-  duplexPages.className = 'duplex-pages ready';
-  await Promise.all([...frontPage.querySelectorAll('img')].map(image => image.decode()));
-}
-
 async function banknoteWallets() {
   const wallets = [{ address: publicValue.textContent, wif: secretWif }];
-  for (let index = 1; index < 4; index++) {
+  for (let index = 1; index < 6; index++) {
     const secret = newSecret();
     try {
       wallets.push(await addressAndWif(secret, networkSelect.value));
@@ -394,10 +364,6 @@ async function banknoteWallets() {
 }
 
 async function buildPrintGrid() {
-  if (walletStyle.value === 'banknote') {
-    await buildDuplexPages();
-    return;
-  }
   const count = Number(printLayout.value);
   if (count === 1) return;
   const network = networkSelect.value;
@@ -432,6 +398,10 @@ async function generateWallet() {
     document.title = address;
     publicValue.textContent = address;
     renderQr(publicQr, address, 'Public address QR code');
+    renderQr(banknotePreviewPublicQr, address, 'Public address QR code on banknote front');
+    renderQr(banknotePreviewPrivateQr, wif, 'Private key QR code on banknote front');
+    banknotePreviewAddress.textContent = address;
+    banknotePreviewWif.textContent = wif;
     revealButton.disabled = false;
     printButton.disabled = false;
     clearButton.disabled = false;
@@ -450,10 +420,6 @@ generateButton.addEventListener('click', generateWallet);
 denominationSelect.addEventListener('change', updateDenomination);
 walletStyle.addEventListener('change', updateWalletStyle);
 printLayout.addEventListener('change', updatePrintLayout);
-backFlip.addEventListener('change', () => {
-  duplexPages.replaceChildren();
-  duplexPages.className = 'duplex-pages';
-});
 noteInput.addEventListener('input', updateNote);
 networkSelect.addEventListener('change', () => { clearWallet(); updateNetwork(); });
 revealButton.addEventListener('pointerdown', event => {
@@ -504,6 +470,9 @@ function preparePrint() {
   printCleanupTimer = setTimeout(() => {
     if (printing) {
       endReveal();
+      printGrid.replaceChildren();
+      printGrid.className = 'print-grid';
+      status.textContent = 'Print preparation cleared from this page.';
     }
   }, 60000);
 }
@@ -517,7 +486,6 @@ printButton.addEventListener('click', async () => {
   denominationSelect.disabled = true;
   printLayout.disabled = true;
   walletStyle.disabled = true;
-  backFlip.disabled = true;
   noteInput.disabled = true;
   status.textContent = 'Preparing paper wallets for print…';
   printRequest = (async () => {
@@ -528,11 +496,11 @@ printButton.addEventListener('click', async () => {
           network: networkLabel.textContent,
           denomination: denominationSelect.value,
           note: noteInput.value.trim(),
-          backFlip: backFlip.value,
         });
-        status.textContent = 'Two-page US Letter PDF downloaded. Print at 100% scale, double-sided.';
+        status.textContent = 'One-page US Letter PDF downloaded. Print borderless at 100% scale. The private key is visible on the front.';
       } else {
-        await buildPrintGrid();
+        if (walletStyle.value === 'qr-sheet') await buildQrSheet();
+        else await buildPrintGrid();
         preparePrint();
         window.print();
       }
@@ -552,7 +520,6 @@ printButton.addEventListener('click', async () => {
       denominationSelect.disabled = false;
       printLayout.disabled = false;
       walletStyle.disabled = false;
-      backFlip.disabled = false;
       noteInput.disabled = false;
     }
   })();
