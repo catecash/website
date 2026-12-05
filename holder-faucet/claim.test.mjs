@@ -28,6 +28,7 @@ test('configured holder payout URL is pinned to the existing mainnet gateway', (
     assert.equal(holderClaimPolicyFromEnv(env).payoutUrl, env.HOLDER_PAYOUT_URL);
     const scaled = holderClaimPolicyFromEnv(env);
     assert.equal(holderRewardAtoms(2_000_000_000_000n, scaled), 20_000_000n);
+    assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_MIN_TOKEN_ATOMS: '999999999999' }), /Unsafe holder claim policy/);
     assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_TRANSFER_RULE: 'balance_only' }), /transfer-free rule/);
     assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_PAYOUT_URL: 'https://evil.example/holder-claim' }), /Invalid holder payout URL/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
@@ -39,6 +40,7 @@ test('proportional reward uses exact atoms without a wallet ceiling', () => {
   assert.equal(holderRewardAtoms(1_000_000_000_000n, proportional), 10_000_000n);
   assert.equal(holderRewardAtoms(2_000_000_000_000n, proportional), 20_000_000n);
   assert.equal(holderRewardAtoms(3_500_000_000_000n, proportional), 35_000_000n);
+  assert.equal(holderRewardAtoms(1_234_567_890_123n, proportional), 12_345_678n);
   assert.equal(holderRewardAtoms(1_000_000_000_000_000n, proportional), 10_000_000_000n);
   assert.throws(() => holderRewardAtoms(999_999_999_999n, proportional), /minimum/);
 });

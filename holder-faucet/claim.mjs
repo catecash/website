@@ -13,7 +13,7 @@ export function holderClaimPolicyFromEnv(env = process.env) {
   const rateAtomsPerMillion = integer(env.HOLDER_RATE_ATOMS_PER_MILLION, 'holder rate');
   const minimumAtoms = integer(env.HOLDER_MIN_TOKEN_ATOMS, 'holder minimum balance');
   const cooldownHours = Number(env.HOLDER_COOLDOWN_HOURS);
-  if (cooldownHours !== 24 || minimumAtoms > 1_000_000_000_000_000n ||
+  if (cooldownHours !== 24 || minimumAtoms !== 1_000_000_000_000n ||
       rateAtomsPerMillion !== 10_000_000n ||
       minimumAtoms * rateAtomsPerMillion < 1_000_000_000_000n) throw new Error('Unsafe holder claim policy');
   const payoutUrl = new URL(env.HOLDER_PAYOUT_URL);
