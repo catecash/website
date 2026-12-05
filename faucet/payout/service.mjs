@@ -98,26 +98,34 @@ async function readBody(request) {
   return JSON.parse(body);
 }
 
-export function createPayoutService({ token, wallet, ledger, rpc, signer, network = 'mainnet', maxDailyAtoms = 100_000_000n, maxTotalAtoms = 1_000_000_000n }) {
+export function createPayoutService({ token, wallet, ledger, rpc, signer, network = 'mainnet', maxDailyAtoms = 100_000_000n, maxTotalAtoms = 1_000_000_000n, holderPolicy = null }) {
   const expected = networkConfig(network);
   if (!token || !wallet?.address || !wallet?.secret || !ledger || !rpc || !signer) throw new Error('Incomplete payout configuration');
   if (!validAddress(wallet.address, network) || maxDailyAtoms > 100_000_000n || maxTotalAtoms > 1_000_000_000n) throw new Error('Unsafe payout configuration');
+  if (holderPolicy?.enabled && (network !== 'mainnet' || typeof holderPolicy.amountAtoms !== 'bigint' || holderPolicy.amountAtoms <= 0n ||
+      typeof holderPolicy.maxDailyAtoms !== 'bigint' || holderPolicy.maxDailyAtoms < holderPolicy.amountAtoms || holderPolicy.maxDailyAtoms > maxDailyAtoms ||
+      typeof holderPolicy.maxTotalAtoms !== 'bigint' || holderPolicy.maxTotalAtoms < holderPolicy.maxDailyAtoms || holderPolicy.maxTotalAtoms > maxTotalAtoms)) {
+    throw new Error('Unsafe holder payout policy');
+  }
   return createServer(async (request, response) => {
     const send = (status, value) => {
       response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
       response.end(JSON.stringify(value));
     };
     if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(request.socket?.remoteAddress)) return send(403, { error: 'Local access only' });
-    if (request.method !== 'POST' || request.url !== '/claim') return send(404, { error: 'Not found' });
+    const holder = request.url === '/holder-claim';
+    if (request.method !== 'POST' || (!holder && request.url !== '/claim')) return send(404, { error: 'Not found' });
     if (!authorized(request.headers.authorization, token)) return send(401, { error: 'Unauthorized' });
+    if (holder && !holderPolicy?.enabled) return send(503, { error: 'Holder payouts are closed' });
     if (request.headers['content-type']?.split(';')[0] !== 'application/json') return send(415, { error: 'JSON required' });
     try {
       const body = await readBody(request);
+      const amountAtoms = holder ? holderPolicy.amountAtoms.toString() : AMOUNT_ATOMS;
       if (!UUID.test(body?.id) || request.headers['idempotency-key'] !== body.id || body.network !== expected.chain ||
-          body.amountAtoms !== AMOUNT_ATOMS || !validAddress(body.address, network) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
+          body.amountAtoms !== amountAtoms || !validAddress(body.address, network) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
       const prior = ledger.records.find(item => item.id === body.id);
       if (prior) {
-        if (prior.address !== body.address || prior.amountAtoms !== body.amountAtoms) return send(409, { error: 'Idempotency conflict' });
+        if (prior.address !== body.address || prior.amountAtoms !== body.amountAtoms || Boolean(prior.kind === 'holder') !== holder) return send(409, { error: 'Idempotency conflict' });
         return prior.state === 'submitted' ? send(200, { txid: prior.txid }) : send(409, { error: 'Payout needs reconciliation' });
       }
       if (ledger.records.some(item => item.state === 'reserved' || item.state === 'signed')) return send(503, { error: 'Earlier payout needs reconciliation' });
@@ -126,12 +134,19 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, networ
       const daily = active.filter(item => Math.floor(item.createdAt / 86_400_000) === currentDay)
         .reduce((sum, item) => sum + BigInt(item.amountAtoms), 0n);
       const total = active.reduce((sum, item) => sum + BigInt(item.amountAtoms), 0n);
-      if (daily + BigInt(AMOUNT_ATOMS) > maxDailyAtoms || total + BigInt(AMOUNT_ATOMS) > maxTotalAtoms) return send(503, { error: 'Payout budget exhausted' });
-      ledger.reserve({ id: body.id, address: body.address, amountAtoms: AMOUNT_ATOMS, createdAt: Date.now() });
+      if (daily + BigInt(amountAtoms) > maxDailyAtoms || total + BigInt(amountAtoms) > maxTotalAtoms) return send(503, { error: 'Payout budget exhausted' });
+      if (holder) {
+        const holderActive = active.filter(item => item.kind === 'holder');
+        const holderDaily = holderActive.filter(item => Math.floor(item.createdAt / 86_400_000) === currentDay)
+          .reduce((sum, item) => sum + BigInt(item.amountAtoms), 0n);
+        const holderTotal = holderActive.reduce((sum, item) => sum + BigInt(item.amountAtoms), 0n);
+        if (holderDaily + BigInt(amountAtoms) > holderPolicy.maxDailyAtoms || holderTotal + BigInt(amountAtoms) > holderPolicy.maxTotalAtoms) return send(503, { error: 'Holder payout budget exhausted' });
+      }
+      ledger.reserve({ id: body.id, kind: holder ? 'holder' : 'starter', address: body.address, amountAtoms, createdAt: Date.now() });
       try {
         const { tip, utxos } = await verifiedUtxos(rpc, wallet.address, network);
-        const signed = signer({ network, secret_hex: wallet.secret.toString('hex'), destination: body.address, amount: AMOUNT_ATOMS, tip_height: tip, utxos });
-        if (signed.network !== network || signed.source_address !== wallet.address || signed.destination !== body.address || signed.amount !== AMOUNT_ATOMS ||
+        const signed = signer({ network, secret_hex: wallet.secret.toString('hex'), destination: body.address, amount: amountAtoms, tip_height: tip, utxos });
+        if (signed.network !== network || signed.source_address !== wallet.address || signed.destination !== body.address || signed.amount !== amountAtoms ||
             !HEX.test(signed.raw_hex) || signed.raw_hex.length % 2 || signed.raw_hex.length > 200_000 ||
             !/^[0-9]+$/.test(String(signed.fee)) || BigInt(signed.fee) > 1_000_000n) throw new Error('Signer output mismatch');
         ledger.update(body.id, { state: 'signed', rawHex: signed.raw_hex, feeAtoms: signed.fee });
@@ -147,6 +162,17 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, networ
   });
 }
 
+export function holderPolicyFromEnv(env = process.env) {
+  if (env.HOLDER_PAYOUT_ENABLED !== 'true') return null;
+  const parse = name => {
+    const value = env[name];
+    if (!/^[1-9]\d*$/.test(value || '')) throw new Error(`Invalid ${name}`);
+    return BigInt(value);
+  };
+  return { enabled: true, amountAtoms: parse('HOLDER_PAYOUT_AMOUNT_ATOMS'),
+    maxDailyAtoms: parse('HOLDER_PAYOUT_MAX_DAILY_ATOMS'), maxTotalAtoms: parse('HOLDER_PAYOUT_MAX_TOTAL_ATOMS') };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const network = process.env.CATE_NETWORK || 'mainnet';
   networkConfig(network);
@@ -156,5 +182,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const rpc = createRpc({ url: process.env.CATE_RPC_URL || 'http://127.0.0.1:34332/', cookieFile: process.env.CATE_RPC_COOKIE_FILE || undefined });
   const signer = await loadSigner(process.env.CATE_SIGNER_WASM || fileURLToPath(new URL('./catecash_signer.wasm', import.meta.url)));
   const port = Number(process.env.PAYOUT_PORT || 3081);
-  createPayoutService({ token, wallet, ledger, rpc, signer, network }).listen(port, '127.0.0.1', () => console.log(`Catecash ${network} payout signer on 127.0.0.1:${port}, wallet ${wallet.address}`));
+  createPayoutService({ token, wallet, ledger, rpc, signer, network, holderPolicy: holderPolicyFromEnv() }).listen(port, '127.0.0.1', () => console.log(`Catecash ${network} payout signer on 127.0.0.1:${port}, wallet ${wallet.address}`));
 }

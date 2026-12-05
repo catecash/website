@@ -9,6 +9,12 @@
     handle @catedenity_api {
         reverse_proxy catedenity:3000
     }
+    @holder_api path /api/holder/*
+    handle @holder_api {
+        reverse_proxy holder:3000 {
+            header_up X-Holder-Client-IP {remote_host}
+        }
+    }
     @verify_mainnet {
         path /verify/api/mainnet/status /verify/api/mainnet/blocks /verify/api/mainnet/block/13200
         method GET

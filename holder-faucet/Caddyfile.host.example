@@ -1,0 +1,12 @@
+# Candidate host route inside the existing catecash.com site block, before its catch-all proxy.
+# Import the maintained cloudflare_ranges matcher from faucet/Caddyfile.host.example
+# at the site-block level. Keep the holder container bound to 127.0.0.1:3082.
+@holder_api path /api/holder/*
+handle @holder_api {
+    reverse_proxy @cloudflare 127.0.0.1:3082 {
+        header_up X-Holder-Client-IP {http.request.header.CF-Connecting-IP}
+    }
+    reverse_proxy 127.0.0.1:3082 {
+        header_up X-Holder-Client-IP {remote_host}
+    }
+}

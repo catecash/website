@@ -13,10 +13,10 @@ import { loadSigner } from './signer.mjs';
 const destination = 'CaGoTLXeYqiyzhQVT2kgy1TwpTqP2okCHZX';
 const txid = 'a'.repeat(64);
 
-function invoke(server, body, token = 'secret') {
+function invoke(server, body, token = 'secret', path = '/claim') {
   const request = Readable.from([JSON.stringify(body)]);
   request.method = 'POST';
-  request.url = '/claim';
+  request.url = path;
   request.socket = { remoteAddress: '127.0.0.1' };
   request.headers = { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'idempotency-key': body.id };
   return new Promise(resolve => server.emit('request', request, {
@@ -24,6 +24,36 @@ function invoke(server, body, token = 'secret') {
     end(value) { resolve({ status: this.status, body: JSON.parse(value) }); }
   }));
 }
+
+test('holder route uses the existing wallet and shared ledger only after explicit policy', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'cate-holder-payout-'));
+  try {
+    const wallet = { secret: Buffer.alloc(32, 1), address: addressFromSecret(Buffer.alloc(32, 1)) };
+    const ledger = new PayoutLedger(join(directory, 'payouts.json'));
+    const rpc = async method => {
+      if (method === 'getblockchaininfo') return { chain: 'catecash-mainnet', blocks: 300 };
+      if (method === 'getblockhash') return '050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323';
+      if (method === 'getaddressutxos') return [];
+      if (method === 'sendrawtransaction') return txid;
+      throw new Error('Unexpected RPC');
+    };
+    const signer = input => ({ network: 'mainnet', source_address: wallet.address, destination,
+      amount: input.amount, raw_hex: 'aabb', fee: '10000' });
+    const body = { id: randomUUID(), network: 'catecash-mainnet', address: destination, amountAtoms: '5000000' };
+    const closed = createPayoutService({ token: 'secret', wallet, ledger, rpc, signer });
+    assert.equal((await invoke(closed, body, 'secret', '/holder-claim')).status, 503);
+    assert.equal(ledger.records.length, 0);
+    const server = createPayoutService({ token: 'secret', wallet, ledger, rpc, signer,
+      holderPolicy: { enabled: true, amountAtoms: 5_000_000n, maxDailyAtoms: 5_000_000n, maxTotalAtoms: 5_000_000n } });
+    assert.equal((await invoke(server, body, 'secret', '/holder-claim')).status, 200);
+    assert.equal(ledger.records[0].kind, 'holder');
+    assert.equal(ledger.records[0].amountAtoms, '5000000');
+    assert.equal((await invoke(server, body, 'secret', '/holder-claim')).body.txid, txid);
+    assert.equal((await invoke(server, { ...body, id: randomUUID() }, 'secret', '/holder-claim')).status, 503);
+    assert.equal((await invoke(server, { ...body, amountAtoms: '10000000', id: randomUUID() }, 'secret', '/holder-claim')).status, 400);
+    assert.equal((await invoke(server, { ...body, amountAtoms: '10000000', id: randomUUID() })).status, 200);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
 
 test('payout service signs and broadcasts once per claim ID', async () => {
   const directory = mkdtempSync(join(tmpdir(), 'cate-payout-'));
@@ -129,6 +159,13 @@ test('bundled WASM signs a transaction on each isolated network', async () => {
     assert.equal(result.destination, target);
     assert.equal(result.amount, '10000000');
     assert.match(result.raw_hex, /^[0-9a-f]+$/);
+    if (network === 'mainnet') {
+      const holder = signer({ network, secret_hex: secret.toString('hex'), destination: target,
+        amount: '5000000', tip_height: 300,
+        utxos: [{ txid: 'b'.repeat(64), index: 0, script_hex: `76a914${hash}88ac`, value: '20000000', height: 1, coinbase: true }] });
+      assert.equal(holder.amount, '5000000');
+      assert.match(holder.raw_hex, /^[0-9a-f]+$/);
+    }
   }
   secret.fill(0);
 });

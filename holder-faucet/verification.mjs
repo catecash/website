@@ -13,10 +13,12 @@ export function decodeBase58(value, expectedLength) {
   return decodeSolanaAddress(value);
 }
 
-export function challengeMessage({ solanaAddress, cateAddress, nonce, issuedAt, expiresAt }) {
+export function challengeMessage({ origin = 'https://catecash.com', purpose = 'verify', solanaAddress, cateAddress, nonce, issuedAt, expiresAt }) {
+  if (!['verify', 'claim'].includes(purpose)) throw new Error('Invalid holder challenge purpose');
   return [
-    'Catecash holder claim authorization v1',
-    'Origin: https://catecash.com',
+    purpose === 'claim' ? 'Catecash holder claim v1' : 'Catecash holder verification v1',
+    purpose === 'claim' ? 'Authorize one reward claim to the bound Catecash destination.' : 'No reward claim or transfer is authorized by this signature.',
+    `Origin: ${origin}`,
     `Solana genesis: ${SOLANA_GENESIS}`,
     `Solana mint: ${CATECASH_MINT}`,
     `Solana account: ${solanaAddress}`,
@@ -29,15 +31,19 @@ export function challengeMessage({ solanaAddress, cateAddress, nonce, issuedAt, 
 }
 
 export class ChallengeStore {
-  constructor({ now = Date.now, random = randomBytes, limit = 10_000 } = {}) {
+  constructor({ now = Date.now, random = randomBytes, limit = 10_000, origin = 'https://catecash.com' } = {}) {
     this.now = now;
     this.random = random;
     this.limit = limit;
+    const url = new URL(origin);
+    if ((url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) || url.origin !== origin) throw new Error('Invalid holder site origin');
+    this.origin = origin;
     this.pending = new Map();
   }
 
-  issue(solanaAddress, cateAddress) {
+  issue(solanaAddress, cateAddress, purpose = 'verify') {
     decodeBase58(solanaAddress, 32);
+    if (!['verify', 'claim'].includes(purpose)) throw new Error('Invalid holder challenge purpose');
     if (!validAddress(cateAddress, 'mainnet')) throw new Error('Invalid Catecash mainnet destination');
     const issuedAt = this.now();
     if (!Number.isSafeInteger(issuedAt)) throw new Error('Invalid clock');
@@ -47,16 +53,17 @@ export class ChallengeStore {
     if (this.pending.size >= this.limit) throw new Error('Too many pending challenges');
     const nonce = this.random(32).toString('base64url');
     if (!/^[A-Za-z0-9_-]{43}$/.test(nonce) || this.pending.has(nonce)) throw new Error('Invalid challenge nonce');
-    const challenge = { solanaAddress, cateAddress, nonce, issuedAt, expiresAt: issuedAt + CHALLENGE_MS };
+    const challenge = { origin: this.origin, purpose, solanaAddress, cateAddress, nonce, issuedAt, expiresAt: issuedAt + CHALLENGE_MS };
     challenge.message = challengeMessage(challenge);
     this.pending.set(nonce, challenge);
     return { ...challenge };
   }
 
-  consume(nonce, signature) {
+  consume(nonce, signature, purpose = 'verify') {
     const challenge = this.pending.get(nonce);
     this.pending.delete(nonce);
     if (!challenge || this.now() >= challenge.expiresAt) throw new Error('Challenge expired or already used');
+    if (challenge.purpose !== purpose) throw new Error('Challenge purpose mismatch');
     if (!verifyHolderSignature(challenge, signature)) throw new Error('Invalid Solana signature');
     return { solanaAddress: challenge.solanaAddress, cateAddress: challenge.cateAddress };
   }
@@ -108,10 +115,16 @@ export async function currentHolderBalance(solanaAddress, { rpcUrl = 'https://ap
   return { atoms, slot: accounts.context.slot };
 }
 
-export async function verifyCurrentHolder({ store, nonce, signature, minimumAtoms, rpcUrl, fetchImpl }) {
+export async function verifyCurrentHolder({ store, nonce, signature, minimumAtoms, rpcUrl, fetchImpl, purpose = 'verify' }) {
   if (typeof minimumAtoms !== 'bigint' || minimumAtoms <= 0n) throw new Error('A positive holder threshold is required');
-  const { solanaAddress, cateAddress } = store.consume(nonce, signature);
+  const { solanaAddress, cateAddress } = store.consume(nonce, signature, purpose);
   const { atoms, slot } = await currentHolderBalance(solanaAddress, { rpcUrl, fetchImpl });
   if (atoms < minimumAtoms) throw new Error('CATECASH holding is below the required amount');
+  return { solanaAddress, cateAddress, atoms, slot };
+}
+
+export async function proveCurrentHolding({ store, nonce, signature, rpcUrl, fetchImpl }) {
+  const { solanaAddress, cateAddress } = store.consume(nonce, signature);
+  const { atoms, slot } = await currentHolderBalance(solanaAddress, { rpcUrl, fetchImpl });
   return { solanaAddress, cateAddress, atoms, slot };
 }

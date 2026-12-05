@@ -1,0 +1,34 @@
+# Candidate for a separately reviewed host infrastructure release. Claims default closed.
+services:
+  holder:
+    build:
+      context: ..
+      dockerfile: Holder.Dockerfile
+    image: catecash-holder:local
+    network_mode: host
+    user: "${CATECASH_UID:?Set the host catecash UID}:${CATECASH_GID:?Set the host catecash GID}"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    environment:
+      HOST: 127.0.0.1
+      PORT: 3082
+      SITE_ORIGIN: https://catecash.com
+      SOLANA_RPC_URL: https://api.mainnet-beta.solana.com
+      HOLDER_CLAIMS_ENABLED: ${HOLDER_CLAIMS_ENABLED:-false}
+      HOLDER_AMOUNT_ATOMS: ${HOLDER_AMOUNT_ATOMS:-}
+      HOLDER_MIN_TOKEN_ATOMS: ${HOLDER_MIN_TOKEN_ATOMS:-}
+      HOLDER_COOLDOWN_HOURS: ${HOLDER_COOLDOWN_HOURS:-}
+      HOLDER_DAILY_CAP_ATOMS: ${HOLDER_DAILY_CAP_ATOMS:-}
+      HOLDER_TOTAL_CAP_ATOMS: ${HOLDER_TOTAL_CAP_ATOMS:-}
+      HOLDER_PAYOUT_URL: http://127.0.0.1:3081/holder-claim
+      HOLDER_TURNSTILE_SITE_KEY: ${HOLDER_TURNSTILE_SITE_KEY:-}
+      HOLDER_TURNSTILE_SECRET_FILE: /run/secrets/holder_turnstile_secret
+      PAYOUT_TOKEN_FILE: /run/secrets/payout_token
+      HOLDER_LEDGER_DIR: /var/lib/catecash-holder
+    volumes:
+      - ${HOLDER_LEDGER_HOST_DIR:?Set the restricted holder ledger directory}:/var/lib/catecash-holder
+      - ${HOLDER_TURNSTILE_SECRET_HOST_FILE:?Set the holder Turnstile secret path}:/run/secrets/holder_turnstile_secret:ro
+      - ${PAYOUT_TOKEN_HOST_FILE:?Set the existing payout token path}:/run/secrets/payout_token:ro

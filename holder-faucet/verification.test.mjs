@@ -32,6 +32,12 @@ test('Solana ownership signature binds the destination and nonce and cannot be r
   const expired = store.issue(owner, destination);
   now += 300_001;
   assert.throws(() => store.consume(expired.nonce, signature), /expired/);
+  const claim = store.issue(owner, destination, 'claim');
+  const claimSignature = sign(null, Buffer.from(claim.message), privateKey).toString('base64url');
+  assert.throws(() => store.consume(claim.nonce, claimSignature), /purpose mismatch/);
+  const allowedClaim = store.issue(owner, destination, 'claim');
+  const allowedSignature = sign(null, Buffer.from(allowedClaim.message), privateKey).toString('base64url');
+  assert.deepEqual(store.consume(allowedClaim.nonce, allowedSignature, 'claim'), { solanaAddress: owner, cateAddress: destination });
 });
 
 test('finalized CATECASH token balance checks mint, account owner, and RPC slot', async () => {

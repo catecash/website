@@ -17,6 +17,10 @@ services:
       PAYOUT_LEDGER_FILE: /var/lib/catecash-faucet-payout/payouts.json
       PAYOUT_PORT: ${PAYOUT_PORT:-3081}
       CATE_RPC_URL: ${CATE_RPC_URL:-http://127.0.0.1:34332/}
+      HOLDER_PAYOUT_ENABLED: ${HOLDER_PAYOUT_ENABLED:-false}
+      HOLDER_PAYOUT_AMOUNT_ATOMS: ${HOLDER_PAYOUT_AMOUNT_ATOMS:-}
+      HOLDER_PAYOUT_MAX_DAILY_ATOMS: ${HOLDER_PAYOUT_MAX_DAILY_ATOMS:-}
+      HOLDER_PAYOUT_MAX_TOTAL_ATOMS: ${HOLDER_PAYOUT_MAX_TOTAL_ATOMS:-}
     volumes:
       - ${FAUCET_KEY_HOST_FILE:-/etc/catecash/faucet.key}:/run/secrets/faucet.key:ro
       - ${PAYOUT_TOKEN_HOST_FILE:-/etc/catecash/faucet-payout.token}:/run/secrets/faucet-payout.token:ro
