@@ -31,7 +31,6 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
       turnstileSiteKey: policy?.turnstileSiteKey || null, rewardMode: policy?.rewardMode || null,
       amountAtoms: policy?.amountAtoms?.toString() || null,
       rateAtomsPerMillion: policy?.rateAtomsPerMillion?.toString() || null,
-      maxClaimAtoms: policy?.maxClaimAtoms?.toString() || null,
       minimumAtoms: policy?.minimumAtoms?.toString() || null,
       cooldownHours: policy ? policy.cooldownMs / 3_600_000 : null,
       dailyCapAtoms: policy?.dailyCapAtoms?.toString() || null, totalCapAtoms: policy?.totalCapAtoms?.toString() || null });

@@ -13,17 +13,16 @@ export function holderClaimPolicyFromEnv(env = process.env) {
   if (!['fixed', 'proportional'].includes(rewardMode)) throw new Error('Invalid holder reward mode');
   const rateAtomsPerMillion = rewardMode === 'proportional' ? integer(env.HOLDER_RATE_ATOMS_PER_MILLION, 'holder rate') : null;
   const amountAtoms = rewardMode === 'fixed' ? integer(env.HOLDER_AMOUNT_ATOMS, 'holder amount') : null;
-  const maxClaimAtoms = integer(env.HOLDER_MAX_CLAIM_ATOMS, 'holder maximum claim');
   const minimumAtoms = integer(env.HOLDER_MIN_TOKEN_ATOMS, 'holder minimum balance');
   const dailyCapAtoms = integer(env.HOLDER_DAILY_CAP_ATOMS, 'holder daily cap');
   const totalCapAtoms = integer(env.HOLDER_TOTAL_CAP_ATOMS, 'holder total cap');
   const cooldownHours = Number(env.HOLDER_COOLDOWN_HOURS);
   if (!Number.isSafeInteger(cooldownHours) || cooldownHours < 24 || cooldownHours > 8760 ||
       minimumAtoms > 1_000_000_000_000_000n ||
-      (amountAtoms && amountAtoms !== maxClaimAtoms) || maxClaimAtoms > dailyCapAtoms || dailyCapAtoms > totalCapAtoms ||
+      (amountAtoms && amountAtoms > dailyCapAtoms) || dailyCapAtoms > totalCapAtoms ||
       (rateAtomsPerMillion && (rateAtomsPerMillion > 100_000_000n ||
         minimumAtoms * rateAtomsPerMillion < 1_000_000_000_000n ||
-        minimumAtoms * rateAtomsPerMillion / 1_000_000_000_000n > maxClaimAtoms)) ||
+        minimumAtoms * rateAtomsPerMillion / 1_000_000_000_000n > dailyCapAtoms)) ||
       dailyCapAtoms > 100_000_000n || totalCapAtoms > 1_000_000_000n) throw new Error('Unsafe holder claim policy');
   const payoutUrl = new URL(env.HOLDER_PAYOUT_URL);
   if (payoutUrl.href !== 'https://wallet.catecash.com/api/faucet/holder-payout' &&
@@ -33,7 +32,7 @@ export function holderClaimPolicyFromEnv(env = process.env) {
   const payoutToken = readFileSync(env.PAYOUT_TOKEN_FILE, 'utf8').trim();
   const turnstileSecret = readFileSync(env.HOLDER_TURNSTILE_SECRET_FILE, 'utf8').trim();
   if (!payoutToken || !turnstileSecret) throw new Error('Empty holder claim secret');
-  return { rewardMode, rateAtomsPerMillion, amountAtoms, maxClaimAtoms, minimumAtoms, dailyCapAtoms, totalCapAtoms,
+  return { rewardMode, rateAtomsPerMillion, amountAtoms, minimumAtoms, dailyCapAtoms, totalCapAtoms,
     cooldownMs: cooldownHours * 3_600_000, payoutUrl: payoutUrl.href, payoutToken,
     turnstileSecret, turnstileSiteKey: env.HOLDER_TURNSTILE_SITE_KEY, ledgerDir: env.HOLDER_LEDGER_DIR,
     transferRule: 'token_account_idle_24h' };
@@ -45,7 +44,7 @@ export function holderRewardAtoms(holdingAtoms, policy) {
     ? holdingAtoms * policy.rateAtomsPerMillion / 1_000_000_000_000n
     : policy.rewardMode === 'fixed' ? policy.amountAtoms : null;
   if (typeof amount !== 'bigint' || amount <= 0n) throw new Error('Invalid holder reward');
-  return amount > policy.maxClaimAtoms ? policy.maxClaimAtoms : amount;
+  return amount;
 }
 
 export async function verifyHuman(token, clientIp, policy, fetchImpl = fetch) {

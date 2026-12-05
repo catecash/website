@@ -60,7 +60,7 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
     let payoutCalls = 0;
     const server = createHolderServer({ ledger, policy: {
       transferRule: 'token_account_idle_24h',
-      rewardMode: 'fixed', minimumAtoms: 1_000_000n, amountAtoms: 5_000_000n, maxClaimAtoms: 5_000_000n, dailyCapAtoms: 5_000_000n,
+      rewardMode: 'fixed', minimumAtoms: 1_000_000n, amountAtoms: 5_000_000n, dailyCapAtoms: 5_000_000n,
       totalCapAtoms: 5_000_000n, cooldownMs: 86_400_000, payoutUrl: 'http://127.0.0.1:3081/holder-claim',
       payoutToken: 'test-token', turnstileSecret: 'test-secret', turnstileSiteKey: 'test-site-key'
     }, fetchImpl: async (_url, options) => {

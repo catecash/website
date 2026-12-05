@@ -7,7 +7,7 @@ import { Ledger } from '../faucet/ledger.mjs';
 import { holderClaimPolicyFromEnv, holderRewardAtoms, payVerifiedHolder } from './claim.mjs';
 
 const proof = { solanaAddress: '11111111111111111111111111111111', cateAddress: 'CaCpd4bhjmi3CfRrN1Jij5v4CUv5DhUNW97', atoms: 2_500_000n, slot: 123 };
-const policy = { rewardMode: 'fixed', amountAtoms: 5_000_000n, maxClaimAtoms: 5_000_000n, minimumAtoms: 2_000_000n, dailyCapAtoms: 5_000_000n,
+const policy = { rewardMode: 'fixed', amountAtoms: 5_000_000n, minimumAtoms: 2_000_000n, dailyCapAtoms: 5_000_000n,
   totalCapAtoms: 5_000_000n, cooldownMs: 86_400_000, payoutUrl: 'http://127.0.0.1:3081/holder-claim', payoutToken: 'test-token' };
 
 test('holder payouts stay disabled until every policy and secret is supplied', () => {
@@ -20,26 +20,26 @@ test('configured holder payout URL is pinned to the existing mainnet gateway', (
   try {
     const payoutToken = join(directory, 'payout-token'), turnstile = join(directory, 'turnstile');
     writeFileSync(payoutToken, 'test-token'); writeFileSync(turnstile, 'test-secret');
-    const env = { HOLDER_CLAIMS_ENABLED: 'true', HOLDER_TRANSFER_RULE: 'token_account_idle_24h', HOLDER_REWARD_MODE: 'fixed', HOLDER_AMOUNT_ATOMS: '5000000', HOLDER_MAX_CLAIM_ATOMS: '5000000', HOLDER_MIN_TOKEN_ATOMS: '1000000',
+    const env = { HOLDER_CLAIMS_ENABLED: 'true', HOLDER_TRANSFER_RULE: 'token_account_idle_24h', HOLDER_REWARD_MODE: 'fixed', HOLDER_AMOUNT_ATOMS: '5000000', HOLDER_MIN_TOKEN_ATOMS: '1000000',
       HOLDER_DAILY_CAP_ATOMS: '10000000', HOLDER_TOTAL_CAP_ATOMS: '50000000', HOLDER_COOLDOWN_HOURS: '24',
       HOLDER_PAYOUT_URL: 'https://wallet.catecash.com/api/faucet/holder-payout', PAYOUT_TOKEN_FILE: payoutToken,
       HOLDER_TURNSTILE_SECRET_FILE: turnstile, HOLDER_TURNSTILE_SITE_KEY: 'test-public-key', HOLDER_LEDGER_DIR: directory };
     assert.equal(holderClaimPolicyFromEnv(env).payoutUrl, env.HOLDER_PAYOUT_URL);
     const scaled = holderClaimPolicyFromEnv({ ...env, HOLDER_REWARD_MODE: 'proportional',
-      HOLDER_AMOUNT_ATOMS: '', HOLDER_RATE_ATOMS_PER_MILLION: '10000000', HOLDER_MAX_CLAIM_ATOMS: '10000000',
+      HOLDER_AMOUNT_ATOMS: '', HOLDER_RATE_ATOMS_PER_MILLION: '10000000',
       HOLDER_MIN_TOKEN_ATOMS: '1000000000000' });
-    assert.equal(holderRewardAtoms(2_000_000_000_000n, { ...scaled, maxClaimAtoms: 30_000_000n }), 20_000_000n);
+    assert.equal(holderRewardAtoms(2_000_000_000_000n, scaled), 20_000_000n);
     assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_TRANSFER_RULE: 'balance_only' }), /transfer-free rule/);
     assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_PAYOUT_URL: 'https://evil.example/holder-claim' }), /Invalid holder payout URL/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
-test('proportional reward uses exact atoms and a strict per-claim ceiling', () => {
+test('proportional reward uses exact atoms without a wallet ceiling', () => {
   const proportional = { rewardMode: 'proportional', rateAtomsPerMillion: 10_000_000n,
-    minimumAtoms: 1_000_000_000_000n, maxClaimAtoms: 30_000_000n };
+    minimumAtoms: 1_000_000_000_000n };
   assert.equal(holderRewardAtoms(1_000_000_000_000n, proportional), 10_000_000n);
   assert.equal(holderRewardAtoms(2_000_000_000_000n, proportional), 20_000_000n);
-  assert.equal(holderRewardAtoms(3_500_000_000_000n, proportional), 30_000_000n);
+  assert.equal(holderRewardAtoms(3_500_000_000_000n, proportional), 35_000_000n);
   assert.throws(() => holderRewardAtoms(999_999_999_999n, proportional), /minimum/);
 });
 

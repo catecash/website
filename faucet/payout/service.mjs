@@ -102,8 +102,8 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, networ
   const expected = networkConfig(network);
   if (!token || !wallet?.address || !wallet?.secret || !ledger || !rpc || !signer) throw new Error('Incomplete payout configuration');
   if (!validAddress(wallet.address, network) || maxDailyAtoms > 100_000_000n || maxTotalAtoms > 1_000_000_000n) throw new Error('Unsafe payout configuration');
-  if (holderPolicy?.enabled && (network !== 'mainnet' || typeof holderPolicy.maxClaimAtoms !== 'bigint' || holderPolicy.maxClaimAtoms <= 0n ||
-      typeof holderPolicy.maxDailyAtoms !== 'bigint' || holderPolicy.maxDailyAtoms < holderPolicy.maxClaimAtoms || holderPolicy.maxDailyAtoms > maxDailyAtoms ||
+  if (holderPolicy?.enabled && (network !== 'mainnet' ||
+      typeof holderPolicy.maxDailyAtoms !== 'bigint' || holderPolicy.maxDailyAtoms <= 0n || holderPolicy.maxDailyAtoms > maxDailyAtoms ||
       typeof holderPolicy.maxTotalAtoms !== 'bigint' || holderPolicy.maxTotalAtoms < holderPolicy.maxDailyAtoms || holderPolicy.maxTotalAtoms > maxTotalAtoms)) {
     throw new Error('Unsafe holder payout policy');
   }
@@ -122,7 +122,7 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, networ
       const body = await readBody(request);
       const amountAtoms = holder ? body?.amountAtoms : AMOUNT_ATOMS;
       if (!UUID.test(body?.id) || request.headers['idempotency-key'] !== body.id || body.network !== expected.chain ||
-          body.amountAtoms !== amountAtoms || (holder && (!/^[1-9]\d*$/.test(amountAtoms || '') || BigInt(amountAtoms) > holderPolicy.maxClaimAtoms)) ||
+          body.amountAtoms !== amountAtoms || (holder && !/^[1-9]\d*$/.test(amountAtoms || '')) ||
           !validAddress(body.address, network) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
       const prior = ledger.records.find(item => item.id === body.id);
       if (prior) {
@@ -170,8 +170,8 @@ export function holderPolicyFromEnv(env = process.env) {
     if (!/^[1-9]\d*$/.test(value || '')) throw new Error(`Invalid ${name}`);
     return BigInt(value);
   };
-  return { enabled: true, maxClaimAtoms: parse('HOLDER_PAYOUT_MAX_CLAIM_ATOMS'),
-    maxDailyAtoms: parse('HOLDER_PAYOUT_MAX_DAILY_ATOMS'), maxTotalAtoms: parse('HOLDER_PAYOUT_MAX_TOTAL_ATOMS') };
+  return { enabled: true, maxDailyAtoms: parse('HOLDER_PAYOUT_MAX_DAILY_ATOMS'),
+    maxTotalAtoms: parse('HOLDER_PAYOUT_MAX_TOTAL_ATOMS') };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
