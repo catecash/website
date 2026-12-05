@@ -1,9 +1,9 @@
 {
   "source": "https://github.com/catecash/catecash-mainnet-archive",
-  "commit": "09acce1b612be535b1abc3cdaa6f94877786bea7",
-  "artifact_id": "09acce1b612be535b1abc3cdaa6f94877786bea7-gtm-nkvpl9h7-v1",
+  "commit": "0c400f983a75c96e31c51c6586ca922faaa4009c",
+  "artifact_id": "0c400f983a75c96e31c51c6586ca922faaa4009c-gtm-nkvpl9h7-v1",
   "transform_version": "gtm-nkvpl9h7-v1",
-  "tip_height": 35355,
-  "tip_hash": "007c0166a7c62084d613f0e165ddab60709274a78f6ef306190a0826d943aff8",
+  "tip_height": 38151,
+  "tip_hash": "019966efb64045f289b01cb25f75faaefaa9e6ef02688ca5b6f2db3c4056aaa3",
   "published_path": "/mainnet-archive/"
 }
