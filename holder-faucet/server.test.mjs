@@ -74,7 +74,12 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
         } } } } }] };
       return { ok: true, text: async () => JSON.stringify({ id, result }), json: async () => ({ id, result }) };
     }, humanFetchImpl: async () => ({ ok: true, json: async () => ({ success: true, hostname: 'catecash.com', action: 'holder_claim' }) }),
-    payoutFetchImpl: async () => { payoutCalls++; return { ok: true, json: async () => ({ txid: 'a'.repeat(64) }) }; } });
+    payoutFetchImpl: async () => {
+      payoutCalls++;
+      return payoutCalls === 1
+        ? { status: 503, ok: false, json: async () => ({ error: 'Faucet wallet has insufficient spendable balance' }) }
+        : { status: 200, ok: true, json: async () => ({ txid: 'a'.repeat(64) }) };
+    } });
     const request = (path, body) => new Promise(resolve => {
       const req = Readable.from(body == null ? [] : [JSON.stringify(body)]);
       Object.assign(req, { method: body == null ? 'GET' : 'POST', url: path, headers: { origin: 'https://catecash.com',
@@ -93,12 +98,19 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
     assert.equal(payoutCalls, 0);
     const challenge = (await request('/api/holder/challenge', { solanaAddress: owner, cateAddress: destination, purpose: 'claim' })).body;
     const signature = sign(null, Buffer.from(challenge.message), privateKey).toString('base64url');
-    const result = await request('/api/holder/claim', { nonce: challenge.nonce, signature, turnstileToken: 'human' });
+    const oversized = await request('/api/holder/claim', { nonce: challenge.nonce, signature, turnstileToken: 'human' });
+    assert.equal(oversized.status, 503);
+    assert.equal(oversized.body.state, 'depleted');
+    assert.equal((await request('/api/holder/status')).body.claimsOpen, true);
+    const retryChallenge = (await request('/api/holder/challenge', { solanaAddress: owner, cateAddress: destination, purpose: 'claim' })).body;
+    const retrySignature = sign(null, Buffer.from(retryChallenge.message), privateKey).toString('base64url');
+    const result = await request('/api/holder/claim', { nonce: retryChallenge.nonce, signature: retrySignature, turnstileToken: 'human' });
     assert.equal(result.status, 200);
     assert.equal(result.body.txid, 'a'.repeat(64));
-    assert.equal(payoutCalls, 1);
-    assert.equal(ledger.claims[0].state, 'submitted');
-    assert.equal((await request('/api/holder/claim', { nonce: challenge.nonce, signature, turnstileToken: 'human' })).status, 403);
+    assert.equal(payoutCalls, 2);
+    assert.equal(ledger.claims[0].state, 'failed');
+    assert.equal(ledger.claims[1].state, 'submitted');
+    assert.equal((await request('/api/holder/claim', { nonce: retryChallenge.nonce, signature: retrySignature, turnstileToken: 'human' })).status, 403);
     server.close();
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });

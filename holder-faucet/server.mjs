@@ -62,7 +62,8 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
           minSlot: proof.slot, rpcUrl, fetchImpl, now });
         const receipt = await payVerifiedHolder({ proof: { ...proof, atoms: stable.stableAtoms, slot: stable.finalizedSlot },
           clientIp, policy, ledger, now, fetchImpl: payoutFetchImpl });
-        if (receipt.state === 'depleted') claimsDepleted = true;
+        // A large reward may exceed the remaining wallet balance while smaller claims still fit.
+        if (receipt.state === 'depleted' && stable.stableAtoms === policy.minimumAtoms) claimsDepleted = true;
         return respond(res, receipt.state === 'submitted' ? 200 : 503, receipt);
       } catch (error) {
         const status = /cooldown|daily_limit|total_limit|busy/i.test(error.message) ? 429 :
