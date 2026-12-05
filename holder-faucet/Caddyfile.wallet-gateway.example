@@ -1,0 +1,13 @@
+# Add this matcher and handle to the existing wallet.catecash.com Caddyfile
+# on catecash-mainnet-candidate-gateway. Keep the existing /api/faucet/payout route.
+# The web host 2.31.193.179 is the only remote peer allowed to reach the signer.
+@holder_payout {
+    method POST
+    path /api/faucet/holder-payout
+    remote_ip 2.31.193.179
+}
+# Place inside the existing route block, before the browser gateway handle:
+handle @holder_payout {
+    rewrite * /holder-claim
+    reverse_proxy 127.0.0.1:3081
+}

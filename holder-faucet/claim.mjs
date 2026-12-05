@@ -17,8 +17,9 @@ export function holderClaimPolicyFromEnv(env = process.env) {
       amountAtoms > dailyCapAtoms || dailyCapAtoms > totalCapAtoms ||
       dailyCapAtoms > 100_000_000n || totalCapAtoms > 1_000_000_000n) throw new Error('Unsafe holder claim policy');
   const payoutUrl = new URL(env.HOLDER_PAYOUT_URL);
-  if (payoutUrl.pathname !== '/holder-claim' || (payoutUrl.protocol !== 'https:' &&
-      !(payoutUrl.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1'].includes(payoutUrl.hostname)))) throw new Error('Invalid holder payout URL');
+  if (payoutUrl.href !== 'https://wallet.catecash.com/api/faucet/holder-payout' &&
+      !(payoutUrl.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1'].includes(payoutUrl.hostname) &&
+        payoutUrl.pathname === '/holder-claim' && !payoutUrl.search && !payoutUrl.hash)) throw new Error('Invalid holder payout URL');
   if (!env.PAYOUT_TOKEN_FILE || !env.HOLDER_TURNSTILE_SECRET_FILE || !env.HOLDER_TURNSTILE_SITE_KEY || !env.HOLDER_LEDGER_DIR) throw new Error('Missing holder claim configuration');
   const payoutToken = readFileSync(env.PAYOUT_TOKEN_FILE, 'utf8').trim();
   const turnstileSecret = readFileSync(env.HOLDER_TURNSTILE_SECRET_FILE, 'utf8').trim();
