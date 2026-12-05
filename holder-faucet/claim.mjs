@@ -8,12 +8,13 @@ const integer = (value, name) => {
 
 export function holderClaimPolicyFromEnv(env = process.env) {
   if (env.HOLDER_CLAIMS_ENABLED !== 'true') return null;
+  if (env.HOLDER_TRANSFER_RULE !== 'token_account_idle_24h') throw new Error('24-hour transfer-free rule is required');
   const amountAtoms = integer(env.HOLDER_AMOUNT_ATOMS, 'holder amount');
   const minimumAtoms = integer(env.HOLDER_MIN_TOKEN_ATOMS, 'holder minimum balance');
   const dailyCapAtoms = integer(env.HOLDER_DAILY_CAP_ATOMS, 'holder daily cap');
   const totalCapAtoms = integer(env.HOLDER_TOTAL_CAP_ATOMS, 'holder total cap');
   const cooldownHours = Number(env.HOLDER_COOLDOWN_HOURS);
-  if (!Number.isSafeInteger(cooldownHours) || cooldownHours < 1 || cooldownHours > 8760 ||
+  if (!Number.isSafeInteger(cooldownHours) || cooldownHours < 24 || cooldownHours > 8760 ||
       amountAtoms > dailyCapAtoms || dailyCapAtoms > totalCapAtoms ||
       dailyCapAtoms > 100_000_000n || totalCapAtoms > 1_000_000_000n) throw new Error('Unsafe holder claim policy');
   const payoutUrl = new URL(env.HOLDER_PAYOUT_URL);
@@ -26,7 +27,8 @@ export function holderClaimPolicyFromEnv(env = process.env) {
   if (!payoutToken || !turnstileSecret) throw new Error('Empty holder claim secret');
   return { amountAtoms, minimumAtoms, dailyCapAtoms, totalCapAtoms,
     cooldownMs: cooldownHours * 3_600_000, payoutUrl: payoutUrl.href, payoutToken,
-    turnstileSecret, turnstileSiteKey: env.HOLDER_TURNSTILE_SITE_KEY, ledgerDir: env.HOLDER_LEDGER_DIR };
+    turnstileSecret, turnstileSiteKey: env.HOLDER_TURNSTILE_SITE_KEY, ledgerDir: env.HOLDER_LEDGER_DIR,
+    transferRule: 'token_account_idle_24h' };
 }
 
 export async function verifyHuman(token, clientIp, policy, fetchImpl = fetch) {

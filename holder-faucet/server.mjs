@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { Ledger } from '../faucet/ledger.mjs';
-import { ChallengeStore, proveCurrentHolding, verifyCurrentHolder } from './verification.mjs';
+import { ChallengeStore, proveCurrentHolding, stableHolderBalance, verifyCurrentHolder } from './verification.mjs';
 import { holderClaimPolicyFromEnv, payVerifiedHolder, verifyHuman } from './claim.mjs';
 
 function respond(res, status, body) {
@@ -22,6 +22,7 @@ async function readJson(req) {
 export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fetchImpl, now = Date.now,
   policy = null, ledger = policy ? new Ledger(policy.ledgerDir) : null,
   humanFetchImpl = fetch, payoutFetchImpl = fetch } = {}) {
+  if (policy && (policy.transferRule !== 'token_account_idle_24h' || policy.cooldownMs < 86_400_000)) throw new Error('24-hour transfer-free rule and daily cooldown are required');
   const store = new ChallengeStore({ origin, now });
   const recent = new Map();
   const handle = async (req, res) => {
@@ -55,7 +56,10 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
         await verifyHuman(input.turnstileToken, clientIp, policy, humanFetchImpl);
         const proof = await verifyCurrentHolder({ store, nonce: input.nonce, signature: input.signature,
           minimumAtoms: policy.minimumAtoms, rpcUrl, fetchImpl, purpose: 'claim' });
-        const receipt = await payVerifiedHolder({ proof, clientIp, policy, ledger, now, fetchImpl: payoutFetchImpl });
+        const stable = await stableHolderBalance({ tokenAccounts: proof.tokenAccounts, minimumAtoms: policy.minimumAtoms,
+          minSlot: proof.slot, rpcUrl, fetchImpl, now });
+        const receipt = await payVerifiedHolder({ proof: { ...proof, atoms: stable.stableAtoms, slot: stable.finalizedSlot },
+          clientIp, policy, ledger, now, fetchImpl: payoutFetchImpl });
         return respond(res, receipt.state === 'submitted' ? 200 : 503, receipt);
       } catch (error) {
         const status = /cooldown|daily_limit|total_limit|busy/i.test(error.message) ? 429 :

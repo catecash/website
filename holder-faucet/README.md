@@ -12,6 +12,8 @@ The website already runs Catedenity at `/api/catedenity/*`. Its browser helper u
 
 The Chrome plugin's approval window and `/earn/` page now provide a two-step connection: share public addresses, then approve an exact challenge. The API consumes a verification-purpose challenge and returns the observed token balance. A separate claim-purpose challenge is required for a payout; a verification signature cannot be used to claim. No login cookie is created. The browser-supplied address or balance is never authoritative.
 
+Before a claim, the API checks every positive CATECASH Token-2022 account against finalized Solana transaction history. An account contributes to the eligible balance only if its latest recorded transaction is more than 24 hours old. Any transaction touching that token account resets the clock, even if it was not a transfer. The claim cooldown is at least 24 hours. Missing history, stale finalized time, or RPC errors fail closed. This is a rolling holding rule, not lifetime token provenance: tokens transferred to another wallet can become eligible again after 24 hours there. A pending, unfinalized transfer may not yet appear in the finalized check, so launch requires a reliable indexed RPC and monitoring.
+
 ## Payout path, still closed
 
 With an explicit policy, the holder API verifies a Turnstile response, consumes a fresh claim-purpose Solana signature, rechecks the finalized CATECASH balance, evaluates owner/address/visitor cooldowns and allocation caps, and durably reserves a claim. It then submits the reserved claim ID to the **existing mainnet faucet payout signer** at `/holder-claim`. That signer uses the same host-mounted payout wallet key, transaction signer, Zebra RPC verification, broadcast, and shared payout ledger as the starter faucet. It accepts the configured holder amount only when `HOLDER_PAYOUT_ENABLED=true`, enforces a separate holder budget within the existing global budget, and retains ambiguous broadcasts for manual reconciliation. The holder API likewise keeps an ambiguous payout reserved; it never retries with a fresh ID. Both gates default off.
@@ -20,9 +22,9 @@ The website Compose service is for local preview. For production, `compose.host.
 
 ## Before claims can open
 
-- Publish the minimum qualifying balance and the reward policy: fixed or proportional amount, claim interval or one-time rule, total and daily budgets, and how a transfer between wallets affects eligibility. These amounts have deliberately not been chosen here.
+- Publish the minimum qualifying balance and reward amount, plus total and daily budgets. The current signer supports a fixed amount per claim; a proportional amount needs an additional code change. These amounts have deliberately not been chosen here.
 - Test the wallet approval window in a real Chrome extension and the candidate site in an isolated container. Verify account changes, expiry, replay, cancellation, browser restart, and the complete Turnstile plus claim flow. The existing Ethereum-only login cannot stand in for this.
-- Decide how token transfers between Solana wallets affect eligibility. The current owner/address/visitor cooldowns cannot prevent a holder from moving tokens between fresh accounts. Set a small allocation and monitor abuse before opening.
+- Confirm a reliable finalized Solana RPC that serves indexed token-account signature history; the public RPC may rate-limit the required queries. Monitor the accepted 24-hour rule, including transfers to a fresh wallet after a claim.
 - Confirm a Turnstile site key valid for `catecash.com`, configure the holder minimum, amount, cooldown, daily and total caps, and provision the restricted holder ledger directory. Configure the matching amount and caps on the existing payout signer. No new payout wallet or key is needed.
 - Complete a separately reviewed infrastructure release on the web and wallet-gateway hosts for the signer update, holder container, both Caddy routes, and read-only secret mounts. Reconcile both ledgers and test a small payout, reserve exhaustion, wrong-network rejection, and ambiguous broadcast recovery before setting either enable gate to `true`.
 

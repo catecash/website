@@ -102,6 +102,8 @@ export async function currentHolderBalance(solanaAddress, { rpcUrl = 'https://ap
   if (!Number.isSafeInteger(accounts?.context?.slot) || accounts.context.slot < minSlot ||
       !Array.isArray(accounts.value) || accounts.value.length > 100) throw new Error('Invalid holder account response');
   let atoms = 0n;
+  const tokenAccounts = [];
+  const seenAccounts = new Set();
   for (const row of accounts.value) {
     const info = row?.account?.data?.parsed?.info;
     const amount = info?.tokenAmount?.amount;
@@ -110,21 +112,61 @@ export async function currentHolderBalance(solanaAddress, { rpcUrl = 'https://ap
         typeof amount !== 'string' || !/^(?:0|[1-9]\d*)$/.test(amount) || BigInt(amount) > MAX_TOKEN_ATOMS) {
       throw new Error('Invalid holder token account');
     }
+    decodeBase58(row.pubkey, 32);
+    if (seenAccounts.has(row.pubkey)) throw new Error('Duplicate holder token account');
+    seenAccounts.add(row.pubkey);
     atoms += BigInt(amount);
+    if (BigInt(amount) > 0n) tokenAccounts.push({ address: row.pubkey, atoms: BigInt(amount) });
   }
-  return { atoms, slot: accounts.context.slot };
+  return { atoms, slot: accounts.context.slot, tokenAccounts };
 }
 
 export async function verifyCurrentHolder({ store, nonce, signature, minimumAtoms, rpcUrl, fetchImpl, purpose = 'verify' }) {
   if (typeof minimumAtoms !== 'bigint' || minimumAtoms <= 0n) throw new Error('A positive holder threshold is required');
   const { solanaAddress, cateAddress } = store.consume(nonce, signature, purpose);
-  const { atoms, slot } = await currentHolderBalance(solanaAddress, { rpcUrl, fetchImpl });
+  const { atoms, slot, tokenAccounts } = await currentHolderBalance(solanaAddress, { rpcUrl, fetchImpl });
   if (atoms < minimumAtoms) throw new Error('CATECASH holding is below the required amount');
-  return { solanaAddress, cateAddress, atoms, slot };
+  return { solanaAddress, cateAddress, atoms, slot, tokenAccounts };
 }
 
 export async function proveCurrentHolding({ store, nonce, signature, rpcUrl, fetchImpl }) {
   const { solanaAddress, cateAddress } = store.consume(nonce, signature);
   const { atoms, slot } = await currentHolderBalance(solanaAddress, { rpcUrl, fetchImpl });
   return { solanaAddress, cateAddress, atoms, slot };
+}
+
+export async function stableHolderBalance({ tokenAccounts, minimumAtoms, minSlot, rpcUrl = 'https://api.mainnet-beta.solana.com',
+  fetchImpl = fetch, now = Date.now }) {
+  if (!Array.isArray(tokenAccounts) || tokenAccounts.length < 1 || tokenAccounts.length > 100 ||
+      typeof minimumAtoms !== 'bigint' || minimumAtoms <= 0n || !Number.isSafeInteger(minSlot)) throw new Error('Invalid holding history request');
+  const url = new URL(rpcUrl);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1'].includes(url.hostname))) throw new Error('Invalid Solana RPC URL');
+  const rpc = async (method, params) => {
+    const response = await fetchImpl(url, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: method, method, params }), signal: AbortSignal.timeout(8_000) });
+    if (!response.ok) throw new Error('Solana history unavailable');
+    const body = await response.json();
+    if (body.id !== method || body.error || body.result == null) throw new Error('Solana history incomplete');
+    return body.result;
+  };
+  const tipSlot = await rpc('getSlot', [{ commitment: 'finalized' }]);
+  if (!Number.isSafeInteger(tipSlot) || tipSlot < minSlot) throw new Error('Solana finalized tip is stale');
+  const tipTime = await rpc('getBlockTime', [tipSlot]);
+  const currentSeconds = Math.floor(now() / 1000);
+  if (!Number.isSafeInteger(tipTime) || tipTime > currentSeconds + 30 || currentSeconds - tipTime > 120) throw new Error('Solana finalized time is stale');
+  const cutoff = tipTime - 24 * 60 * 60;
+  let stableAtoms = 0n;
+  for (const account of tokenAccounts) {
+    decodeBase58(account.address, 32);
+    if (typeof account.atoms !== 'bigint' || account.atoms <= 0n) throw new Error('Invalid holder token account');
+    const signatures = await rpc('getSignaturesForAddress', [account.address,
+      { limit: 1, commitment: 'finalized', minContextSlot: tipSlot }]);
+    if (!Array.isArray(signatures) || signatures.length !== 1 ||
+        !Number.isSafeInteger(signatures[0].blockTime) || !Number.isSafeInteger(signatures[0].slot) ||
+        signatures[0].slot > tipSlot || signatures[0].confirmationStatus !== 'finalized') throw new Error('Solana account history incomplete');
+    // Any recent transaction touching the token account is treated as movement.
+    if (signatures[0].blockTime <= cutoff) stableAtoms += account.atoms;
+  }
+  if (stableAtoms < minimumAtoms) throw new Error('CATECASH holding has not been transfer-free for 24 hours');
+  return { stableAtoms, finalizedSlot: tipSlot, cutoff };
 }

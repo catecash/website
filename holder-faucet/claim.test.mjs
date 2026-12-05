@@ -12,7 +12,7 @@ const policy = { amountAtoms: 5_000_000n, minimumAtoms: 2_000_000n, dailyCapAtom
 
 test('holder payouts stay disabled until every policy and secret is supplied', () => {
   assert.equal(holderClaimPolicyFromEnv({}), null);
-  assert.throws(() => holderClaimPolicyFromEnv({ HOLDER_CLAIMS_ENABLED: 'true' }), /Invalid holder amount/);
+  assert.throws(() => holderClaimPolicyFromEnv({ HOLDER_CLAIMS_ENABLED: 'true' }), /transfer-free rule/);
 });
 
 test('configured holder payout URL is pinned to the existing mainnet gateway', () => {
@@ -20,11 +20,12 @@ test('configured holder payout URL is pinned to the existing mainnet gateway', (
   try {
     const payoutToken = join(directory, 'payout-token'), turnstile = join(directory, 'turnstile');
     writeFileSync(payoutToken, 'test-token'); writeFileSync(turnstile, 'test-secret');
-    const env = { HOLDER_CLAIMS_ENABLED: 'true', HOLDER_AMOUNT_ATOMS: '5000000', HOLDER_MIN_TOKEN_ATOMS: '1000000',
+    const env = { HOLDER_CLAIMS_ENABLED: 'true', HOLDER_TRANSFER_RULE: 'token_account_idle_24h', HOLDER_AMOUNT_ATOMS: '5000000', HOLDER_MIN_TOKEN_ATOMS: '1000000',
       HOLDER_DAILY_CAP_ATOMS: '10000000', HOLDER_TOTAL_CAP_ATOMS: '50000000', HOLDER_COOLDOWN_HOURS: '24',
       HOLDER_PAYOUT_URL: 'https://wallet.catecash.com/api/faucet/holder-payout', PAYOUT_TOKEN_FILE: payoutToken,
       HOLDER_TURNSTILE_SECRET_FILE: turnstile, HOLDER_TURNSTILE_SITE_KEY: 'test-public-key', HOLDER_LEDGER_DIR: directory };
     assert.equal(holderClaimPolicyFromEnv(env).payoutUrl, env.HOLDER_PAYOUT_URL);
+    assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_TRANSFER_RULE: 'balance_only' }), /transfer-free rule/);
     assert.throws(() => holderClaimPolicyFromEnv({ ...env, HOLDER_PAYOUT_URL: 'https://evil.example/holder-claim' }), /Invalid holder payout URL/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });

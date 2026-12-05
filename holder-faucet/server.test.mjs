@@ -23,7 +23,7 @@ test('closed holder API verifies wallet proof but offers no claim endpoint', asy
     const { id, method } = JSON.parse(options.body);
     const result = method === 'getGenesisHash' ? SOLANA_GENESIS : method === 'getSlot' ? 123 :
       method === 'getAccountInfo' ? { value: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'mint', info: { decimals: 6, isInitialized: true } } } } } :
-      { context: { slot: 123 }, value: [{ account: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'account', info: {
+      { context: { slot: 123 }, value: [{ pubkey: '11111111111111111111111111111111', account: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'account', info: {
         owner, mint: CATECASH_MINT, tokenAmount: { amount: '2500000', decimals: 6 }
       } } } } }] };
     return { ok: true, text: async () => JSON.stringify({ id, result }) };
@@ -59,17 +59,20 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
     const ledger = new Ledger(directory);
     let payoutCalls = 0;
     const server = createHolderServer({ ledger, policy: {
+      transferRule: 'token_account_idle_24h',
       minimumAtoms: 1_000_000n, amountAtoms: 5_000_000n, dailyCapAtoms: 5_000_000n,
       totalCapAtoms: 5_000_000n, cooldownMs: 86_400_000, payoutUrl: 'http://127.0.0.1:3081/holder-claim',
       payoutToken: 'test-token', turnstileSecret: 'test-secret', turnstileSiteKey: 'test-site-key'
     }, fetchImpl: async (_url, options) => {
       const { id, method } = JSON.parse(options.body);
       const result = method === 'getGenesisHash' ? SOLANA_GENESIS : method === 'getSlot' ? 100 :
+        method === 'getBlockTime' ? Math.floor(Date.now() / 1000) - 30 :
+        method === 'getSignaturesForAddress' ? [{ slot: 90, blockTime: Math.floor(Date.now() / 1000) - 86_500, confirmationStatus: 'finalized' }] :
         method === 'getAccountInfo' ? { value: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'mint', info: { decimals: 6, isInitialized: true } } } } } :
-        { context: { slot: 100 }, value: [{ account: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'account', info: {
+        { context: { slot: 100 }, value: [{ pubkey: '11111111111111111111111111111111', account: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'account', info: {
           owner, mint: CATECASH_MINT, tokenAmount: { amount: '2500000', decimals: 6 }
         } } } } }] };
-      return { ok: true, text: async () => JSON.stringify({ id, result }) };
+      return { ok: true, text: async () => JSON.stringify({ id, result }), json: async () => ({ id, result }) };
     }, humanFetchImpl: async () => ({ ok: true, json: async () => ({ success: true, hostname: 'catecash.com', action: 'holder_claim' }) }),
     payoutFetchImpl: async () => { payoutCalls++; return { ok: true, json: async () => ({ txid: 'a'.repeat(64) }) }; } });
     const request = (path, body) => new Promise(resolve => {
