@@ -76,11 +76,17 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
     }, humanFetchImpl: async () => ({ ok: true, json: async () => ({ success: true, hostname: 'catecash.com', action: 'holder_claim' }) }),
     payoutFetchImpl: async () => { payoutCalls++; return { ok: true, json: async () => ({ txid: 'a'.repeat(64) }) }; } });
     const request = (path, body) => new Promise(resolve => {
-      const req = Readable.from([JSON.stringify(body)]);
-      Object.assign(req, { method: 'POST', url: path, headers: { origin: 'https://catecash.com',
+      const req = Readable.from(body == null ? [] : [JSON.stringify(body)]);
+      Object.assign(req, { method: body == null ? 'GET' : 'POST', url: path, headers: { origin: 'https://catecash.com',
         'content-type': 'application/json', 'x-holder-client-ip': '127.0.0.1' }, socket: { remoteAddress: '127.0.0.1' } });
       server.emit('request', req, { writeHead(status) { this.status = status; }, end(text) { resolve({ status: this.status, body: JSON.parse(text) }); } });
     });
+    assert.equal((await request('/api/holder/status')).body.claimsOpen, true);
+    const verifyChallenge = (await request('/api/holder/challenge', { solanaAddress: owner, cateAddress: destination, purpose: 'verify' })).body;
+    const verifySignature = sign(null, Buffer.from(verifyChallenge.message), privateKey).toString('base64url');
+    const verified = await request('/api/holder/verify', { nonce: verifyChallenge.nonce, signature: verifySignature });
+    assert.equal(verified.status, 200);
+    assert.equal(verified.body.claimsOpen, true);
     const wrong = (await request('/api/holder/challenge', { solanaAddress: owner, cateAddress: destination, purpose: 'verify' })).body;
     const wrongSig = sign(null, Buffer.from(wrong.message), privateKey).toString('base64url');
     assert.equal((await request('/api/holder/claim', { nonce: wrong.nonce, signature: wrongSig, turnstileToken: 'human' })).status, 403);

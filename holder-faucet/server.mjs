@@ -74,7 +74,7 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
     try {
       const proof = await proveCurrentHolding({ store, nonce: input.nonce, signature: input.signature, rpcUrl, fetchImpl });
       return respond(res, 200, { solanaAddress: proof.solanaAddress, cateAddress: proof.cateAddress,
-        tokenAtoms: proof.atoms.toString(), observedSlot: proof.slot, claimsOpen: false });
+        tokenAtoms: proof.atoms.toString(), observedSlot: proof.slot, claimsOpen: Boolean(policy && !claimsDepleted) });
     } catch (error) {
       const status = /Challenge|signature|already used|expired/i.test(error.message) ? 401 : 503;
       return respond(res, status, { error: status === 401 ? 'Holder signature unavailable or invalid' : 'Holder verification unavailable' });

@@ -4,6 +4,8 @@ const details = document.querySelector('#holder-result');
 const claimPanel = document.querySelector('#holder-claim-panel');
 const claimButton = document.querySelector('#holder-claim');
 const claimMessage = document.querySelector('#holder-claim-message');
+const publicStatus = document.querySelector('#holder-public-status');
+const faqStatus = document.querySelector('#holder-faq-status');
 let status, account, widgetId;
 const formatAtoms = (atoms, places = 6) => {
   const value = BigInt(atoms);
@@ -34,8 +36,12 @@ async function post(path, body) {
 }
 
 fetch('/api/holder/status', { cache: 'no-store' }).then(async response => {
-  if (!response.ok) return;
+  if (!response.ok) throw new Error('Status unavailable');
   status = await response.json();
+  publicStatus.textContent = status.claimsOpen ? 'Claims are open' : 'Claims are closed';
+  faqStatus.textContent = status.claimsOpen
+    ? 'Yes, if you have at least 1 million eligible CATECASH, your qualifying token account has been idle for 24 hours, and you have not claimed in the past 24 hours. Use Catecash Chrome wallet 0.1.3 or later and complete the human check below.'
+    : 'Claims are currently closed. You can still verify your holding with Catecash Chrome wallet 0.1.3 or later.';
   if (!status.proofAvailable) return;
   verifyButton.disabled = false;
   message.textContent = status.claimsOpen ? 'Verify your holding before claiming.' : 'You can verify your holding. Claims remain closed.';
@@ -47,7 +53,7 @@ fetch('/api/holder/status', { cache: 'no-store' }).then(async response => {
     script.onload = () => { widgetId = window.turnstile.render('#holder-turnstile', { sitekey: status.turnstileSiteKey, action: 'holder_claim', theme: 'light' }); };
     document.head.append(script);
   }
-}).catch(() => {});
+}).catch(() => { publicStatus.textContent = 'Claims unavailable'; faqStatus.textContent = 'The claim service is unavailable right now. Please check again later.'; });
 
 verifyButton.addEventListener('click', async () => {
   verifyButton.disabled = true;
