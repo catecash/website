@@ -9,21 +9,13 @@ const integer = (value, name) => {
 export function holderClaimPolicyFromEnv(env = process.env) {
   if (env.HOLDER_CLAIMS_ENABLED !== 'true') return null;
   if (env.HOLDER_TRANSFER_RULE !== 'token_account_idle_24h') throw new Error('24-hour transfer-free rule is required');
-  const rewardMode = env.HOLDER_REWARD_MODE;
-  if (!['fixed', 'proportional'].includes(rewardMode)) throw new Error('Invalid holder reward mode');
-  const rateAtomsPerMillion = rewardMode === 'proportional' ? integer(env.HOLDER_RATE_ATOMS_PER_MILLION, 'holder rate') : null;
-  const amountAtoms = rewardMode === 'fixed' ? integer(env.HOLDER_AMOUNT_ATOMS, 'holder amount') : null;
+  if (env.HOLDER_REWARD_MODE !== 'proportional') throw new Error('Proportional holder reward mode is required');
+  const rateAtomsPerMillion = integer(env.HOLDER_RATE_ATOMS_PER_MILLION, 'holder rate');
   const minimumAtoms = integer(env.HOLDER_MIN_TOKEN_ATOMS, 'holder minimum balance');
-  const dailyCapAtoms = integer(env.HOLDER_DAILY_CAP_ATOMS, 'holder daily cap');
-  const totalCapAtoms = integer(env.HOLDER_TOTAL_CAP_ATOMS, 'holder total cap');
   const cooldownHours = Number(env.HOLDER_COOLDOWN_HOURS);
-  if (!Number.isSafeInteger(cooldownHours) || cooldownHours < 24 || cooldownHours > 8760 ||
-      minimumAtoms > 1_000_000_000_000_000n ||
-      (amountAtoms && amountAtoms > dailyCapAtoms) || dailyCapAtoms > totalCapAtoms ||
-      (rateAtomsPerMillion && (rateAtomsPerMillion > 100_000_000n ||
-        minimumAtoms * rateAtomsPerMillion < 1_000_000_000_000n ||
-        minimumAtoms * rateAtomsPerMillion / 1_000_000_000_000n > dailyCapAtoms)) ||
-      dailyCapAtoms > 100_000_000n || totalCapAtoms > 1_000_000_000n) throw new Error('Unsafe holder claim policy');
+  if (cooldownHours !== 24 || minimumAtoms > 1_000_000_000_000_000n ||
+      rateAtomsPerMillion !== 10_000_000n ||
+      minimumAtoms * rateAtomsPerMillion < 1_000_000_000_000n) throw new Error('Unsafe holder claim policy');
   const payoutUrl = new URL(env.HOLDER_PAYOUT_URL);
   if (payoutUrl.href !== 'https://wallet.catecash.com/api/faucet/holder-payout' &&
       !(payoutUrl.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1'].includes(payoutUrl.hostname) &&
@@ -32,7 +24,7 @@ export function holderClaimPolicyFromEnv(env = process.env) {
   const payoutToken = readFileSync(env.PAYOUT_TOKEN_FILE, 'utf8').trim();
   const turnstileSecret = readFileSync(env.HOLDER_TURNSTILE_SECRET_FILE, 'utf8').trim();
   if (!payoutToken || !turnstileSecret) throw new Error('Empty holder claim secret');
-  return { rewardMode, rateAtomsPerMillion, amountAtoms, minimumAtoms, dailyCapAtoms, totalCapAtoms,
+  return { rewardMode: 'proportional', rateAtomsPerMillion, minimumAtoms,
     cooldownMs: cooldownHours * 3_600_000, payoutUrl: payoutUrl.href, payoutToken,
     turnstileSecret, turnstileSiteKey: env.HOLDER_TURNSTILE_SITE_KEY, ledgerDir: env.HOLDER_LEDGER_DIR,
     transferRule: 'token_account_idle_24h' };
@@ -41,8 +33,7 @@ export function holderClaimPolicyFromEnv(env = process.env) {
 export function holderRewardAtoms(holdingAtoms, policy) {
   if (typeof holdingAtoms !== 'bigint' || holdingAtoms < policy.minimumAtoms) throw new Error('Holder balance is below the minimum');
   const amount = policy.rewardMode === 'proportional'
-    ? holdingAtoms * policy.rateAtomsPerMillion / 1_000_000_000_000n
-    : policy.rewardMode === 'fixed' ? policy.amountAtoms : null;
+    ? holdingAtoms * policy.rateAtomsPerMillion / 1_000_000_000_000n : null;
   if (typeof amount !== 'bigint' || amount <= 0n) throw new Error('Invalid holder reward');
   return amount;
 }
@@ -66,8 +57,7 @@ export async function payVerifiedHolder({ proof, clientIp, policy, ledger, now =
   const active = ledger.claims.filter(claim => claim.state !== 'failed');
   if (active.some(claim => claim.solanaAddress === proof.solanaAddress && time < claim.createdAt + policy.cooldownMs)) throw new Error('Holder cooldown active');
   const limits = { address: proof.cateAddress, ipHash, now: time, amountAtoms,
-    addressCooldownMs: policy.cooldownMs, ipCooldownMs: policy.cooldownMs,
-    dailyCapAtoms: policy.dailyCapAtoms, totalCapAtoms: policy.totalCapAtoms };
+    addressCooldownMs: policy.cooldownMs, ipCooldownMs: policy.cooldownMs };
   const allowed = ledger.evaluate(limits);
   if (!allowed.allowed) throw new Error(`Holder claim ${allowed.reason}`);
   const claim = { id: randomUUID(), solanaAddress: proof.solanaAddress, address: proof.cateAddress,
@@ -82,6 +72,10 @@ export async function payVerifiedHolder({ proof, clientIp, policy, ledger, now =
       signal: AbortSignal.timeout(30_000)
     });
     const receipt = await response.json();
+    if (response.status === 503 && receipt.error === 'Faucet wallet has insufficient spendable balance') {
+      ledger.mark(claim.id, 'failed');
+      return { state: 'depleted', claimId: claim.id };
+    }
     if (!response.ok || !/^[0-9a-fA-F]{64}$/.test(receipt.txid || '')) throw new Error('Payout needs reconciliation');
     ledger.mark(claim.id, 'submitted', receipt.txid.toLowerCase());
     return { state: 'submitted', txid: receipt.txid.toLowerCase(), claimId: claim.id };

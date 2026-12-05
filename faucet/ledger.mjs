@@ -37,8 +37,8 @@ export class Ledger {
     const daily = active.filter(claim => Math.floor(claim.createdAt / 86_400_000) === today)
       .reduce((sum, claim) => sum + BigInt(claim.amountAtoms), 0n);
     const total = active.reduce((sum, claim) => sum + BigInt(claim.amountAtoms), 0n);
-    if (daily + amountAtoms > dailyCapAtoms) return { allowed: false, reason: 'daily_limit' };
-    if (total + amountAtoms > totalCapAtoms) return { allowed: false, reason: 'total_limit' };
+    if (dailyCapAtoms != null && daily + amountAtoms > dailyCapAtoms) return { allowed: false, reason: 'daily_limit' };
+    if (totalCapAtoms != null && total + amountAtoms > totalCapAtoms) return { allowed: false, reason: 'total_limit' };
     if (active.some(claim => claim.state === 'reserved')) return { allowed: false, reason: 'busy' };
     return { allowed: true };
   }

@@ -25,17 +25,17 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
   if (policy && (policy.transferRule !== 'token_account_idle_24h' || policy.cooldownMs < 86_400_000)) throw new Error('24-hour transfer-free rule and daily cooldown are required');
   const store = new ChallengeStore({ origin, now });
   const recent = new Map();
+  let claimsDepleted = false;
   const handle = async (req, res) => {
     const path = new URL(req.url, origin).pathname;
-    if (req.method === 'GET' && path === '/api/holder/status') return respond(res, 200, { claimsOpen: Boolean(policy), proofAvailable: true,
+    if (req.method === 'GET' && path === '/api/holder/status') return respond(res, 200, { claimsOpen: Boolean(policy && !claimsDepleted), proofAvailable: true,
       turnstileSiteKey: policy?.turnstileSiteKey || null, rewardMode: policy?.rewardMode || null,
       amountAtoms: policy?.amountAtoms?.toString() || null,
       rateAtomsPerMillion: policy?.rateAtomsPerMillion?.toString() || null,
       minimumAtoms: policy?.minimumAtoms?.toString() || null,
-      cooldownHours: policy ? policy.cooldownMs / 3_600_000 : null,
-      dailyCapAtoms: policy?.dailyCapAtoms?.toString() || null, totalCapAtoms: policy?.totalCapAtoms?.toString() || null });
+      cooldownHours: policy ? policy.cooldownMs / 3_600_000 : null });
     if (req.method !== 'POST' || !['/api/holder/challenge', '/api/holder/verify', '/api/holder/claim'].includes(path)) return respond(res, 404, { error: 'Not found' });
-    if (path === '/api/holder/claim' && !policy) return respond(res, 503, { error: 'Holder claims are closed' });
+    if (path === '/api/holder/claim' && (!policy || claimsDepleted)) return respond(res, 503, { error: 'Holder claims are closed' });
     if (req.headers.origin !== origin) return respond(res, 403, { error: 'Origin mismatch' });
     const ip = req.headers['x-holder-client-ip'] || req.socket.remoteAddress || 'unknown';
     const window = recent.get(ip) || { since: now(), count: 0 };
@@ -47,7 +47,7 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
     try { input = await readJson(req); }
     catch { return respond(res, 400, { error: 'Invalid request' }); }
     if (path === '/api/holder/challenge') {
-      if (input.purpose === 'claim' && !policy) return respond(res, 503, { error: 'Holder claims are closed' });
+      if (input.purpose === 'claim' && (!policy || claimsDepleted)) return respond(res, 503, { error: 'Holder claims are closed' });
       try { return respond(res, 200, store.issue(input.solanaAddress, input.cateAddress, input.purpose || 'verify')); }
       catch { return respond(res, 400, { error: 'Invalid holder addresses' }); }
     }
@@ -62,6 +62,7 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
           minSlot: proof.slot, rpcUrl, fetchImpl, now });
         const receipt = await payVerifiedHolder({ proof: { ...proof, atoms: stable.stableAtoms, slot: stable.finalizedSlot },
           clientIp, policy, ledger, now, fetchImpl: payoutFetchImpl });
+        if (receipt.state === 'depleted') claimsDepleted = true;
         return respond(res, receipt.state === 'submitted' ? 200 : 503, receipt);
       } catch (error) {
         const status = /cooldown|daily_limit|total_limit|busy/i.test(error.message) ? 429 :

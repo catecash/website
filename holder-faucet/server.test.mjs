@@ -60,8 +60,8 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
     let payoutCalls = 0;
     const server = createHolderServer({ ledger, policy: {
       transferRule: 'token_account_idle_24h',
-      rewardMode: 'fixed', minimumAtoms: 1_000_000n, amountAtoms: 5_000_000n, dailyCapAtoms: 5_000_000n,
-      totalCapAtoms: 5_000_000n, cooldownMs: 86_400_000, payoutUrl: 'http://127.0.0.1:3081/holder-claim',
+      rewardMode: 'proportional', minimumAtoms: 1_000_000_000_000n, rateAtomsPerMillion: 10_000_000n,
+      cooldownMs: 86_400_000, payoutUrl: 'http://127.0.0.1:3081/holder-claim',
       payoutToken: 'test-token', turnstileSecret: 'test-secret', turnstileSiteKey: 'test-site-key'
     }, fetchImpl: async (_url, options) => {
       const { id, method } = JSON.parse(options.body);
@@ -70,7 +70,7 @@ test('configured claim route pays only a fresh claim-purpose holder proof', asyn
         method === 'getSignaturesForAddress' ? [{ slot: 90, blockTime: Math.floor(Date.now() / 1000) - 86_500, confirmationStatus: 'finalized' }] :
         method === 'getAccountInfo' ? { value: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'mint', info: { decimals: 6, isInitialized: true } } } } } :
         { context: { slot: 100 }, value: [{ pubkey: '11111111111111111111111111111111', account: { owner: TOKEN_2022_PROGRAM, data: { parsed: { type: 'account', info: {
-          owner, mint: CATECASH_MINT, tokenAmount: { amount: '2500000', decimals: 6 }
+          owner, mint: CATECASH_MINT, tokenAmount: { amount: '2500000000000', decimals: 6 }
         } } } } }] };
       return { ok: true, text: async () => JSON.stringify({ id, result }), json: async () => ({ id, result }) };
     }, humanFetchImpl: async () => ({ ok: true, json: async () => ({ success: true, hostname: 'catecash.com', action: 'holder_claim' }) }),
