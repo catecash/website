@@ -40,7 +40,10 @@ fetch('/api/holder/status', { cache: 'no-store' }).then(async response => {
   verifyButton.disabled = false;
   message.textContent = status.claimsOpen ? 'Verify your holding before claiming.' : 'You can verify your holding. Claims remain closed.';
   if (status.claimsOpen && status.turnstileSiteKey) {
-    document.querySelector('#holder-claim-terms').textContent = `Minimum holding: ${formatAtoms(status.minimumAtoms)} CATECASH. Reward: ${formatAtoms(status.amountAtoms, 8)} CATE per approved claim. Cooldown: ${status.cooldownHours} hours. Daily allocation: ${formatAtoms(status.dailyCapAtoms, 8)} CATE. Total allocation: ${formatAtoms(status.totalCapAtoms, 8)} CATE, while reserves last.`;
+    const reward = status.rewardMode === 'proportional'
+      ? `${formatAtoms(status.rateAtomsPerMillion, 8)} CATE per 1 million eligible CATECASH, up to ${formatAtoms(status.maxClaimAtoms, 8)} CATE per claim`
+      : `${formatAtoms(status.amountAtoms, 8)} CATE per approved claim`;
+    document.querySelector('#holder-claim-terms').textContent = `Minimum holding: ${formatAtoms(status.minimumAtoms)} CATECASH. Reward: ${reward}. The qualifying token account must have no recorded activity for 24 hours. Cooldown: ${status.cooldownHours} hours. Daily allocation: ${formatAtoms(status.dailyCapAtoms, 8)} CATE. Total allocation: ${formatAtoms(status.totalCapAtoms, 8)} CATE, while reserves last.`;
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.onload = () => { widgetId = window.turnstile.render('#holder-turnstile', { sitekey: status.turnstileSiteKey, action: 'holder_claim', theme: 'light' }); };

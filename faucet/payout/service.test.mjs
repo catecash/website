@@ -44,7 +44,7 @@ test('holder route uses the existing wallet and shared ledger only after explici
     assert.equal((await invoke(closed, body, 'secret', '/holder-claim')).status, 503);
     assert.equal(ledger.records.length, 0);
     const server = createPayoutService({ token: 'secret', wallet, ledger, rpc, signer,
-      holderPolicy: { enabled: true, amountAtoms: 5_000_000n, maxDailyAtoms: 5_000_000n, maxTotalAtoms: 5_000_000n } });
+      holderPolicy: { enabled: true, maxClaimAtoms: 5_000_000n, maxDailyAtoms: 5_000_000n, maxTotalAtoms: 5_000_000n } });
     assert.equal((await invoke(server, body, 'secret', '/holder-claim')).status, 200);
     assert.equal(ledger.records[0].kind, 'holder');
     assert.equal(ledger.records[0].amountAtoms, '5000000');
@@ -52,6 +52,33 @@ test('holder route uses the existing wallet and shared ledger only after explici
     assert.equal((await invoke(server, { ...body, id: randomUUID() }, 'secret', '/holder-claim')).status, 503);
     assert.equal((await invoke(server, { ...body, amountAtoms: '10000000', id: randomUUID() }, 'secret', '/holder-claim')).status, 400);
     assert.equal((await invoke(server, { ...body, amountAtoms: '10000000', id: randomUUID() })).status, 200);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('holder signer accepts variable bounded amounts within its shared budget', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'cate-holder-variable-'));
+  try {
+    const wallet = { secret: Buffer.alloc(32, 1), address: addressFromSecret(Buffer.alloc(32, 1)) };
+    const ledger = new PayoutLedger(join(directory, 'payouts.json'));
+    const rpc = async method => {
+      if (method === 'getblockchaininfo') return { chain: 'catecash-mainnet', blocks: 300 };
+      if (method === 'getblockhash') return '050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323';
+      if (method === 'getaddressutxos') return [];
+      if (method === 'sendrawtransaction') return txid;
+      throw new Error('Unexpected RPC');
+    };
+    const signer = input => ({ network: 'mainnet', source_address: wallet.address,
+      destination, amount: input.amount, raw_hex: 'aabb', fee: '10000' });
+    const server = createPayoutService({ token: 'secret', wallet, ledger, rpc, signer,
+      holderPolicy: { enabled: true, maxClaimAtoms: 20_000_000n,
+        maxDailyAtoms: 30_000_000n, maxTotalAtoms: 30_000_000n } });
+    const body = amountAtoms => ({ id: randomUUID(), network: 'catecash-mainnet',
+      address: destination, amountAtoms: String(amountAtoms) });
+    assert.equal((await invoke(server, body(10_000_000), 'secret', '/holder-claim')).status, 200);
+    assert.equal((await invoke(server, body(20_000_000), 'secret', '/holder-claim')).status, 200);
+    assert.equal((await invoke(server, body(1), 'secret', '/holder-claim')).status, 503);
+    assert.equal((await invoke(server, body(20_000_001), 'secret', '/holder-claim')).status, 400);
+    assert.deepEqual(ledger.records.map(item => item.amountAtoms), ['10000000', '20000000']);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 

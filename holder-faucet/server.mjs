@@ -28,7 +28,10 @@ export function createHolderServer({ origin = 'https://catecash.com', rpcUrl, fe
   const handle = async (req, res) => {
     const path = new URL(req.url, origin).pathname;
     if (req.method === 'GET' && path === '/api/holder/status') return respond(res, 200, { claimsOpen: Boolean(policy), proofAvailable: true,
-      turnstileSiteKey: policy?.turnstileSiteKey || null, amountAtoms: policy?.amountAtoms?.toString() || null,
+      turnstileSiteKey: policy?.turnstileSiteKey || null, rewardMode: policy?.rewardMode || null,
+      amountAtoms: policy?.amountAtoms?.toString() || null,
+      rateAtomsPerMillion: policy?.rateAtomsPerMillion?.toString() || null,
+      maxClaimAtoms: policy?.maxClaimAtoms?.toString() || null,
       minimumAtoms: policy?.minimumAtoms?.toString() || null,
       cooldownHours: policy ? policy.cooldownMs / 3_600_000 : null,
       dailyCapAtoms: policy?.dailyCapAtoms?.toString() || null, totalCapAtoms: policy?.totalCapAtoms?.toString() || null });

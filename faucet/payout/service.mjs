@@ -102,8 +102,8 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, networ
   const expected = networkConfig(network);
   if (!token || !wallet?.address || !wallet?.secret || !ledger || !rpc || !signer) throw new Error('Incomplete payout configuration');
   if (!validAddress(wallet.address, network) || maxDailyAtoms > 100_000_000n || maxTotalAtoms > 1_000_000_000n) throw new Error('Unsafe payout configuration');
-  if (holderPolicy?.enabled && (network !== 'mainnet' || typeof holderPolicy.amountAtoms !== 'bigint' || holderPolicy.amountAtoms <= 0n ||
-      typeof holderPolicy.maxDailyAtoms !== 'bigint' || holderPolicy.maxDailyAtoms < holderPolicy.amountAtoms || holderPolicy.maxDailyAtoms > maxDailyAtoms ||
+  if (holderPolicy?.enabled && (network !== 'mainnet' || typeof holderPolicy.maxClaimAtoms !== 'bigint' || holderPolicy.maxClaimAtoms <= 0n ||
+      typeof holderPolicy.maxDailyAtoms !== 'bigint' || holderPolicy.maxDailyAtoms < holderPolicy.maxClaimAtoms || holderPolicy.maxDailyAtoms > maxDailyAtoms ||
       typeof holderPolicy.maxTotalAtoms !== 'bigint' || holderPolicy.maxTotalAtoms < holderPolicy.maxDailyAtoms || holderPolicy.maxTotalAtoms > maxTotalAtoms)) {
     throw new Error('Unsafe holder payout policy');
   }
@@ -120,9 +120,10 @@ export function createPayoutService({ token, wallet, ledger, rpc, signer, networ
     if (request.headers['content-type']?.split(';')[0] !== 'application/json') return send(415, { error: 'JSON required' });
     try {
       const body = await readBody(request);
-      const amountAtoms = holder ? holderPolicy.amountAtoms.toString() : AMOUNT_ATOMS;
+      const amountAtoms = holder ? body?.amountAtoms : AMOUNT_ATOMS;
       if (!UUID.test(body?.id) || request.headers['idempotency-key'] !== body.id || body.network !== expected.chain ||
-          body.amountAtoms !== amountAtoms || !validAddress(body.address, network) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
+          body.amountAtoms !== amountAtoms || (holder && (!/^[1-9]\d*$/.test(amountAtoms || '') || BigInt(amountAtoms) > holderPolicy.maxClaimAtoms)) ||
+          !validAddress(body.address, network) || body.address === wallet.address) return send(400, { error: 'Invalid payout request' });
       const prior = ledger.records.find(item => item.id === body.id);
       if (prior) {
         if (prior.address !== body.address || prior.amountAtoms !== body.amountAtoms || Boolean(prior.kind === 'holder') !== holder) return send(409, { error: 'Idempotency conflict' });
@@ -169,7 +170,7 @@ export function holderPolicyFromEnv(env = process.env) {
     if (!/^[1-9]\d*$/.test(value || '')) throw new Error(`Invalid ${name}`);
     return BigInt(value);
   };
-  return { enabled: true, amountAtoms: parse('HOLDER_PAYOUT_AMOUNT_ATOMS'),
+  return { enabled: true, maxClaimAtoms: parse('HOLDER_PAYOUT_MAX_CLAIM_ATOMS'),
     maxDailyAtoms: parse('HOLDER_PAYOUT_MAX_DAILY_ATOMS'), maxTotalAtoms: parse('HOLDER_PAYOUT_MAX_TOTAL_ATOMS') };
 }
 
