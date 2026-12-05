@@ -2,6 +2,8 @@
 
 Wallet sign-in building blocks for MetaMask and other EIP-1193 Ethereum wallets. This package does **not** connect to the Catecash browser extension, and a wallet signature alone is not a login session.
 
+The server-side `@catecash/catedenity/solana` export also verifies Ed25519 signatures from Solana accounts. It does not create a challenge, session, or browser wallet connection. The application must compare the signed message to its stored, single-use challenge and consume that challenge atomically. Do not treat an Ethereum SIWE session as proof of Solana account ownership.
+
 ## Install
 
 ```sh

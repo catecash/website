@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.js",
-    "./browser": "./src/browser.js"
+    "./browser": "./src/browser.js",
+    "./solana": "./src/solana.js"
   },
   "files": ["src", "README.md", "LICENSE"],
   "scripts": {
