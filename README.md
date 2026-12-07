@@ -2,7 +2,7 @@
 
 [Get started with Codex](CODEX.md): installation, credentials, launch, and monitoring.
 
-[Project plan](docs/project-plan.md): near-term network, wallet, token, NFT, launchpad, and swap targets.
+[Catecash Roadmap](https://github.com/orgs/catecash/projects/1): network, wallet, token, NFT, launchpad, and swap targets.
 
 ## Browser wallet downloads
 
