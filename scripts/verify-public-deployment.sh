@@ -33,7 +33,8 @@ done
 
 archive_commit="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$repo_dir/dist/mainnet-archive-release.json")"
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
-  "${base_url}/mainnet-archive/.source-commit" | grep -Fxq "$archive_commit"
+  --output "$tmp_dir/archive-commit" "${base_url}/mainnet-archive/.source-commit"
+grep -Fxq "$archive_commit" "$tmp_dir/archive-commit"
 
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
   --output "$tmp_dir/home.html" "${base_url}/"
@@ -75,7 +76,8 @@ for skill in \
 done
 
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
-  "${base_url}/skills/" | grep -q '<h1>Skills'
+  --output "$tmp_dir/skills.html" "${base_url}/skills/"
+grep -q '<h1>Skills' "$tmp_dir/skills.html"
 
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
   --output "$tmp_dir/sitemap.xml" "${base_url}/sitemap.xml"
