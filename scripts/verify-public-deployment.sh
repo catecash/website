@@ -40,10 +40,18 @@ curl --fail --silent --show-error --retry 5 --retry-all-errors \
   --output "$tmp_dir/home.html" "${base_url}/"
 grep -Fq "What if cate cash took Dogecoin’s spot?" "$tmp_dir/home.html"
 grep -Fq 'href="#faq">FAQ</a>' "$tmp_dir/home.html"
-grep -Fq '/main.js?v=faq-nav-20261202' "$tmp_dir/home.html"
+grep -Fq '/main.js?v=solana-archive-20261209' "$tmp_dir/home.html"
+grep -Fq 'Solana rewards archive' "$tmp_dir/home.html"
+grep -Fq 'Solana swap archive' "$tmp_dir/home.html"
 curl --fail --silent --show-error --retry 5 --retry-all-errors \
-  --output "$tmp_dir/main.js" "${base_url}/main.js?v=faq-nav-20261202"
+  --output "$tmp_dir/main.js" "${base_url}/main.js?v=solana-archive-20261209"
 grep -Fq 'function showFaqImmediately()' "$tmp_dir/main.js"
+
+for route in earn swap verify wallet; do
+  curl --fail --silent --show-error --retry 5 --retry-all-errors \
+    --output "$tmp_dir/${route}.html" "${base_url}/${route}/"
+  cmp "$repo_dir/dist/${route}/index.html" "$tmp_dir/${route}.html"
+done
 
 if [[ -n "${audit_report_id:-}" ]]; then
   if [[ "$audit_status" == completed_with_current_source_failure ]]; then
