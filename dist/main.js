@@ -1,4 +1,21 @@
 // Type "fun" or tap the header wordmark three times to find the hidden cat.
+document.documentElement.classList.add('js');
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('#site-nav');
+function closeMenu() {
+  siteNav?.classList.remove('open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+}
+menuToggle?.addEventListener('click', () => {
+  const open = siteNav?.classList.toggle('open') ?? false;
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
+siteNav?.addEventListener('click', event => {
+  if (event.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMenu();
+});
 let funKeys = '';
 let funTaps = 0;
 let lastFunTap = 0;

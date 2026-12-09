@@ -4,84 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123721">
-  <meta name="description" content="How the planned fixed-rate cate cash and Solana Catecoin swap works, and the exact Catecoin mint address.">
+  <meta name="description" content="The proposed Solana Catecoin and native Catecash swap is deprecated. No public swap, bridge, or redemption is available.">
   <link rel="canonical" href="https://catecash.com/swap/">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
   <link rel="stylesheet" href="/legal.css">
-  <title>cate cash and Catecoin swap · cate cash</title>
+  <title>Solana swap deprecated · Catecash</title>
   <style>
-    .swap-card{background:#fffdf2;border:1px solid #c9cbb0;padding:24px;margin:24px 0}
-    .swap-card h2{margin-top:0}
-    .swap-rate{font:400 clamp(1.7rem,5vw,3rem)/1.2 Georgia,'Times New Roman',serif;color:#153a26;margin:8px 0 14px}
-    .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
-    .price-figure{border:1px solid #b9c8a8;background:#f4f3df;padding:16px;margin:0}
-    .price-label,.price-detail{display:block;color:#536355;font-size:.9rem;line-height:1.5}
-    .price-value{display:block;color:#153a26;font:600 clamp(1.35rem,4vw,2rem)/1.25 Georgia,'Times New Roman',serif;margin:5px 0}
-    .price-status{min-height:1.6em}
-    .history-plots{display:grid;gap:12px;margin:14px 0}
-    .history-plot{min-width:0;margin:0;border:1px solid #d2d6bd;border-radius:8px;background:#f8f8ed;padding:10px}
-    .history-plot figcaption{font-size:.92rem;font-weight:700;margin:2px 4px 6px}
-    .history-plot figcaption small{display:block;font-weight:400;color:#536355}
-    .history-plot canvas{display:block;width:100%;height:118px}
-    .mint{display:block;padding:16px;background:#e8ebd6;border:1px solid #b9c8a8;font:600 .98rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
-    .swap-steps{padding-left:24px}
-    .swap-steps li{padding-left:6px;margin:12px 0;line-height:1.6}
-    .swap-note{border-left:4px solid #57744a;background:#e8ebd6;padding:18px 20px;line-height:1.6}
+    .notice{border-left:5px solid #8c6d35;background:#f2edd9;padding:20px 24px;margin:26px 0;line-height:1.65}
+    .identity{background:#fffdf2;border:1px solid #c9cbb0;padding:24px;margin:30px 0}
+    .identity code{display:block;overflow-wrap:anywhere;user-select:all;background:#e8ebd6;padding:14px;margin:14px 0}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/" aria-label="cate cash home">&lt; cate cash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/verify/">Verify identities</a><a href="/wallet/">Wallets</a></nav></div></header>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/" aria-label="Catecash home">&lt; catecash &gt;</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/verify/">Verify identities</a><a href="/wallet/">Wallets</a></nav></div></header>
   <main class="shell legal-main" id="main">
-    <p class="eyebrow"><span style="text-transform:none">cate cash</span> · SOLANA</p>
-    <h1>One proposed fixed-rate swap.</h1>
-    <p class="intro">Native cate cash CATE and Solana Catecoin are separate assets on separate chains. The Chrome wallet’s Mainnet Trade design uses one fixed amount in either direction:</p>
-
-    <section class="swap-card" aria-labelledby="rate-title">
-      <h2 id="rate-title">The exchange rate</h2>
-      <p class="swap-rate">1 cate cash CATE ⇄ 100 Catecoin</p>
-      <p>For example, a person offering 100 Catecoin seeks 1 native CATE. A person paying 1 native CATE seeks 100 Catecoin. This fixed ratio is a swap rule in the wallet code, not a USD price or a guarantee that a counterparty is available.</p>
+    <p class="eyebrow">Catecash · Solana archive</p>
+    <h1>The proposed Solana swap is deprecated.</h1>
+    <p class="intro">The cat has left this particular bridge drawing on the whiteboard. The proposed fixed-rate swap between native Catecash CATE and Solana Catecoin is no longer being presented as an upcoming feature.</p>
+    <p class="notice"><strong>Status:</strong> New Mainnet Catecoin orders are disabled. There is no public production swap, bridge, or redemption between these assets. Do not send either asset to an address expecting automatic conversion.</p>
+    <section class="identity" aria-labelledby="history-title">
+      <h2 id="history-title">Historical proposal</h2>
+      <p>The earlier design used a proposed rate of 1 native CATE to 100 Solana Catecoin. That was a design rule, not a market price, an available trade, or a promise of future support.</p>
     </section>
-
-    <section class="swap-card" aria-labelledby="price-title">
-      <h2 id="price-title">Market price reference</h2>
-      <p>DEX Screener may report a USD quote for the official Solana Catecoin mint. The native CATE figure below is a mathematical estimate using the proposed fixed ratio, not a native CATE market quote.</p>
-      <div class="price-grid">
-        <p class="price-figure"><span class="price-label">Native cate cash CATE estimate</span><strong class="price-value" id="native-cate-price">—</strong><span class="price-detail">Implied at the proposed 100:1 rate</span></p>
-        <p class="price-figure"><span class="price-label">Solana Catecoin quote</span><strong class="price-value" id="catecoin-price">Checking…</strong><span class="price-detail">Official mint on Solana</span></p>
-      </div>
-      <p class="price-status" id="price-status">Checking stored quotes…</p>
-      <h3 id="history-title">15-minute quote history</h3>
-      <p id="history-note" role="status">Loading stored observations…</p>
-      <div class="history-plots" id="history-plots" aria-labelledby="history-title">
-        <figure class="history-plot"><figcaption>Native CATE estimate (USD)<small>Implied at the proposed 100:1 rate</small></figcaption><canvas id="history-native" aria-hidden="true"></canvas></figure>
-        <figure class="history-plot"><figcaption>Solana Catecoin quote (USD)</figcaption><canvas id="history-catecoin" aria-hidden="true"></canvas></figure>
-        <figure class="history-plot"><figcaption>Solana Catecoin rolling 24-hour volume (USD)<small>Latest reported volume <strong id="volume-day-latest">—</strong></small></figcaption><canvas id="history-volume" aria-hidden="true"></canvas></figure>
-      </div>
-      <p><small>Times show when CateCash recorded each DEX Screener observation. Repeated quotes may reflect a cached response. The volume line shows a rolling 24-hour total at each observation.</small></p>
-      <p><a id="price-source" href="https://dexscreener.com/solana/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">View source on DEX Screener</a></p>
-      <p><small>Reference only. This page does not assert liquidity, depth, slippage, executable size, or swap availability.</small></p>
+    <section class="identity" aria-labelledby="mint-title">
+      <h2 id="mint-title">Identify the separate Solana token</h2>
+      <p>This historical Catecoin mint is on Solana Mainnet Beta. It is not a native Catecash address or a way to receive native CATE.</p>
+      <code>4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump</code>
+      <p><a href="/verify/#solana-catecoin">Compare the chain and token identifiers</a> · <a href="https://explorer.solana.com/address/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">Inspect the mint on Solana Explorer</a></p>
     </section>
-
-    <section aria-labelledby="how-title">
-      <h2 id="how-title">How a swap is intended to work</h2>
-      <ol class="swap-steps">
-        <li>A maker funds an offer with 100 Catecoin on Solana and shares the swap account address.</li>
-        <li>A taker verifies the funded offer, locks 1 transparent CATE on the cate cash chain, and saves a signed refund and encrypted recovery backup.</li>
-        <li>The two parties complete the claims across the chains. If a swap cannot complete, the design includes deadlines and refund paths.</li>
-      </ol>
-      <p class="swap-note"><strong>Status:</strong> New Mainnet Catecoin orders are disabled. The Chrome wallet flow has not passed a live wallet swap, and there is no public production bridge or redemption. Do not send either asset to an address expecting an automatic conversion.</p>
-    </section>
-
-    <section class="swap-card" aria-labelledby="mint-title">
-      <h2 id="mint-title">Official Catecoin mint address</h2>
-      <p>This address identifies the Catecoin token on <strong>Solana Mainnet Beta</strong>. It is not a native cate cash receiving address.</p>
-      <code class="mint">4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump</code>
-      <p><a href="https://explorer.solana.com/address/4kShvfhLCUbNHbiG1PoYyi5e318jrUBtj3HSxqtRpump" target="_blank" rel="noopener noreferrer">Inspect the mint on Solana Explorer</a> · <a href="/verify/#solana-catecoin">Compare the chain and token identifiers</a></p>
-    </section>
-    <p><a href="/">← Back to cate cash home</a></p>
+    <p><a href="/">← Back to Catecash home</a></p>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 Athena Live LLC</span><a href="/privacy/">Privacy Policy</a></div></footer>
-  <script type="module" src="/swap/price.mjs?v=history1"></script>
 </body>
 </html>
