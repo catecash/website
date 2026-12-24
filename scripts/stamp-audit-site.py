@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import argparse
+import html
+import re
 from pathlib import Path
 
 
@@ -28,6 +30,17 @@ def stamp(root: Path, page: Path) -> None:
     text = page.read_text()
     canonical = canonical_for(root, page)
     canonical_tag = f'<link rel="canonical" href="{canonical}">'
+    if 'name="description"' not in text:
+        title = re.search(r"<title>(.*?)</title>", text, re.IGNORECASE | re.DOTALL)
+        if not title:
+            raise ValueError(f"missing title: {page}")
+        description = html.escape(f"Cate Cash audit report: {title.group(1)}.", quote=True)
+        text = text[:title.start()] + f'<meta name="description" content="{description}">' + text[title.start():]
+    if 'name="keywords"' not in text:
+        head_end = text.lower().find("</head>")
+        if head_end < 0:
+            raise ValueError(f"missing head element: {page}")
+        text = text[:head_end] + '<meta name="keywords" content="Cate Cash, Catecash, CATE, cat, cash">' + text[head_end:]
     if "rel=\"canonical\"" in text and canonical_tag not in text:
         raise ValueError(f"unexpected canonical link: {page}")
     if canonical_tag not in text:

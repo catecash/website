@@ -34,13 +34,15 @@ class StampAuditSiteTests(unittest.TestCase):
                 text = page.read_text()
                 self.assertEqual(text.count(MODULE.MARKER), 1)
                 self.assertEqual(text.count(MODULE.GTM_URL), 1)
+                self.assertEqual(text.count('name="description" content="Cate Cash'), 1)
+                self.assertEqual(text.count('name="keywords" content="Cate Cash, Catecash, CATE, cat, cash"'), 1)
 
     def test_existing_unmanaged_tag_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             page = root / "index.html"
             page.write_text(
-                f"<!doctype html><html><head></head><body><script src=\"{MODULE.GTM_URL}\"></script></body></html>"
+                f"<!doctype html><html><head><title>Audit</title></head><body><script src=\"{MODULE.GTM_URL}\"></script></body></html>"
             )
             with self.assertRaisesRegex(ValueError, "double-tag"):
                 MODULE.stamp(root, page)
