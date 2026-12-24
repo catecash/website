@@ -16,6 +16,6 @@ cp -R "$repo_dir/dist" "$output_dir/stage/dist"
   (cd dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > dist.sha256
   find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > release.sha256
   printf '%s\n' "${GITHUB_SHA:-$(git -C "$repo_dir" rev-parse HEAD)}" > COMMIT_SHA
-  tar --create --gzip --file "$output_dir/release.tar.gz" \
+  tar --format ustar --create --gzip --file "$output_dir/release.tar.gz" \
     COMMIT_SHA dist.sha256 release.sha256 dist
 )
