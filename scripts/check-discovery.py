@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.parse import urlparse
 import re
 import xml.etree.ElementTree as ET
@@ -23,16 +24,36 @@ for url in urls:
 canonical_pattern = re.compile(
     r'<link\s+rel="canonical"\s+href="([^"]+)"', re.IGNORECASE
 )
-for index in sorted(DIST.glob("**/index.html")):
+
+
+class Metadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.values = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "meta":
+            attributes = dict(attrs)
+            self.values[attributes.get("name") or attributes.get("property")] = attributes.get("content", "")
+
+
+html_pages = sorted(DIST.glob("**/index.html"))
+for index in html_pages:
     route = "/" if index == DIST / "index.html" else f"/{index.parent.relative_to(DIST).as_posix()}/"
     expected = f"{ORIGIN}{route}"
-    match = canonical_pattern.search(index.read_text())
+    content = index.read_text()
+    match = canonical_pattern.search(content)
     if not match:
         raise SystemExit(f"missing canonical link: {index.relative_to(ROOT)}")
     if match.group(1) != expected:
         raise SystemExit(f"unexpected canonical link in {index.relative_to(ROOT)}")
     if expected not in urls:
         raise SystemExit(f"canonical HTML route is missing from sitemap.xml: {expected}")
+    metadata = Metadata()
+    metadata.feed(content)
+    for field in ("keywords", "description"):
+        if "Cate Cash" not in metadata.values.get(field, ""):
+            raise SystemExit(f"{field} must include Cate Cash: {index.relative_to(ROOT)}")
 
 for route in ("/faucet/devnet/", "/faucet/testnet/", "/mainnet-archive/"):
     if f"{ORIGIN}{route}" not in urls:
@@ -72,4 +93,4 @@ if audit_release_path.exists():
         if f"{ORIGIN}{route}" not in urls:
             raise SystemExit(f"mainnet audit route is missing from sitemap: {route}")
 
-print(f"validated {len(urls)} sitemap URLs and 17 canonical HTML routes")
+print(f"validated {len(urls)} sitemap URLs and {len(html_pages)} canonical HTML routes")
