@@ -35,7 +35,7 @@ class StampAuditSiteTests(unittest.TestCase):
                 self.assertEqual(text.count(MODULE.MARKER), 1)
                 self.assertEqual(text.count(MODULE.GTM_URL), 1)
                 self.assertEqual(text.count('name="description" content="Cate Cash'), 1)
-                self.assertEqual(text.count('name="keywords" content="Cate Cash, Catecash"'), 1)
+                self.assertEqual(text.count('name="keywords" content="Cate Cash, Catecash, CATE, cat, cash"'), 1)
 
     def test_existing_unmanaged_tag_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

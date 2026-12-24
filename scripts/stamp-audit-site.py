@@ -40,7 +40,7 @@ def stamp(root: Path, page: Path) -> None:
         head_end = text.lower().find("</head>")
         if head_end < 0:
             raise ValueError(f"missing head element: {page}")
-        text = text[:head_end] + '<meta name="keywords" content="Cate Cash, Catecash">' + text[head_end:]
+        text = text[:head_end] + '<meta name="keywords" content="Cate Cash, Catecash, CATE, cat, cash">' + text[head_end:]
     if "rel=\"canonical\"" in text and canonical_tag not in text:
         raise ValueError(f"unexpected canonical link: {page}")
     if canonical_tag not in text:

@@ -51,9 +51,10 @@ for index in html_pages:
         raise SystemExit(f"canonical HTML route is missing from sitemap.xml: {expected}")
     metadata = Metadata()
     metadata.feed(content)
-    for field in ("keywords", "description"):
-        if "Cate Cash" not in metadata.values.get(field, ""):
-            raise SystemExit(f"{field} must include Cate Cash: {index.relative_to(ROOT)}")
+    if metadata.values.get("keywords") != "Cate Cash, Catecash, CATE, cat, cash":
+        raise SystemExit(f"unexpected keywords: {index.relative_to(ROOT)}")
+    if "Cate Cash" not in metadata.values.get("description", ""):
+        raise SystemExit(f"description must include Cate Cash: {index.relative_to(ROOT)}")
 
 for route in ("/faucet/devnet/", "/faucet/testnet/", "/mainnet-archive/"):
     if f"{ORIGIN}{route}" not in urls:
