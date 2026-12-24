@@ -54,7 +54,7 @@ Catecash mainnet is running on private peers, while the explorer and wallet gate
 
 `catecash.com` and `www.catecash.com` are served from the existing Catecash Caddy container on the Hetzner host currently at `2.31.193.179` (`cincobot-web`). The host Caddy proxies those names to the container on `127.0.0.1:8081`. This server is the production deployment target. Publishing the separate Sites project does **not** update `catecash.com`.
 
-After completing the promotion checks, deploy from this directory when the entire `dist/` tree and the server files copied by the script are approved:
+For a static website release, follow the clean-bundle and host deployment procedure in [docs/deployment.md](docs/deployment.md). Pushing `main` does not deploy the site. Use the full-stack recovery script only when its entire file set and service changes are approved:
 
 ```sh
 ./deploy-host.sh 2.31.193.179 ~/.ssh/cincobot_deploy_ed25519
